@@ -49,6 +49,15 @@ test('list = all trucking companies paid By Resources; Mileage / Fixed Cost Truc
   assert.strictEqual(noDrv.driver, null); assert.strictEqual(PC.abnormality(noDrv), null);   // missing driver price does not block
 });
 
+test('Total per LP (CR 14-Dec-26, LP Total) = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost; missing fixed price counts as 0', () => {
+  const r = PC.calculate('DNX', '2026-12', src);
+  assert.strictEqual(r.total, r.fixed + r.driver + r.monthlyTotal);
+  const noDrv = PC.calculate('DNX', '2026-12', { ...src, price: (p, c, per) => c === 'DRV' ? { ok: false, error: 'x' } : src.price(p, c, per) });
+  assert.strictEqual(noDrv.total, noDrv.fixed + noDrv.monthlyTotal);
+  const noWd = PC.calculate('DNX', '2026-12', { ...src, workingDays: () => null });
+  if (noWd.monthlyTotal == null) assert.strictEqual(noWd.total, null);
+});
+
 test('detail (CR 14-Dec-26): Planned Cost = Distance x Qty Delivery x Mileage Cost; Qty not set = 1; Total Cost = sum of Planned Cost', () => {
   const r = PC.calculate('DNX', '2026-12', src);
   assert.strictEqual(r.lines.length, src.routes().length);

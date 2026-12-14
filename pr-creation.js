@@ -19,7 +19,7 @@ const allRows = (ym, s = PS.src) => s.partners().map(p => PC.calculate(p, ym, s)
 
 // ---------- Screen state ----------
 const pcs = { ym: PC.ymAdd(PC.ymOf(new Date()), 1), plan: null, search: '', page: 1, size: 10, hidden: new Set(), generated: false, period: null, busy: false };
-const PC_COLS = [['mileage', 'Mileage Cost'], ['fixed', 'Fixed Cost Truck'], ['driver', 'Fixed Cost Driver'], ['wd', 'Working Days'], ['perday', 'Delivery Cost'], ['monthly', 'Monthly Delivery Cost'], ['status', 'Status']];
+const PC_COLS = [['mileage', 'Mileage Cost'], ['fixed', 'Fixed Cost Truck'], ['driver', 'Fixed Cost Driver'], ['wd', 'Working Days'], ['perday', 'Delivery Cost'], ['monthly', 'Monthly Delivery Cost'], ['total', 'Total'], ['status', 'Status']];
 $('pcColMenu').innerHTML = PC_COLS.map(([k, l]) => `<label><input type="checkbox" data-k="${k}" checked> ${l}</label>`).join('');
 $('pcColMenu').addEventListener('change', e => { const k = e.target.dataset.k; e.target.checked ? pcs.hidden.delete(k) : pcs.hidden.add(k); prcRender(); });
 
@@ -89,21 +89,21 @@ function prcRender() {
   const start = (pcs.page - 1) * pcs.size, view = rows.slice(start, start + pcs.size);
   const h = k => pcs.hidden.has(k) ? ' hidden-col' : '';
   $('pcThead').innerHTML = `<tr><th>No.</th><th style="min-width:200px">Trucking Company</th><th class="${h('mileage')}">Mileage Cost<br>(IDR/Km)</th><th class="${h('fixed')}">Fixed Cost Truck<br>(IDR/Month)</th><th class="${h('driver')}">Fixed Cost Driver<br>(IDR/Month)</th>
-    <th class="${h('wd')}">Working Days<br>(Days)</th><th class="${h('perday')}">Delivery Cost<br>(IDR/Day)</th><th class="${h('monthly')}">Monthly Delivery Cost<br>(IDR)</th>
+    <th class="${h('wd')}">Working Days<br>(Days)</th><th class="${h('perday')}">Delivery Cost<br>(IDR/Day)</th><th class="${h('monthly')}">Monthly Delivery Cost<br>(IDR)</th><th class="${h('total')}" title="Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost">Total<br>(IDR/Month)</th>
     <th class="${h('status')}">Status</th><th>Detail</th></tr>`;
-  $('pcTbody').innerHTML = !pcs.generated ? `<tr><td colspan="10" class="empty">Select the Operational Month, then click <b>Create PR</b>.</td></tr>`
+  $('pcTbody').innerHTML = !pcs.generated ? `<tr><td colspan="11" class="empty">Select the Operational Month, then click <b>Create PR</b>.</td></tr>`
     : view.length ? view.map((i, k) => {
       const x = i.row;
       return `<tr><td>${start + k + 1}</td><td class="left">${x.partner} - ${esc(prName(x.partner))}</td>
         <td class="num${h('mileage')}" title="${esc(x.errors.km || '')}">${idr(x.mileage)}</td><td class="num${h('fixed')}" title="${esc(x.fixedNote || '')}">${idr(x.fixed)}</td><td class="num${h('driver')}" title="${esc(x.driverNote || '')}">${idr(x.driver)}</td>
-        <td class="${h('wd')}">${x.workingDays ?? '-'}</td><td class="num${h('perday')}">${idr(x.perDay)}</td><td class="num${h('monthly')}"><b>${idr(x.monthlyTotal)}</b></td>
+        <td class="${h('wd')}">${x.workingDays ?? '-'}</td><td class="num${h('perday')}">${idr(x.perDay)}</td><td class="num${h('monthly')}"><b>${idr(x.monthlyTotal)}</b></td><td class="num pc-lptotal${h('total')}" title="${x.total != null ? `${idr(x.fixed ?? 0)} + ${idr(x.driver ?? 0)} + ${idr(x.monthlyTotal)}` : ''}"><b>${idr(x.total)}</b></td>
         <td class="${h('status')}">${statusCell(i)}</td>
         <td><button class="pc-detail" data-detail="${x.partner}">&#128196; Detail</button></td></tr>`;
-    }).join('') : '<tr><td colspan="10" class="empty">No Data Found</td></tr>';
+    }).join('') : '<tr><td colspan="11" class="empty">No Data Found</td></tr>';
   const sum = f => rows.reduce((s, i) => s + (f(i) || 0), 0);
-  $('pcTfoot').innerHTML = pcs.generated && rows.length ? `<tr><td colspan="2" class="left">Total</td><td class="${h('mileage')}">-</td>
+  $('pcTfoot').innerHTML = pcs.generated && rows.length ? `<tr><td colspan="2" class="left">Total All LP (${rows.length})</td><td class="${h('mileage')}">-</td>
     <td class="num${h('fixed')}">${idr(sum(i => i.row.fixed))}</td><td class="num${h('driver')}">${idr(sum(i => i.row.driver))}</td><td class="${h('wd')}">-</td><td class="num${h('perday')}">${idr(sum(i => i.row.perDay))}</td>
-    <td class="num${h('monthly')}">${idr(sum(i => i.row.monthlyTotal))}</td><td class="${h('status')}"></td><td></td></tr>` : '';
+    <td class="num${h('monthly')}">${idr(sum(i => i.row.monthlyTotal))}</td><td class="num pc-lptotal${h('total')}">${idr(sum(i => i.row.total))}</td><td class="${h('status')}"></td><td></td></tr>` : '';
   $('pcSelTotal').textContent = pcs.generated ? `Total PR Cost (bundle, ${plan.members.length} trucking companies): IDR ${num(plan.total)}` : 'Total PR Cost (bundle): IDR 0';
   $('pcInfo').textContent = pcs.generated ? `Showing ${rows.length ? start + 1 : 0} to ${start + view.length} of ${rows.length} records` : '';
   $('pcPager').innerHTML = pcs.generated ? pagerHtml(pcs.page, pages) : '';
@@ -184,8 +184,8 @@ $('pcExportMenu').addEventListener('click', e => {
   const head = h => `<Row>${h.map(v => `<Cell ss:StyleID="h"><Data ss:Type="String">${x(v)}</Data></Cell>`).join('')}</Row>`;
   let rows;
   if (b.dataset.x === 'summary') {
-    rows = head(['No.', 'Trucking Company', 'PR Sequence', 'Mileage Cost (IDR/Km)', 'Fixed Cost Truck (IDR/Month)', 'Fixed Cost Driver (IDR/Month)', 'Working Days', 'Delivery Cost (IDR/Day)', 'Monthly Delivery Cost (IDR)', 'Status'])
-      + pcFiltered().map((i, k) => `<Row>${[k + 1, `${i.row.partner} - ${prName(i.row.partner)}`, pcs.plan.seq, i.row.mileage ?? '-', i.row.fixed ?? '-', i.row.driver ?? '-', i.row.workingDays ?? '-', i.row.perDay ?? '-', i.row.monthlyTotal ?? '-',
+    rows = head(['No.', 'Trucking Company', 'PR Sequence', 'Mileage Cost (IDR/Km)', 'Fixed Cost Truck (IDR/Month)', 'Fixed Cost Driver (IDR/Month)', 'Working Days', 'Delivery Cost (IDR/Day)', 'Monthly Delivery Cost (IDR)', 'Total (IDR/Month)', 'Status'])
+      + pcFiltered().map((i, k) => `<Row>${[k + 1, `${i.row.partner} - ${prName(i.row.partner)}`, pcs.plan.seq, i.row.mileage ?? '-', i.row.fixed ?? '-', i.row.driver ?? '-', i.row.workingDays ?? '-', i.row.perDay ?? '-', i.row.monthlyTotal ?? '-', i.row.total ?? '-',
         PC.priceStatus(i.row) || ''].map(cell).join('')}</Row>`).join('');
   } else {
     rows = head(['Trucking Company', 'Operational Month', 'Route', 'Description', 'Distance (Km)', 'Qty Delivery (Trip/Day)', 'Mileage Cost (IDR/Km)', 'Planned Cost (IDR)'])

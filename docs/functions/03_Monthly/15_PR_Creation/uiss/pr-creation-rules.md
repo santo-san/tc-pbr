@@ -16,7 +16,7 @@ without Qty Delivery counts as **1**); the header multiplies by the working days
 - **Rules:** [`pr-creation-rules.js`](../../../../../pr-creation-rules.js) · bundle approval: [`monthly-workflow.js`](../../../../../monthly-workflow.js) (`approveBundle`, `rejectBundle`)
 - **Data sources:** [`pr-sources.js`](../../../../../pr-sources.js)
 - **Unit tests:** [`tests/pr-creation.test.js`](../../../../../tests/pr-creation.test.js)
-- **UISS:** [`UISS_Screen_PR_Creation.xlsx`](UISS_Screen_PR_Creation.xlsx) (rev 0.8)
+- **UISS:** [`UISS_Screen_PR_Creation.xlsx`](UISS_Screen_PR_Creation.xlsx) (rev 0.9)
 
 ---
 
@@ -42,7 +42,7 @@ without Qty Delivery counts as **1**); the header multiplies by the working days
 | Header | Title "PR Creation - List Summary"; buttons **Create PR** (calculate), **Submit PR** (send the bundle to approval), **Export** (List Summary / Route Plan Detail .xls) |
 | Parameters | **Operational Month*** only; **PR Sequence** (read only, one number for the bundle). Cancel resets |
 | Alert | Only the view-only notice and the creation period error (no info chips, no abnormality alert) |
-| List Summary | No., Trucking Company (all By Resources), Mileage Cost (IDR/Km), Fixed Cost Truck and Fixed Cost Driver (IDR/Month, information), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost (IDR), Status, Detail. Total row: Fixed Cost Truck / Driver, Delivery Cost, Monthly Delivery Cost. No check box, no PR Amount |
+| List Summary | No., Trucking Company (all By Resources), Mileage Cost (IDR/Km), Fixed Cost Truck and Fixed Cost Driver (IDR/Month, information), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost (IDR), **Total (IDR/Month)** per LP (CR 14-Dec-26, LP Total), Status, Detail. Row **Total All LP (n)**: Σ Fixed Cost Truck / Driver, Delivery Cost, Monthly Delivery Cost, Total. No check box, no PR Amount |
 | Footer | "Showing x to y of z records", **Total PR Cost (bundle, n trucking companies)**, pager. Search on trucking company; Column show / hide |
 | Detail pop-up | Read only, no header information: Route, Distance, **Qty Delivery (Trip/Day)** (not set: `1 (default)`), Planned Cost, **Total Cost (IDR/Day)** row with Σ Qty Delivery. Route Percentage and Number of Orders are not shown. Closed with × only |
 | Status | Empty. Filled (red) only when the **Price per KM** of the detail is not found or is **0** |
@@ -66,11 +66,14 @@ Total Cost (pop-up row)             = Σ Planned Cost of the routes
 Delivery Cost (IDR/Day)             = Total Cost
 Monthly Delivery Cost (IDR)         = Delivery Cost (IDR/Day) × Working Days (TMMIN Calendar)  = PR monthly mileage cost = PR amount
 PR quantity (TOTAL_TRIP)            = Σ Qty Delivery of the new routes × Working Days
+Total (IDR/Month, per LP)           = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost   (CR 14-Dec-26, LP Total; fixed price not found = 0;
+                                      information only, OP-19)
+Total All LP (row)                  = Σ of each cost column over all trucking companies of the list
 ```
 
 Example (DNX, December 2026): route DPCMR_CYKRW 57 Km × 3 × IDR 2,700 = IDR 461,700; route D1_S1_D3 (Qty Delivery not set) 18 Km × 1 ×
 IDR 2,700 = IDR 48,600; Total Cost = Σ Distance × Qty of the 11 routes (742 Km) × IDR 2,700 = IDR 2,003,400 = Delivery Cost / day;
-Monthly Delivery Cost IDR 2,003,400 × 22 = IDR 44,074,800; quantity 23 trips × 22 = 506. Route percentage and Order Sharing are not part of the cost
+Monthly Delivery Cost IDR 2,003,400 × 22 = IDR 44,074,800; quantity 23 trips × 22 = 506; Total (IDR/Month) 28,500,000 + 6,650,000 + 44,074,800 = IDR 79,224,800. Route percentage and Order Sharing are not part of the cost
 (Order Sharing still defines the trucking companies of the list).
 
 ---
@@ -117,9 +120,9 @@ Monthly Delivery Cost IDR 2,003,400 × 22 = IDR 44,074,800; quantity 23 trips ×
 
 ## 6. Tests
 
-`node tests/pr-creation.test.js` runs 17 tests (all passing): mandatory Operational Month; authorization; creation period; list of
+`node tests/pr-creation.test.js` runs 18 tests (all passing): mandatory Operational Month; authorization; creation period; list of
 trucking companies and E-Catalogue prices (incl. Fix Cost Driver); detail formulas (Qty Delivery with default 1, Planned Cost, Total Cost; all Qty empty); Delivery Cost / Monthly Delivery
-Cost; abnormalities; bundle plan with one sequence; Submit PR blocked by an abnormality (nothing created); Submit PR by VPLD Staff and
+Cost; Total per LP (Fixed Cost Truck + Driver + Monthly Delivery Cost); abnormalities; bundle plan with one sequence; Submit PR blocked by an abnormality (nothing created); Submit PR by VPLD Staff and
 by VPLD Section Head (SH Skip); bundle approve / reject (no partial approval, PO per trucking company); sequence after a rejected bundle
 and additional bundle with only new routes; sequence taken in the meantime; PR without bundle still approved alone.
 The screens were also tested end to end with Playwright.
@@ -138,6 +141,7 @@ Revision 26-Nov-26 (default assumption in brackets; UISS Operation Desc 5.10):
 16. **OP-16 Fixed Cost column:** still shown? *(yes, information only; renamed Fixed Cost Truck)*
 17. **OP-17 Qty Delivery per trucking company (CR 14-Dec-26):** Qty Delivery is per route, so every trucking company gets the same trips and quantity per route. Split it over the trucking companies (e.g. by Order Sharing) or keep it per trucking company? *(same Qty Delivery for every trucking company, as requested; not set = 1)*
 18. **OP-18 Fixed Cost Driver (CR 14-Dec-26):** information only like the Fixed Cost Truck, or part of a future Fixed Cost PR? *(information only, not stored in the PR)*
+19. **OP-19 Total per LP (CR 14-Dec-26, LP Total):** which costs make the Total of an LP row, and is it the PR amount? *(Total = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost, information only; PR amount stays the Monthly Delivery Cost)*
 
 Earlier questions (still open unless noted):
 

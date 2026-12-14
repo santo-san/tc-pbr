@@ -105,6 +105,9 @@
       row.perDay = row.lines.reduce((s, l) => s + l.cost, 0);
     } else Object.assign(row, { lines: [], perDay: null });
     row.monthlyTotal = row.perDay != null && row.workingDays != null ? row.perDay * row.workingDays : null;
+    // Total per trucking company (CR 14-Dec-26, LP Total): Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost (monthly cost of the LP).
+    // Information only: the PR amount stays the Monthly Delivery Cost (OP-16 / OP-19). A missing fixed price counts as 0.
+    row.total = row.monthlyTotal != null ? row.monthlyTotal + (row.fixed || 0) + (row.driver || 0) : null;
     if (row.monthlyTotal != null && !(row.monthlyTotal > 0)) row.errors.amount = MSG.badAmount(partner);
     return row;
   }

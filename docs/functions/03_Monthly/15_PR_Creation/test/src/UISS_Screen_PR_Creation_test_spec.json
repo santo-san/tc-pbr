@@ -5,7 +5,7 @@
   "function_id": "TBD",
   "function_name": "PR Creation",
   "uiss_name": "UISS-Screen PR Creation",
-  "uiss_rev": "0.8",
+  "uiss_rev": "0.9",
   "sa_name": "Susanto",
   "tester": "",
   "programmer": ""
@@ -53,22 +53,22 @@
     {
      "key": "gen",
      "case": "List Summary calculated: new columns and formulas",
-     "ref": "UISS: Item 9-23, 5.2, 5.3, 5.5, Msg no.13, Log 1",
+     "ref": "UISS: Item 9-24, 5.2, 5.3, 5.5, Msg no.13, Log 1",
      "procedure": [
       "Operational Month = 2026-12, [Create PR].",
       "Check DNX row against SQL TD-11 and the detail pop-up."
      ],
      "expected": [
       "Msg no.13 (Info): 'PR December 2026 calculated for 5 trucking company(ies).'; PR Sequence \"Sequence 2 - additional bundle\" (bundle 1 rejected in sample data).",
-      "Columns: Trucking Company, Mileage Cost, Fixed Cost Truck and Fixed Cost Driver (information, CR 14-Dec-26: DNX 28,500,000 / 6,650,000), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost, Status (empty), Detail; no check box, no PR Amount.",
-      "DNX: Delivery Cost = Total Cost of the pop-up = sum of Planned Cost (2,003,400); Monthly Delivery Cost = 2,003,400 x 22 = 44,074,800 (no Fixed Cost Truck / Driver added).",
-      "Total row: sum of Fixed Cost Truck, Fixed Cost Driver, Delivery Cost, Monthly Delivery Cost; footer 'Total PR Cost (bundle, 5 trucking companies)'. Log no.1 (Info): 'PR {YYYY-MM} calculated by {User} for {n} trucking company(ies) (sequence {n}, {abnormal} abnormal).'"
+      "Columns: Trucking Company, Mileage Cost, Fixed Cost Truck and Fixed Cost Driver (information, CR 14-Dec-26: DNX 28,500,000 / 6,650,000), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost, Total (IDR/Month), Status (empty), Detail; no check box, no PR Amount.",
+      "DNX: Delivery Cost = Total Cost of the pop-up = sum of Planned Cost (2,003,400); Monthly Delivery Cost = 2,003,400 x 22 = 44,074,800 (no Fixed Cost Truck / Driver added); Total (IDR/Month) = 28,500,000 + 6,650,000 + 44,074,800 = 79,224,800 (CR 14-Dec-26, LP Total).",
+      "Row 'Total All LP (5)': sum of Fixed Cost Truck, Fixed Cost Driver, Delivery Cost, Monthly Delivery Cost and Total (IDR/Month); footer 'Total PR Cost (bundle, 5 trucking companies)'. Log no.1 (Info): 'PR {YYYY-MM} calculated by {User} for {n} trucking company(ies) (sequence {n}, {abnormal} abnormal).'"
      ]
     },
     {
      "key": "detail",
      "case": "Detail pop-up read only and export",
-     "ref": "UISS: Item 4, Item 24-29, 5.7, 5.8, Msg no.21",
+     "ref": "UISS: Item 4, Item 25-30, 5.7, 5.8, Msg no.21",
      "procedure": [
       "Click Detail of DNX.",
       "Click x.",
@@ -83,7 +83,7 @@
     {
      "key": "qty",
      "case": "[CR 14-Dec-26] Qty Delivery from Master Route Percentage, default 1",
-     "ref": "UISS: Item 27, Item 28, 5.3, Data Map blk 2, Data Map blk 3",
+     "ref": "UISS: Item 28, Item 29, 5.3, Data Map blk 2, Data Map blk 3",
      "procedure": [
       "In Master Route Percentage clear the Qty Delivery of every route (test DB); [Create PR] 2026-12, Detail of DNX.",
       "Set Qty Delivery of SNT_KRW = 5; [Create PR] again."
@@ -102,7 +102,7 @@
       "Remove the Fix Cost Driver (DRV) price of GIB 202612 (test DB); [Create PR]."
      ],
      "expected": [
-      "GIB Fixed Cost Driver '-' (tooltip: No Fix Cost Driver (Monthly Price) found in Master Price for GIB period 202612.); Status empty, Monthly Delivery Cost unchanged; Submit PR possible."
+      "GIB Fixed Cost Driver '-' (tooltip: No Fix Cost Driver (Monthly Price) found in Master Price for GIB period 202612.); Status empty, Monthly Delivery Cost unchanged; Total (IDR/Month) = Fixed Cost Truck + Monthly Delivery Cost (driver counted as 0, Item 19); Submit PR possible."
      ],
      "tbd": "OP-18"
     }
@@ -114,7 +114,7 @@
     {
      "key": "abn",
      "case": "Status only for the price; other abnormalities in the Submit PR dialog; bundle blocked",
-     "ref": "UISS: Item 3, 7, 18, 5.4, 5.6, Msg no.6, Msg no.7, Msg no.8, Msg no.9, Msg no.10, Msg no.11, Msg no.15, Log 4",
+     "ref": "UISS: Item 3, 7, 20, 5.4, 5.6, Msg no.6, Msg no.7, Msg no.8, Msg no.9, Msg no.10, Msg no.11, Msg no.15, Log 4",
      "procedure": [
       "Create PR with Price per KM of GIB removed, then with Price per KM of GIB = 0 (test data).",
       "Click [Submit PR].",
@@ -135,7 +135,7 @@
     {
      "key": "submit",
      "case": "Submit PR: one bundle, one PR Sequence, DB",
-     "ref": "UISS: Item 3, 22, 5.5, 5.6, Msg no.17, Msg no.19, Data Map blk 1, Data Map blk 2, Data Map blk 3, Data Map blk 4, Data Map blk 5, Log 2",
+     "ref": "UISS: Item 3, 24, 5.5, 5.6, Msg no.17, Msg no.19, Data Map blk 1, Data Map blk 2, Data Map blk 3, Data Map blk 4, Data Map blk 5, Log 2",
      "procedure": [
       "Month 2026-12 without abnormality: [Submit PR], [Batal]; [Submit PR] again, [Submit PR] in the confirmation."
      ],

@@ -66,6 +66,13 @@
    "date": "14-Dec-26",
    "reviewed_by": "",
    "description": "[CR 14-Dec-26] Detail from Master Route Percentage × Qty Delivery (not set = 1): Planned Cost = Distance × Qty Delivery × Mileage Cost, new detail column Qty Delivery; Monthly Delivery Cost = Delivery Cost × Working Days (PR monthly mileage cost); TOTAL_TRIP = Σ Qty Delivery × Working Days. List column 'Fixed Cost' renamed 'Fixed Cost Truck', new column 'Fixed Cost Driver' (information only). Item Desc, 5.2 / 5.3 / 5.7, Data Map, OP-14, OP-17, OP-18, screenshots."
+  },
+  {
+   "revision": "0.9",
+   "author": "Susanto",
+   "date": "14-Dec-26",
+   "reviewed_by": "",
+   "description": "[CR 14-Dec-26, LP Total] List Summary: new column 'Total (IDR/Month)' per trucking company (LP) = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost (information only, PR amount unchanged); total row renamed 'Total All LP (n)' and sums every cost column including Total; Export List Summary incl. Total. Item Desc, 5.3, OP-19, screenshots."
   }
  ],
  "general": {
@@ -675,7 +682,7 @@
    "image": "img/UISS_Screen_PR_Creation/c01_ip_view_only.png"
   },
   {
-   "caption": "4. VPLD Staff after Create PR: all trucking companies, Fixed Cost Truck / Driver (information), PR Sequence, Total PR Cost (bundle) (HTML mock-up, CR 14-Dec-26)",
+   "caption": "4. VPLD Staff after Create PR: all trucking companies, Fixed Cost Truck / Driver (information), Total (IDR/Month) per LP and Total All LP row, PR Sequence, Total PR Cost (bundle) (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_PR_Creation/c02_staff_list.png"
   },
   {
@@ -773,7 +780,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Options 'List Summary (.xls)' (incl. Fixed Cost Truck / Driver) and 'Route Plan Detail (.xls)' (Route, Description, Distance, Qty Delivery, Mileage Cost, Planned Cost) [CR 14-Dec-26]."
+   "description": "Options 'List Summary (.xls)' (incl. Fixed Cost Truck / Driver and Total (IDR/Month) [CR 14-Dec-26, LP Total]) and 'Route Plan Detail (.xls)' (Route, Description, Distance, Qty Delivery, Mileage Cost, Planned Cost) [CR 14-Dec-26]."
   },
   {
    "group": "<Parameter Section>"
@@ -993,6 +1000,21 @@
    "description": "Delivery Cost (IDR/Day) × Working Days (5.3) = PR monthly mileage cost = PR amount of the trucking company. Fixed Cost Truck / Driver are not added. The PR Amount column was removed."
   },
   {
+   "name": "Total (IDR/Month)",
+   "source": "--",
+   "field": "--",
+   "type": "Number",
+   "len": "",
+   "io": "O",
+   "control": "Label",
+   "justified": "Right",
+   "initial": "",
+   "required": "N",
+   "format": "999,999,999",
+   "validation": "",
+   "description": "[CR 14-Dec-26, LP Total] Total monthly cost of the trucking company (LP) = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost (5.3); a Fixed Cost Truck / Driver not found counts as 0; '-' when the Monthly Delivery Cost is '-'. Bold, highlighted; tooltip shows the three amounts. Information only: not stored, the PR amount stays the Monthly Delivery Cost (OP-16, OP-19). Can be hidden with Column."
+  },
+  {
    "name": "Status",
    "source": "--",
    "field": "--",
@@ -1035,7 +1057,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Σ Fixed Cost Truck, Σ Fixed Cost Driver, Σ Delivery Cost (IDR/Day), Σ Monthly Delivery Cost."
+   "description": "Label 'Total All LP (n)', n = trucking companies shown [CR 14-Dec-26, LP Total]: Σ Fixed Cost Truck, Σ Fixed Cost Driver, Σ Delivery Cost (IDR/Day), Σ Monthly Delivery Cost, Σ Total (IDR/Month) of all trucking companies of the list ('-' rows count as 0). Mileage Cost and Working Days are not summed ('-')."
   },
   {
    "name": "Paging info / pager",
@@ -1455,8 +1477,9 @@
     "Total Cost = Σ Planned Cost of the routes; shown as the Total Cost row of the pop-up (with Σ Qty Delivery).",
     "Delivery Cost (IDR/Day) = Total Cost.",
     "Monthly Delivery Cost (IDR) = Delivery Cost (IDR/Day) × Working Days = PR monthly mileage cost = PR amount of the trucking company (Fixed Cost Truck / Driver not added, OP-16).",
+    "Total (IDR/Month) per trucking company (LP) = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost; a fixed price not found counts as 0; '-' when the Monthly Delivery Cost is '-'. Information only (OP-19). Total All LP row = Σ of each cost column over all trucking companies of the list [CR 14-Dec-26, LP Total].",
     "PR quantity (TOTAL_TRIP) = Σ Qty Delivery of the new routes × Working Days. The route percentage and the Order Sharing are not part of the cost.",
-    "Example DNX, December 2026: DPCMR_CYKRW 57 Km × 3 × 2,700 = 461,700; D1_S1_D3 (Qty Delivery not set) 18 Km × 1 × 2,700 = 48,600; Total Cost = Σ Distance × Qty of the 11 routes (742 Km) × 2,700 = 2,003,400 = Delivery Cost / day; Monthly Delivery Cost 2,003,400 × 22 = 44,074,800; Total QTY 23 × 22 = 506."
+    "Example DNX, December 2026: DPCMR_CYKRW 57 Km × 3 × 2,700 = 461,700; D1_S1_D3 (Qty Delivery not set) 18 Km × 1 × 2,700 = 48,600; Total Cost = Σ Distance × Qty of the 11 routes (742 Km) × 2,700 = 2,003,400 = Delivery Cost / day; Monthly Delivery Cost 2,003,400 × 22 = 44,074,800; Total QTY 23 × 22 = 506; Total (IDR/Month) 28,500,000 + 6,650,000 + 44,074,800 = 79,224,800."
    ]
   },
   {
@@ -1662,6 +1685,11 @@
      "OP-18",
      "[CR 14-Dec-26] Fixed Cost Driver: information only like the Fixed Cost Truck, or part of a (future) Fixed Cost PR?",
      "Information only; not stored in the PR."
+    ],
+    [
+     "OP-19",
+     "[CR 14-Dec-26, LP Total] 'Total' per LP row: which costs are added (Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost, or Monthly Delivery Cost only)? Is the Total part of the PR amount?",
+     "Total = Fixed Cost Truck + Fixed Cost Driver + Monthly Delivery Cost (all monthly costs of the LP); information only, the PR amount (TOTAL_PRICE) stays the Monthly Delivery Cost."
     ]
    ]
   },
