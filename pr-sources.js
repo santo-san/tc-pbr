@@ -14,14 +14,17 @@
   // TMMIN Calendar: working days per operational month (weekdays minus holidays)
   const CALENDAR = { '2026-11': 21, '2026-12': 22, '2027-01': 20 };
 
-  // eCatalogue prices (Master Price / Pricing Data): Fix Cost (Monthly Price) and Mileage (Price per KM)
+  // eCatalogue prices (Master Price / Pricing Data): Fix Cost Truck / Fix Cost Driver (Monthly Price) and Mileage (Price per KM)
   const PRICES = [];
   (() => {
-    const partners = { DNX: [28000000, 2600], PNJ: [29000000, 2800], PBM: [27500000, 2550], JMP: [28250000, 2650], SRL: [27800000, 2700], AGR: [27000000, 2500], GIB: [27250000, 2580] };
-    ['202607', '202608', '202609', '202610', '202611', '202612'].forEach(period => Object.entries(partners).forEach(([partner, [fix, km]]) => {
+    // [Fix Cost Truck, Price per KM, Fix Cost Driver (CR 14-Dec-26)]
+    const partners = { DNX: [28000000, 2600, 6500000], PNJ: [29000000, 2800, 6750000], PBM: [27500000, 2550, 6400000], JMP: [28250000, 2650, 6600000], SRL: [27800000, 2700, 6500000],
+      AGR: [27000000, 2500, 6300000], GIB: [27250000, 2580, 6350000] };
+    ['202607', '202608', '202609', '202610', '202611', '202612'].forEach(period => Object.entries(partners).forEach(([partner, [fix, km, drv]]) => {
       const raise = period >= '202610' ? 1 : 0;
       const base = { partner, period, vehicleType: 'TRAILER 40FT', effStart: MP.periodStart(period), effEnd: MP.periodEnd(period) };
       PRICES.push({ ...base, component: 'FIX', price: fix + raise * 500000 });
+      PRICES.push({ ...base, component: 'DRV', price: drv + raise * 150000 });
       if (!(partner === 'SRL' && raise)) PRICES.push({ ...base, component: 'KM', price: partner === 'DNX' && period === '202610' ? 2750 : km + raise * 100 });
     }));
   })();
@@ -29,20 +32,21 @@
   // Master KPI: Order Sharing (daily QTY) of the trucking companies paid By Resources
   const ORDER_SHARING = { AGR: 3, DNX: 4, GIB: 5, JMP: 4, PBM: 4 };
 
-  // Master Route Percentage: active routes with their distance (Master Mileage legs) and percentage
+  // Master Route Percentage: active routes with their distance (Master Mileage legs), percentage and
+  // Qty Delivery per day (CR 14-Dec-26; null = not set, PR Creation uses the default 1)
   const ROUTES = [
-    ['D1_S1_X1', 'DEPO SUNTER - CY TMMIN SUNTER 1 - CY EXTERNAL CAKUNG / MARUNDA', 17, 7],
-    ['D1_S1_D3', 'DEPO SUNTER - CY TMMIN SUNTER 1 - DEPO CAKUNG MARUNDA', 18, 6],
-    ['DPCMR_CYKRW', 'DEPO CAKUNG/MARUNDA - CY INTERNAL KARAWANG', 57, 15],
-    ['PRTGP_WHCKR', 'PORT TANJUNG PRIOK - WAREHOUSE CIKARANG', 61, 12],
-    ['PRTGP_CYKRW', 'PORT TANJUNG PRIOK - CY INTERNAL KARAWANG', 67, 10],
-    ['DPCMR_CYSTR', 'DEPO CAKUNG/MARUNDA - CY INTERNAL SUNTER', 16, 9],
-    ['PRTGP_CYSTR', 'PORT TANJUNG PRIOK - CY INTERNAL SUNTER', 11, 8],
-    ['CYSTR_PRTGP', 'CY INTERNAL SUNTER - PORT TANJUNG PRIOK', 11, 8],
-    ['SNT_KRW', 'SUNTER - KARAWANG', 65, 10],
-    ['SNT_CKR', 'SUNTER - CIKARANG', 42, 5],
-    ['CKR_KRW', 'CIKARANG - KARAWANG', 28, 5],
-  ].map(([code, description, distance, percentage]) => ({ code, description, distance, percentage, status: RP.STATUS.ACTIVE }));
+    ['D1_S1_X1', 'DEPO SUNTER - CY TMMIN SUNTER 1 - CY EXTERNAL CAKUNG / MARUNDA', 17, 7, 2],
+    ['D1_S1_D3', 'DEPO SUNTER - CY TMMIN SUNTER 1 - DEPO CAKUNG MARUNDA', 18, 6, null],
+    ['DPCMR_CYKRW', 'DEPO CAKUNG/MARUNDA - CY INTERNAL KARAWANG', 57, 15, 3],
+    ['PRTGP_WHCKR', 'PORT TANJUNG PRIOK - WAREHOUSE CIKARANG', 61, 12, 2],
+    ['PRTGP_CYKRW', 'PORT TANJUNG PRIOK - CY INTERNAL KARAWANG', 67, 10, null],
+    ['DPCMR_CYSTR', 'DEPO CAKUNG/MARUNDA - CY INTERNAL SUNTER', 16, 9, 4],
+    ['PRTGP_CYSTR', 'PORT TANJUNG PRIOK - CY INTERNAL SUNTER', 11, 8, 3],
+    ['CYSTR_PRTGP', 'CY INTERNAL SUNTER - PORT TANJUNG PRIOK', 11, 8, 3],
+    ['SNT_KRW', 'SUNTER - KARAWANG', 65, 10, 2],
+    ['SNT_CKR', 'SUNTER - CIKARANG', 42, 5, null],
+    ['CKR_KRW', 'CIKARANG - KARAWANG', 28, 5, 1],
+  ].map(([code, description, distance, percentage, qty]) => ({ code, description, distance, percentage, qty, status: RP.STATUS.ACTIVE }));
 
   const today = () => MP.ymd(new Date());
   const src = {

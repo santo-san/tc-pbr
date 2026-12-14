@@ -165,6 +165,32 @@
    "note": "No route distance column (MS_ROUTE_PERCENTAGE_HIST.DISTANCE int?). Decision: existing logic kept (DCR)."
   },
   {
+   "ui": "Qty Delivery (Trip/Day)",
+   "items": [
+    "Qty Delivery (Trip/Day)"
+   ],
+   "table": null,
+   "column": null,
+   "rw": "R",
+   "mapping": "NULL = 1 in PR Creation",
+   "evidence": "Schema (no table / column found); Code",
+   "status": "Revised",
+   "note": "CR 14-Dec-26: no qty column on MS_ROUTE_HEADER. Decision: existing logic kept (DCR-45 QTY_DELIVERY)."
+  },
+  {
+   "ui": "Fixed Cost Driver (IDR/Month)",
+   "items": [
+    "Fixed Cost Driver (IDR/Month)"
+   ],
+   "table": "ielp.MS_ROUTE_PRICE",
+   "column": "ROUTE_PRICE_VALUE",
+   "rw": "R",
+   "mapping": "PRICE_COMPONENT = DRV",
+   "evidence": "Schema; Code",
+   "status": "Revised",
+   "note": "CR 14-Dec-26: component DRV not identifiable. Decision: existing logic kept (DCR-10)."
+  },
+  {
    "ui": "PR per company",
    "items": [],
    "table": "ielp.CRITERIA_SCORE_DETAIL_FINAL",

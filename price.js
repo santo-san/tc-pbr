@@ -9,10 +9,11 @@ const fmtDTs = d => d ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.get
 // ---------- Seed data (eCatalogue interface, first rows as on the reference screen) ----------
 const PRICES = [];
 (() => {
-  const partners = { DNX: [28000000, 2600], PNJ: [29000000, 2800], PBM: [27500000, 2550], JMP: [28250000, 2650], SRL: [27800000, 2700] };
+  // [Fix Cost Truck, Price per KM, Fix Cost Driver (CR 14-Dec-26)]
+  const partners = { DNX: [28000000, 2600, 6500000], PNJ: [29000000, 2800, 6750000], PBM: [27500000, 2550, 6400000], JMP: [28250000, 2650, 6600000], SRL: [27800000, 2700, 6500000] };
   const periods = ['202607', '202608', '202609', '202610', '202611', '202612'];
   let spk = 41;
-  Object.entries(partners).forEach(([partner, [fix, km]]) => periods.forEach(period => {
+  Object.entries(partners).forEach(([partner, [fix, km, drv]]) => periods.forEach(period => {
     const raise = period >= '202610' ? 1 : 0;   // new SPK GAD / eCatalogue price from October 2026
     const y = +period.slice(0, 4), m = +period.slice(4, 6);
     // Synced from eCatalogue on the 24th of the period; prices for future periods were published at the last sync (24 Oct 2026)
@@ -20,6 +21,7 @@ const PRICES = [];
     const base = { partner, period, vehicleType: 'TRAILER 40FT', effStart: MP.periodStart(period), effEnd: MP.periodEnd(period),
       createdBy: 'SYSTEM', createdAt: created, changedBy: '', changedAt: null };
     PRICES.push({ ...base, component: 'FIX', price: fix + raise * 500000, source: `eCatalogue · SPK GAD ${String(spk++).padStart(3, '0')}/GAD/${y}` });
+    PRICES.push({ ...base, component: 'DRV', price: drv + raise * 150000, source: `eCatalogue · SPK GAD ${String(spk++).padStart(3, '0')}/GAD/${y} (Driver)` });
     // SRL has no Price per KM published for Oct - Dec 2026 yet
     if (!(partner === 'SRL' && raise)) PRICES.push({ ...base, component: 'KM', price: km + raise * 100, source: `eCatalogue · EC-KM-${period}-${partner}` });
   }));
@@ -63,8 +65,9 @@ function pFiltered() {
   const rows = PRICES.filter(r => (!f.period || (r.effStart <= MP.periodEnd(f.period) && r.effEnd >= MP.periodStart(f.period)))
     && (!f.partner || r.partner === f.partner) && (!f.comp || r.component === f.comp) && (!f.status || priceStatus(r) === f.status)
     && (!q || PCOLS.some(([k]) => String(pText(r, k)).toLowerCase().includes(q)) || partnerName(r.partner).toLowerCase().includes(q)));
-  // Latest period first, Mileage before Fix Cost, then partner (as on the reference screen)
-  return rows.sort((a, b) => b.period.localeCompare(a.period) || (a.component === 'KM' ? -1 : 1) - (b.component === 'KM' ? -1 : 1) || a.partner.localeCompare(b.partner));
+  // Latest period first, Mileage before Fix Cost Truck before Fix Cost Driver, then partner (as on the reference screen)
+  const ord = { KM: 0, FIX: 1, DRV: 2 };
+  return rows.sort((a, b) => b.period.localeCompare(a.period) || ord[a.component] - ord[b.component] || a.partner.localeCompare(b.partner));
 }
 function pRender() {
   const rows = pFiltered(), pages = Math.max(1, Math.ceil(rows.length / pState.size));

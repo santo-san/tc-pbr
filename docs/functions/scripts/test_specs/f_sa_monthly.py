@@ -94,16 +94,21 @@ def pr_creation(u):
       C('param', 'Mandatory and creation period', 'UISS: 5.1, Msg no.1, Msg no.2, Msg no.3, Msg no.4, Msg no.5, Msg no.20',
         ['[Submit PR] / [Export] before Create PR (clear the month first).', 'Clear Operational Month, [Create PR].', 'Operational Month = current month with System Master "N allowed" = No; = last month; = month N+2.', 'Remove the System Master parameter (test DB), current month.'],
         [M(20), M(1), M(3) + ' / ' + M(4) + ' / ' + M(5), M(2) + ' (parameter read in the background, not shown on the screen).']),
-      C('gen', 'List Summary calculated: new columns and formulas', 'UISS: Item 9-22, 5.2, 5.3, 5.5, Msg no.13, Log 1',
+      C('gen', 'List Summary calculated: new columns and formulas', 'UISS: Item 9-23, 5.2, 5.3, 5.5, Msg no.13, Log 1',
         ['Operational Month = 2026-12, [Create PR].', 'Check DNX row against SQL TD-11 and the detail pop-up.'],
         [M(13, {'Month YYYY': 'December 2026', 'n': '5'}) + '; PR Sequence "Sequence 2 - additional bundle" (bundle 1 rejected in sample data).',
-         'Columns: Trucking Company, Mileage Cost, Fixed Cost (information), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost, Status (empty), Detail; no check box, no PR Amount.',
-         'DNX: Delivery Cost = Total Cost of the pop-up = sum of Planned Cost (1,061,100); Monthly Delivery Cost = 1,061,100 x 22 = 23,344,200 (no Fixed Cost added).',
-         "Total row: sum of Fixed Cost, Delivery Cost, Monthly Delivery Cost; footer 'Total PR Cost (bundle, 5 trucking companies)'. " + L(1)]),
-      C('detail', 'Detail pop-up read only and export', 'UISS: Item 23-27, 5.7, 5.8, Msg no.21',
+         'Columns: Trucking Company, Mileage Cost, Fixed Cost Truck and Fixed Cost Driver (information, CR 14-Dec-26: DNX 28,500,000 / 6,650,000), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost, Status (empty), Detail; no check box, no PR Amount.',
+         'DNX: Delivery Cost = Total Cost of the pop-up = sum of Planned Cost (2,003,400); Monthly Delivery Cost = 2,003,400 x 22 = 44,074,800 (no Fixed Cost Truck / Driver added).',
+         "Total row: sum of Fixed Cost Truck, Fixed Cost Driver, Delivery Cost, Monthly Delivery Cost; footer 'Total PR Cost (bundle, 5 trucking companies)'. " + L(1)]),
+      C('detail', 'Detail pop-up read only and export', 'UISS: Item 4, Item 24-29, 5.7, 5.8, Msg no.21',
         ['Click Detail of DNX.', 'Click x.', 'Click Export > List Summary and Route Plan Detail.'],
-        ['No header information; columns Route, Distance, Planned Cost (= Distance x Mileage Cost) only - no Route Percentage, no Number of Orders; Total Cost (IDR/Day) row = sum of the Planned Cost column = Delivery Cost of the row; no Close / Confirm buttons.',
-         'Pop-up closed.', M(21)])]},
+        ["No header information; columns Route, Distance, Qty Delivery (Trip/Day), Planned Cost (= Distance x Qty Delivery x Mileage Cost) - no Route Percentage, no Number of Orders; route without Qty Delivery shows '1 (default)'; Total Cost (IDR/Day) row = sum of the Planned Cost column (2,003,400) = Delivery Cost of the row, Qty Delivery total 23; no Close / Confirm buttons.",
+         'Pop-up closed.', M(21) + '; Route Plan Detail columns Route, Description, Distance, Qty Delivery, Mileage Cost, Planned Cost; List Summary with Fixed Cost Truck / Driver.']),
+      C('qty', '[CR 14-Dec-26] Qty Delivery from Master Route Percentage, default 1', 'UISS: Item 27, Item 28, 5.3, Data Map blk 2, Data Map blk 3',
+        ['In Master Route Percentage clear the Qty Delivery of every route (test DB); [Create PR] 2026-12, Detail of DNX.', 'Set Qty Delivery of SNT_KRW = 5; [Create PR] again.'],
+        ["Every route '1 (default)'; Planned Cost = Distance x 2,700; Delivery Cost = sum of Distance (393 Km) x 2,700 = 1,061,100.", 'SNT_KRW: 65 x 5 x 2,700 = 877,500; Delivery Cost and Monthly Delivery Cost recalculated; after Submit PR: TOTAL_TRIP = sum of Qty Delivery x 22, route ROUTE_QTY = Qty Delivery x 22 (SQL TD-10).'], tbd='OP-17'),
+      C('drv', '[CR 14-Dec-26] Fixed Cost Driver information only', 'UISS: Item 14, Item 15, 5.2', ['Remove the Fix Cost Driver (DRV) price of GIB 202612 (test DB); [Create PR].'],
+        ["GIB Fixed Cost Driver '-' (tooltip: No Fix Cost Driver (Monthly Price) found in Master Price for GIB period 202612.); Status empty, Monthly Delivery Cost unchanged; Submit PR possible."], tbd='OP-18')]},
      {'title': 'Status - Abnormality', 'items': [
       C('abn', 'Status only for the price; other abnormalities in the Submit PR dialog; bundle blocked', 'UISS: Item 3, 7, 18, 5.4, 5.6, Msg no.6, Msg no.7, Msg no.8, Msg no.9, Msg no.10, Msg no.11, Msg no.15, Log 4',
         ['Create PR with Price per KM of GIB removed, then with Price per KM of GIB = 0 (test data).', 'Click [Submit PR].', 'Repeat with, one at a time: no TMMIN calendar; no active Route Percentage; trucking company without Order Sharing; Order Sharing 0.'],
@@ -122,7 +127,7 @@ def pr_creation(u):
     ab = [C('syserr', 'System error', 'UISS: Msg no.22, Log 5', ['Stop DB; Create PR / Submit PR.'], [M(22), L(5)])]
     td = {'precondition': ['VPLD Staff / Section Head; Master KPI (By Resources), Route Percentage, Price, TMMIN calendar for 2026-12; bundle 12/2026-1 rejected (sample data).', DCRN],
           'sql_verify': [{'id': 'TD-10', 'tc': '{tc:submit}', 'title': 'Bundle created', 'sql': f"SELECT * FROM {CSH} WHERE CRITERIA_PERIODE = '2026-12' ORDER BY PR_SEQ;\nSELECT * FROM {CSF} WHERE CRITERIA_HEADER_ID = :header;\nSELECT * FROM ielp.CRITERIA_SCORE_DETAIL_ROUTE WHERE CRITERIA_HEADER_ID = :header;\nSELECT * FROM {CSA} WHERE CRITERIA_HEADER_ID = :header;"},
-                         {'id': 'TD-11', 'tc': '{tc:gen}', 'title': 'Inputs of the formulas', 'sql': "SELECT ROUTE_HEADER_ID, ROUTE_PERCENTAGE_VALUE FROM ielp.MS_ROUTE_HEADER;  -- active routes, distance TBD\nSELECT ROUTE_PRICE_VALUE FROM ielp.MS_ROUTE_PRICE WHERE COMPANY_CODE = 'DNX';  -- Price per KM 202612"}]}
+                         {'id': 'TD-11', 'tc': '{tc:gen}', 'title': 'Inputs of the formulas', 'sql': "SELECT ROUTE_HEADER_ID, ROUTE_PERCENTAGE_VALUE, QTY_DELIVERY FROM ielp.MS_ROUTE_HEADER;  -- active routes, distance DCR-15, Qty Delivery DCR-45 (NULL = 1)\nSELECT PRICE_COMPONENT, ROUTE_PRICE_VALUE FROM ielp.MS_ROUTE_PRICE WHERE COMPANY_CODE = 'DNX';  -- KM / FIX / DRV 202612 (DCR-10)"}]}
     return {'header': u.header(), 'groups': g, 'abnormal': ab, 'test_data': td}
 
 
@@ -130,14 +135,14 @@ def _inquiry(u, doc):
     M, L = u.M, u.L
     pre = 'PR' if doc == 'PR' else 'PO'
     n_items = '1-26' if doc == 'PR' else '1-27'
-    modal = '27-39' if doc == 'PR' else '28-38'
+    modal = '27-39' if doc == 'PR' else '28-38'   # PR: Item 38-39 = route-based PR from PR Creation (CR 14-Dec-26: Qty Delivery)
     g = [
      {'title': 'Initial', 'items': [C('open', 'Open screen and access', f'UISS: Item 1-9, 5.1, 5.2.1, Msg no.3, Log no.1', [f'Login as VPLD Staff, open Monthly > {pre} Inquiry.', f'Login as LP Admin, open a {pre} of another company (URL).'],
         [f'{pre} of the current production month, read only (no Approve / Reject); no data change, Log no.1 not applicable.', M(3, {'Document No': f'{pre}-X'})])]},
      {'title': 'Search Operation', 'items': [C('search', 'Search, no data, list', f'UISS: Item {n_items}, 5.2.2, 5.4, Msg no.1, Msg no.2',
         ['Prod. Month From 2026-12, To 2026-11, [Search].', f'{pre} Number "ZZZ", [Search].', 'Valid range, Status, [Search]; [Clear].'], [M(1), M(2), f'Matching {pre}s with status, order sharing and paging; Clear resets.'])]},
      {'title': 'Detail and Download', 'items': [C('detail', 'Detail modal and download', f'UISS: Item {modal}, 5.3', [f'Click a {pre} Number; click Download.'] + (['Open a PR of the bundle 12/2026-2 from PR Creation.'] if doc == 'PR' else []),
-        ['Routes, %, qty, price, footer, approval history; file downloaded.'] + (['Production Month sub text "Bundle · 5 PR"; columns Number of Orders / Day, Distance, Planned Cost, Total Cost (IDR/Day); footer Delivery Cost x working days = Total PR Cost; info line lists the trucking companies of the bundle.'] if doc == 'PR' else []))]}]
+        ['Routes, %, qty, price, footer, approval history; file downloaded.'] + (['Production Month sub text "Bundle · 5 PR"; columns Distance, Qty Delivery (Trip/Day, "(default)" when not set), Mileage Cost, Planned Cost = Distance x Qty Delivery x Mileage Cost (CR 14-Dec-26); footer Delivery Cost x working days = Total PR Cost, Total QTY = sum of Qty Delivery x working days (DNX: 506); info line lists the trucking companies of the bundle. CSV download with the same columns.'] if doc == 'PR' else []))]}]
     td = {'sql_verify': [{'id': 'TD-10', 'tc': '{tc:search}', 'title': 'Documents', 'sql': (f"SELECT * FROM {CSF} WHERE CRITERIA_PERIODE BETWEEN '202611' AND '202612';" if doc == 'PR' else f"SELECT * FROM {POH} WHERE CRITERIA_PERIODE BETWEEN '202611' AND '202612';")}]}
     return {'header': u.header(), 'groups': g, 'abnormal': [], 'test_data': td}
 
@@ -158,8 +163,8 @@ def pr_approval(u):
       C('reject', 'Reject with reason', 'UISS: 5.5, Msg no.5, Msg no.6, Data Map blk 3, Log 2', ['[Reject] with blank reason; "no"; "route data wrong", confirm.'], [M(5), M(6), 'APPROVAL_STS rejected, APPROVAL_REMARK; ' + L(2)]),
       C('rule', 'Role and level rules', 'UISS: Msg no.7, Msg no.8', ['VPLD Staff sends approve (request).', 'SH approves a PR already approved by SH.'], [M(7), M(8, {'Level': 'SH', 'Status': 'Approved'})]),
       C('bundle', 'PR bundle from PR Creation: approve / reject the whole bundle', 'UISS: Item 10-17, 33-34, 46, 51-52, 5.5 a0, Msg no.11, Msg no.8',
-        ['Login as SH; tick one PR of bundle 12/2026-2 (5 PR).', '[Approve], check the confirmation, [Approve].', 'Login as DpH; open a PR of the bundle, [Reject] with reason "Route plan belum sesuai".', 'Tick a bundle where one PR was already processed at SH (test data).'],
-        ['All 5 PR of the bundle are ticked; Approve (5).', M(11, {'n': '5', 'b': '1'}) + '; all 5 PR Waiting DpH.', 'All 5 PR Rejected and back to PR Creation (OP-15 of PR Creation); next Submit PR uses a new sequence.', M(8) + ' prefixed with "Bundle 12/2026-2 (5 PR)"; nothing processed.'])]}]
+        ['Login as SH; tick one PR of bundle 12/2026-2 (5 PR); open the detail of the DNX PR.', '[Approve], check the confirmation, [Approve].', 'Login as DpH; open a PR of the bundle, [Reject] with reason "Route plan belum sesuai".', 'Tick a bundle where one PR was already processed at SH (test data).'],
+        ['All 5 PR of the bundle are ticked; Approve (5). Detail (Item 51-52, CR 14-Dec-26): Distance, Qty Delivery, Mileage Cost, Planned Cost = Distance x Qty Delivery x Mileage Cost; Total QTY 506, Total PR Cost 44,074,800.', M(11, {'n': '5', 'b': '1'}) + '; all 5 PR Waiting DpH.', 'All 5 PR Rejected and back to PR Creation (OP-15 of PR Creation); next Submit PR uses a new sequence.', M(8) + ' prefixed with "Bundle 12/2026-2 (5 PR)"; nothing processed.'])]}]
     ab = [C('version', 'Concurrency check', 'UISS: Msg no.9', ['SH in two browsers approves the same PR.'], [M(9)])]
     td = {'precondition': ['PR of 2026-12 waiting SH; users SH, DpH, DH, VPLD Staff.', DCRN],
           'sql_verify': [{'id': 'TD-10', 'tc': '{tc:approve}, {tc:reject}', 'title': 'Approval', 'sql': f"SELECT * FROM {CSA} WHERE CRITERIA_DETAIL_FINAL_ID = :id ORDER BY APV_APPROVAL_CLASS;\nSELECT * FROM {POH} WHERE PR_NO_DET = :pr;"}]}

@@ -5,7 +5,7 @@
   "function_id": "TBD",
   "function_name": "PR Inquiry",
   "uiss_name": "UISS-Screen PR Inquiry",
-  "uiss_rev": "0.6",
+  "uiss_rev": "0.7",
   "sa_name": "Susanto",
   "tester": "",
   "programmer": ""
@@ -62,7 +62,7 @@
      ],
      "expected": [
       "Routes, %, qty, price, footer, approval history; file downloaded.",
-      "Production Month sub text \"Bundle · 5 PR\"; columns Number of Orders / Day, Distance, Planned Cost, Total Cost (IDR/Day); footer Delivery Cost x working days = Total PR Cost; info line lists the trucking companies of the bundle."
+      "Production Month sub text \"Bundle · 5 PR\"; columns Distance, Qty Delivery (Trip/Day, \"(default)\" when not set), Mileage Cost, Planned Cost = Distance x Qty Delivery x Mileage Cost (CR 14-Dec-26); footer Delivery Cost x working days = Total PR Cost, Total QTY = sum of Qty Delivery x working days (DNX: 506); info line lists the trucking companies of the bundle. CSV download with the same columns."
      ]
     }
    ]

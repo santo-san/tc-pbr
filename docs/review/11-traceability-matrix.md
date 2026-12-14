@@ -186,19 +186,19 @@ Status: **Verified** (UISS already matched the schema) · **Revised** (UISS chan
 | TR-179 | Master | Mileage | MML-01..04 | Change Date | mileage.js | master-mileage.js | ielp.TB_M_MILEAGE.CHANGED_DT | Screen_Master_Mileage rev 0.7 | Revised |
 | TR-180 | Master | Mileage | MML-01..04 | Changed By | mileage.js | master-mileage.js | ielp.TB_M_MILEAGE.CHANGED_BY | Screen_Master_Mileage rev 0.7 | Revised |
 | TR-181 | Master | Mileage | MML-01..04 | Status / delete | mileage.js | master-mileage.js | ielp.TB_M_MILEAGE.IS_DELETE | Screen_Master_Mileage rev 0.7 | Revised |
-| TR-182 | Master | Price | MPR-01 | Periode | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_FROM | Screen_Master_Price rev 0.3 | TBD |
-| TR-183 | Master | Price | MPR-01 | Trucking Company | price.js | master-price.js | ielp.MS_ROUTE_PRICE.COMPANY_CODE | Screen_Master_Price rev 0.3 | Revised |
-| TR-184 | Master | Price | MPR-01 | Vehicle Type | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_SIZE | Screen_Master_Price rev 0.3 | TBD |
-| TR-185 | Master | Price | MPR-01 | Component (FIX / KM) | price.js | master-price.js | TBD | Screen_Master_Price rev 0.3 | Revised |
-| TR-186 | Master | Price | MPR-01 | Price | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_Master_Price rev 0.3 | Revised |
-| TR-187 | Master | Price | MPR-01 | Effective Start | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_FROM | Screen_Master_Price rev 0.3 | Revised |
-| TR-188 | Master | Price | MPR-01 | Effective End | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_TO | Screen_Master_Price rev 0.3 | Revised |
-| TR-189 | Master | Price | MPR-01 | Source | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_DESC | Screen_Master_Price rev 0.3 | TBD |
-| TR-190 | Master | Price | MPR-01 | Created By | price.js | master-price.js | ielp.MS_ROUTE_PRICE.CREATED_BY | Screen_Master_Price rev 0.3 | Revised |
-| TR-191 | Master | Price | MPR-01 | Created Dt | price.js | master-price.js | ielp.MS_ROUTE_PRICE.CREATED_DATE | Screen_Master_Price rev 0.3 | Revised |
-| TR-192 | Master | Price | MPR-01 | Changed By | price.js | master-price.js | ielp.MS_ROUTE_PRICE.UPDATED_BY | Screen_Master_Price rev 0.3 | Revised |
-| TR-193 | Master | Price | MPR-01 | Changed Dt | price.js | master-price.js | ielp.MS_ROUTE_PRICE.UPDATED_DATE | Screen_Master_Price rev 0.3 | Revised |
-| TR-194 | Master | Price | MPR-01 | (interface) eCatalogue price | price.js | master-price.js | ielp.ITG_ECAT.PRICE_AMOUNT | Screen_Master_Price rev 0.3 | TBD |
+| TR-182 | Master | Price | MPR-01 | Periode | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_FROM | Screen_Master_Price rev 0.4 | TBD |
+| TR-183 | Master | Price | MPR-01 | Trucking Company | price.js | master-price.js | ielp.MS_ROUTE_PRICE.COMPANY_CODE | Screen_Master_Price rev 0.4 | Revised |
+| TR-184 | Master | Price | MPR-01 | Vehicle Type | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_SIZE | Screen_Master_Price rev 0.4 | TBD |
+| TR-185 | Master | Price | MPR-01 | Component (FIX / KM) | price.js | master-price.js | TBD | Screen_Master_Price rev 0.4 | Revised |
+| TR-186 | Master | Price | MPR-01 | Price | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_Master_Price rev 0.4 | Revised |
+| TR-187 | Master | Price | MPR-01 | Effective Start | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_FROM | Screen_Master_Price rev 0.4 | Revised |
+| TR-188 | Master | Price | MPR-01 | Effective End | price.js | master-price.js | ielp.MS_ROUTE_PRICE.VALID_DT_TO | Screen_Master_Price rev 0.4 | Revised |
+| TR-189 | Master | Price | MPR-01 | Source | price.js | master-price.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_DESC | Screen_Master_Price rev 0.4 | TBD |
+| TR-190 | Master | Price | MPR-01 | Created By | price.js | master-price.js | ielp.MS_ROUTE_PRICE.CREATED_BY | Screen_Master_Price rev 0.4 | Revised |
+| TR-191 | Master | Price | MPR-01 | Created Dt | price.js | master-price.js | ielp.MS_ROUTE_PRICE.CREATED_DATE | Screen_Master_Price rev 0.4 | Revised |
+| TR-192 | Master | Price | MPR-01 | Changed By | price.js | master-price.js | ielp.MS_ROUTE_PRICE.UPDATED_BY | Screen_Master_Price rev 0.4 | Revised |
+| TR-193 | Master | Price | MPR-01 | Changed Dt | price.js | master-price.js | ielp.MS_ROUTE_PRICE.UPDATED_DATE | Screen_Master_Price rev 0.4 | Revised |
+| TR-194 | Master | Price | MPR-01 | (interface) eCatalogue price | price.js | master-price.js | ielp.ITG_ECAT.PRICE_AMOUNT | Screen_Master_Price rev 0.4 | TBD |
 | TR-195 | Master | Priority | MPY-01..02 | From / To (list) | priority.js | master-priority.js | ielp.MS_LOCATION.LOCATION_ALIAS | Screen_Master_Priority rev 0.3 | Revised |
 | TR-196 | Master | Priority | MPY-01..02 | From / To Description | priority.js | master-priority.js | ielp.MS_LOCATION.LOCATION_NAME | Screen_Master_Priority rev 0.3 | Revised |
 | TR-197 | Master | Priority | MPY-01..02 | Mileage | priority.js | master-priority.js | ielp.TB_M_MILEAGE.MILEAGE | Screen_Master_Priority rev 0.3 | Revised |
@@ -214,142 +214,145 @@ Status: **Verified** (UISS already matched the schema) · **Revised** (UISS chan
 | TR-207 | Master | Renban | MRB-01..02 | Changed By | renban.js | master-renban.js | ielp.MS_RENBAN_TCPBR.CHANGED_BY | Screen_Master_Renban rev 0.3 | Verified |
 | TR-208 | Master | Renban | MRB-01..02 | Changed Dt | renban.js | master-renban.js | ielp.MS_RENBAN_TCPBR.CHANGED_DT | Screen_Master_Renban rev 0.3 | Verified |
 | TR-209 | Master | Renban | MRB-01..02 | (concurrency) Version | renban.js | master-renban.js | ielp.MS_RENBAN_TCPBR.VERSION | Screen_Master_Renban rev 0.3 | Verified |
-| TR-210 | Master | Route Percentage | MRP-01..02 | Route Code | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_DETAIL.ROUTE_CODE | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-211 | Master | Route Percentage | MRP-01..02 | Route Description | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_DETAIL.ROUTE_DESCR | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-212 | Master | Route Percentage | MRP-01..02 | Percentage | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-213 | Master | Route Percentage | MRP-01..02 | Location Pick / stop | route-percentage.js | master-route-percentage.js | ielp.MS_LOCATION.LOCATION_ALIAS | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-214 | Master | Route Percentage | MRP-01..02 | Location Name | route-percentage.js | master-route-percentage.js | ielp.MS_LOCATION.LOCATION_NAME | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-215 | Master | Route Percentage | MRP-01..02 | Distance (Km) | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_PERCENTAGE_HIST.DISTANCE | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-216 | Master | Route Percentage | MRP-01..02 | Status (Deactivate) | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.IS_DELETE | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-217 | Master | Route Percentage | MRP-01..02 | Created By | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.CREATED_BY | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-218 | Master | Route Percentage | MRP-01..02 | Changed Dt | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.UPDATED_DATE | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-219 | Master | Route Percentage | MRP-01..02 | Ordered stops (sequence, leg km) | route-percentage.js | master-route-percentage.js | TBD | Screen_Master_Route_Percentage rev 0.3 | Revised |
-| TR-220 | Master | Route Percentage | MRP-01..02 | Sync flag | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.IS_SYNC | Screen_Master_Route_Percentage rev 0.3 | TBD |
-| TR-221 | Master | Trucking Company | MTC-01..03 | Vendor Name | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_NAME | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-222 | Master | Trucking Company | MTC-01..03 | Vendor Code | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_CODE | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-223 | Master | Trucking Company | MTC-01..03 | SAP Vendor Code | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.SAP_COMPANY_CODE | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-224 | Master | Trucking Company | MTC-01..03 | Service Type | master.js | master-trucking.js | TBD | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-225 | Master | Trucking Company | MTC-01..03 | NPWP | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.NPWP | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-226 | Master | Trucking Company | MTC-01..03 | Contact Name | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.CONTACT_NAME | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-227 | Master | Trucking Company | MTC-01..03 | E-Mail | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.EMAIL | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-228 | Master | Trucking Company | MTC-01..03 | Phone | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.PHONE | Screen_Master_Trucking_Company rev 0.5 | Verified |
-| TR-229 | Master | Trucking Company | MTC-01..03 | Mobile Phone | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.MOBILE_PHONE | Screen_Master_Trucking_Company rev 0.5 | Verified |
-| TR-230 | Master | Trucking Company | MTC-01..03 | Address | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_ADDRESS | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-231 | Master | Trucking Company | MTC-01..03 | Deletion | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.IS_DELETE | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-232 | Master | Trucking Company | MTC-01..03 | Created By / Created Date | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.CREATED_BY | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-233 | Master | Trucking Company | MTC-01..03 | Updated By / Updated Date | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.UPDATED_BY | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-234 | Master | Trucking Company | MTC-01..03 | (key) Company ID | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_ID | Screen_Master_Trucking_Company rev 0.5 | TBD |
-| TR-235 | Master | Trucking Company | MTC-01..03 | (system) App ID | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.APP_ID | Screen_Master_Trucking_Company rev 0.5 | TBD |
-| TR-236 | Master | Trucking Company | MTC-01..03 | (concurrency) Version | master.js | master-trucking.js | TBD | Screen_Master_Trucking_Company rev 0.5 | Revised |
-| TR-237 | Monthly | PO Approval | POA-01 | PO Number | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.PO_NUMBER | Screen_PO_Approval rev 0.4 | Revised |
-| TR-238 | Monthly | PO Approval | POA-01 | Production Month | monthly.js | monthly-workflow.js | ielp.PO_HEADER.PO_PERIODE | Screen_PO_Approval rev 0.4 | Revised |
-| TR-239 | Monthly | PO Approval | POA-01 | PR Number | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PO_Approval rev 0.4 | Revised |
-| TR-240 | Monthly | PO Approval | POA-01 | PO Status | monthly.js | monthly-workflow.js | ielp.PO_HEADER.APPROVAL_STS | Screen_PO_Approval rev 0.4 | TBD |
-| TR-241 | Monthly | PO Approval | POA-01 | Auto Approve At | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL_EST.APPROVAL_LIMIT | Screen_PO_Approval rev 0.4 | TBD |
-| TR-242 | Monthly | PO Approval | POA-01 | Approved By | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL.APPROVAL_BY | Screen_PO_Approval rev 0.4 | Revised |
-| TR-243 | Monthly | PO Approval | POA-01 | PO date | monthly.js | monthly-workflow.js | ielp.PO_HEADER.CREATED_DATE | Screen_PO_Approval rev 0.4 | Revised |
-| TR-244 | Monthly | PO Approval | POA-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.COMPANY_ID | Screen_PO_Approval rev 0.4 | Revised |
-| TR-245 | Monthly | PO Approval | POA-01 | Order Sharing | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PO_Approval rev 0.4 | Revised |
-| TR-246 | Monthly | PO Approval | POA-01 | Route lines | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PO_Approval rev 0.4 | Revised |
-| TR-247 | Monthly | PO Approval | POA-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PO_Approval rev 0.4 | TBD |
-| TR-248 | Monthly | PO Inquiry | POI-01 | PO Number | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.PO_NUMBER | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-249 | Monthly | PO Inquiry | POI-01 | Production Month | monthly.js | monthly-workflow.js | ielp.PO_HEADER.PO_PERIODE | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-250 | Monthly | PO Inquiry | POI-01 | PR Number | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-251 | Monthly | PO Inquiry | POI-01 | PO Status | monthly.js | monthly-workflow.js | ielp.PO_HEADER.APPROVAL_STS | Screen_PO_Inquiry rev 0.4 | TBD |
-| TR-252 | Monthly | PO Inquiry | POI-01 | Auto Approve At | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL_EST.APPROVAL_LIMIT | Screen_PO_Inquiry rev 0.4 | TBD |
-| TR-253 | Monthly | PO Inquiry | POI-01 | Approved By | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL.APPROVAL_BY | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-254 | Monthly | PO Inquiry | POI-01 | PO date | monthly.js | monthly-workflow.js | ielp.PO_HEADER.CREATED_DATE | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-255 | Monthly | PO Inquiry | POI-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.COMPANY_ID | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-256 | Monthly | PO Inquiry | POI-01 | Order Sharing | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-257 | Monthly | PO Inquiry | POI-01 | Route lines | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PO_Inquiry rev 0.4 | Revised |
-| TR-258 | Monthly | PO Inquiry | POI-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PO_Inquiry rev 0.4 | TBD |
-| TR-259 | Monthly | PR Approval | PRA-01..02 | Production Month / PR seq | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Approval rev 0.5 | Revised |
-| TR-260 | Monthly | PR Approval | PRA-01..02 | PR Number (per trucking company) | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Approval rev 0.5 | Revised |
-| TR-261 | Monthly | PR Approval | PRA-01..02 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.COMPANY_ID | Screen_PR_Approval rev 0.5 | Revised |
-| TR-262 | Monthly | PR Approval | PRA-01..02 | Order Sharing % | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PR_Approval rev 0.5 | Revised |
-| TR-263 | Monthly | PR Approval | PRA-01..02 | Order Sharing Qty | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_TRIP | Screen_PR_Approval rev 0.5 | Revised |
-| TR-264 | Monthly | PR Approval | PRA-01..02 | Order Sharing Total Price | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_PRICE | Screen_PR_Approval rev 0.5 | Revised |
-| TR-265 | Monthly | PR Approval | PRA-01..02 | Approval status per level | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_STS | Screen_PR_Approval rev 0.5 | TBD |
-| TR-266 | Monthly | PR Approval | PRA-01..02 | Route | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PR_Approval rev 0.5 | Revised |
-| TR-267 | Monthly | PR Approval | PRA-01..02 | Route Percentage | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_PERCENTAGE_VALUE | Screen_PR_Approval rev 0.5 | Revised |
-| TR-268 | Monthly | PR Approval | PRA-01..02 | Qty 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_QTY_20 | Screen_PR_Approval rev 0.5 | Revised |
-| TR-269 | Monthly | PR Approval | PRA-01..02 | Price 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.PRICE_20 | Screen_PR_Approval rev 0.5 | Revised |
-| TR-270 | Monthly | PR Approval | PRA-01..02 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PR_Approval rev 0.5 | TBD |
-| TR-271 | Monthly | PR Approval | PRA-01..02 | Current PIC / PR date | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.CREATED_BY | Screen_PR_Approval rev 0.5 | Revised |
-| TR-272 | Monthly | PR Approval | PRA-01..02 | Approve / Reject | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_BY | Screen_PR_Approval rev 0.5 | Revised |
-| TR-273 | Monthly | PR Approval | PRA-01..02 | PR status | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.APPROVAL_STS | Screen_PR_Approval rev 0.5 | TBD |
-| TR-274 | Monthly | PR Creation | PRC-01..02 | PR Creation Type | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_HEADER.BUSINESS_TYPE | Screen_PR_Creation rev 0.5 | TBD |
-| TR-275 | Monthly | PR Creation | PRC-01..02 | Operational Month | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Creation rev 0.5 | Revised |
-| TR-276 | Monthly | PR Creation | PRC-01..02 | Trucking Company | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_TRUCKING_COMPANY.COMPANY_CODE | Screen_PR_Creation rev 0.5 | Revised |
-| TR-277 | Monthly | PR Creation | PRC-01..02 | Mileage / Fixed cost price | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_PR_Creation rev 0.5 | Revised |
-| TR-278 | Monthly | PR Creation | PRC-01..02 | Working Days | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.TB_M_WORKING_CALENDAR.WORKING_FLAG | Screen_PR_Creation rev 0.5 | Revised |
-| TR-279 | Monthly | PR Creation | PRC-01..02 | Route | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_DETAIL.ROUTE_CODE | Screen_PR_Creation rev 0.5 | Revised |
-| TR-280 | Monthly | PR Creation | PRC-01..02 | Route Percentage | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE | Screen_PR_Creation rev 0.5 | Revised |
-| TR-281 | Monthly | PR Creation | PRC-01..02 | Distance (Km) | pr-creation.js | pr-creation-rules.js, pr-sources.js | TBD | Screen_PR_Creation rev 0.5 | Revised |
-| TR-282 | Monthly | PR Creation | PRC-01..02 | PR per company | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Creation rev 0.5 | Revised |
-| TR-283 | Monthly | PR Creation | PRC-01..02 | PR route lines | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.TOTAL_PRICE_ALL | Screen_PR_Creation rev 0.5 | Revised |
-| TR-284 | Monthly | PR Creation | PRC-01..02 | PR approval levels | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_CLASS | Screen_PR_Creation rev 0.5 | Revised |
-| TR-285 | Monthly | PR Creation | PRC-01..02 | Fixed cost (by resource) lines | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.TB_R_PR_DAILY.TOTAL_PRICE | Screen_PR_Creation rev 0.5 | TBD |
-| TR-286 | Monthly | PR Inquiry | PRI-01 | Production Month / PR seq | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-287 | Monthly | PR Inquiry | PRI-01 | PR Number (per trucking company) | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-288 | Monthly | PR Inquiry | PRI-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.COMPANY_ID | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-289 | Monthly | PR Inquiry | PRI-01 | Order Sharing % | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-290 | Monthly | PR Inquiry | PRI-01 | Order Sharing Qty | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_TRIP | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-291 | Monthly | PR Inquiry | PRI-01 | Order Sharing Total Price | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_PRICE | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-292 | Monthly | PR Inquiry | PRI-01 | Approval status per level | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_STS | Screen_PR_Inquiry rev 0.5 | TBD |
-| TR-293 | Monthly | PR Inquiry | PRI-01 | Route | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-294 | Monthly | PR Inquiry | PRI-01 | Route Percentage | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_PERCENTAGE_VALUE | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-295 | Monthly | PR Inquiry | PRI-01 | Qty 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_QTY_20 | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-296 | Monthly | PR Inquiry | PRI-01 | Price 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.PRICE_20 | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-297 | Monthly | PR Inquiry | PRI-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PR_Inquiry rev 0.5 | TBD |
-| TR-298 | Monthly | PR Inquiry | PRI-01 | Current PIC / PR date | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.CREATED_BY | Screen_PR_Inquiry rev 0.5 | Revised |
-| TR-299 | Daily | Planning Truck Assignment | TA-01..05 | Order list | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.ORDER_NO | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-300 | Daily | Planning Truck Assignment | TA-01..05 | Delivery Date | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.ORDER_DATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-301 | Daily | Planning Truck Assignment | TA-01..05 | Trucking Company | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.COMPANY_ID | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-302 | Daily | Planning Truck Assignment | TA-01..05 | Origin / Destination | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.FROM_LOC | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-303 | Daily | Planning Truck Assignment | TA-01..05 | Truck Type | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.TRUCK_TYPE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-304 | Daily | Planning Truck Assignment | TA-01..05 | Truck picker | truck-assign.js | workflow.js | ielp.MS_TRUCK_REGISTRATION.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-305 | Daily | Planning Truck Assignment | TA-01..05 | Assigned plate | truck-assign.js | workflow.js | ielp.DTP_2_DETAIL.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-306 | Daily | Planning Truck Assignment | TA-01..05 | Assigned driver | truck-assign.js | workflow.js | ielp.DTP_2_DETAIL.DRIVER_ID | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-307 | Daily | Planning Truck Assignment | TA-01..05 | Audit trail | truck-assign.js | workflow.js | ielp.ORDER_TRUCK_H.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-308 | Daily | Planning Truck Assignment | TA-01..05 | LP status (accept / reject) | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-309 | Daily | Planning Truck Assignment | TA-01..05 | Reject Reason | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
-| TR-310 | Daily | Planning Truck Assignment | TA-01..05 | Seal No | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | TBD |
-| TR-311 | SA | SA Approval | SA-01..03 | Order Number / Date | sa.js | sa-rules.js | ielp.ORDER_CYCLE.ORDER_NO | Screen_SA_Approval rev 0.7 | Revised |
-| TR-312 | SA | SA Approval | SA-01..03 | DTP Type | sa.js | sa-rules.js | ielp.DTP_HEADER.DTP_TYPE | Screen_SA_Approval rev 0.7 | TBD |
-| TR-313 | SA | SA Approval | SA-01..03 | Truck Company | sa.js | sa-rules.js | ielp.MS_TRUCKING_COMPANY.COMPANY_NAME | Screen_SA_Approval rev 0.7 | Revised |
-| TR-314 | SA | SA Approval | SA-01..03 | PO Number | sa.js | sa-rules.js | ielp.SA_DETAIL.PO_NUMBER | Screen_SA_Approval rev 0.7 | Revised |
-| TR-315 | SA | SA Approval | SA-01..03 | PO Validity / Currency | sa.js | sa-rules.js | TBD | Screen_SA_Approval rev 0.7 | TBD |
-| TR-316 | SA | SA Approval | SA-01..03 | CTR Size | sa.js | sa-rules.js | ielp.SA_DETAIL.CTR_SIZE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-317 | SA | SA Approval | SA-01..03 | Total KM | sa.js | sa-rules.js | ielp.TB_M_MILEAGE.MILEAGE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-318 | SA | SA Approval | SA-01..03 | Rate / KM | sa.js | sa-rules.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_SA_Approval rev 0.7 | TBD |
-| TR-319 | SA | SA Approval | SA-01..03 | Price (cost) | sa.js | sa-rules.js | ielp.SA_DETAIL.TOTAL_PRICE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-320 | SA | SA Approval | SA-01..03 | Order Route | sa.js | sa-rules.js | ielp.SA_DETAIL.ORDER_ROUTE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-321 | SA | SA Approval | SA-01..03 | Cycle route | sa.js | sa-rules.js | ielp.ORDER_CYCLE.FROM_LOC | Screen_SA_Approval rev 0.7 | Revised |
-| TR-322 | SA | SA Approval | SA-01..03 | SA number | sa.js | sa-rules.js | ielp.SA_DETAIL.SA_CODE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-323 | SA | SA Approval | SA-01..03 | SA header | sa.js | sa-rules.js | ielp.SA_HEADER.SA_HEADER_ID | Screen_SA_Approval rev 0.7 | Revised |
-| TR-324 | SA | SA Approval | SA-01..03 | Approved by / date | sa.js | sa-rules.js | ielp.SA_DETAIL.APPROVED_BY | Screen_SA_Approval rev 0.7 | Revised |
-| TR-325 | SA | SA Approval | SA-01..03 | Order flag | sa.js | sa-rules.js | ielp.ORDER_CYCLE.SA_CODE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-326 | SA | SA Approval | SA-01..03 | DTP flag | sa.js | sa-rules.js | ielp.DTP_2_DETAIL.IS_SA | Screen_SA_Approval rev 0.7 | Revised |
-| TR-327 | SA | SA Approval | SA-01..03 | Production Month (monthly) | sa.js | sa-rules.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_SA_Approval rev 0.7 | Revised |
-| TR-328 | SA | SA Approval | SA-01..03 | PO status (monthly) | sa.js | sa-rules.js | ielp.PO_HEADER.APPROVAL_STS | Screen_SA_Approval rev 0.7 | TBD |
-| TR-329 | SA | SA Approval | SA-01..03 | SA type | sa.js | sa-rules.js | ielp.SA_HEADER.SA_TYPE | Screen_SA_Approval rev 0.7 | TBD |
-| TR-330 | SA | SA Monitoring | SA-04..07 | SA No | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.SA_CODE | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-331 | SA | SA Monitoring | SA-04..07 | SA Type | sa-monitoring.js | sa-pas-rules.js | ielp.SA_HEADER.SA_TYPE | Screen_SA_Monitoring rev 0.6 | TBD |
-| TR-332 | SA | SA Monitoring | SA-04..07 | SA Det No | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.SA_DETAIL_ID | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-333 | SA | SA Monitoring | SA-04..07 | Delivery No / Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.DTP_DET_ID | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-334 | SA | SA Monitoring | SA-04..07 | Truck Company | sa-monitoring.js | sa-pas-rules.js | ielp.SA_HEADER.COMPANY_ID | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-335 | SA | SA Monitoring | SA-04..07 | PAS PR / PO No / PR Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.PAS_PR_NUMBER | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-336 | SA | SA Monitoring | SA-04..07 | Interface Status | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.PAS_STATUS | Screen_SA_Monitoring rev 0.6 | TBD |
-| TR-337 | SA | SA Monitoring | SA-04..07 | Route Code | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.ROUTE_HEADER_ID | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-338 | SA | SA Monitoring | SA-04..07 | Ctr Size | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.CTR_SIZE | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-339 | SA | SA Monitoring | SA-04..07 | Total KM / Rate / Currency | sa-monitoring.js | sa-pas-rules.js | TBD | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-340 | SA | SA Monitoring | SA-04..07 | Price | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.TOTAL_PRICE | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-341 | SA | SA Monitoring | SA-04..07 | WBS % | sa-monitoring.js | sa-pas-rules.js | ielp.SA_WBS_PERCENTAGE.WBS_PERCENTAGE | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-342 | SA | SA Monitoring | SA-04..07 | Approval Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.APPROVED_DATE | Screen_SA_Monitoring rev 0.6 | Revised |
-| TR-343 | SA | SA Monitoring | SA-04..07 | Integration log | sa-monitoring.js | sa-pas-rules.js | ielp.LOG_ITGPAS.STS_CODE | Screen_SA_Monitoring rev 0.6 | TBD |
-| TR-344 | Common | Menu / role | COM-01..02 | Menu tree / role access | index.html, master.html, monthly.html, app.js:510 | workflow.js canView, *-rules canCreate | see UISS | Screen_TCPBR_Menu_Authorization rev 0.1 (new) | Missing -> created |
-| TR-345 | SA | SA Monitoring (interface) | SA-06, INT-04 | SA send / PAS feedback | sa-monitoring.js:189-217 | sa-pas-rules.js send / applyFeedback | see UISS | Batch_SA_PAS_Interface rev 0.1 (new) | Missing -> created |
-| TR-346 | Daily | Planning Order (IPMS) | DTP-05, INT-05 | Load / Refresh from IPMS | dtp.js:60 pullIpms, :703 loadIpms | dtp-rules.js makeRecord | see UISS | Batch_IPMS_DTP_Interface rev 0.1 (new) | Missing -> created |
+| TR-210 | Master | Route Percentage | MRP-01..02 | Route Code | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_DETAIL.ROUTE_CODE | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-211 | Master | Route Percentage | MRP-01..02 | Route Description | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_DETAIL.ROUTE_DESCR | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-212 | Master | Route Percentage | MRP-01..02 | Percentage | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-213 | Master | Route Percentage | MRP-01..02 | Location Pick / stop | route-percentage.js | master-route-percentage.js | ielp.MS_LOCATION.LOCATION_ALIAS | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-214 | Master | Route Percentage | MRP-01..02 | Location Name | route-percentage.js | master-route-percentage.js | ielp.MS_LOCATION.LOCATION_NAME | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-215 | Master | Route Percentage | MRP-01..02 | Distance (Km) | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_PERCENTAGE_HIST.DISTANCE | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-216 | Master | Route Percentage | MRP-01..02 | Qty Delivery (Trip/Day) | route-percentage.js | master-route-percentage.js | TBD | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-217 | Master | Route Percentage | MRP-01..02 | Status (Deactivate) | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.IS_DELETE | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-218 | Master | Route Percentage | MRP-01..02 | Created By | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.CREATED_BY | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-219 | Master | Route Percentage | MRP-01..02 | Changed Dt | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.UPDATED_DATE | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-220 | Master | Route Percentage | MRP-01..02 | Ordered stops (sequence, leg km) | route-percentage.js | master-route-percentage.js | TBD | Screen_Master_Route_Percentage rev 0.4 | Revised |
+| TR-221 | Master | Route Percentage | MRP-01..02 | Sync flag | route-percentage.js | master-route-percentage.js | ielp.MS_ROUTE_HEADER.IS_SYNC | Screen_Master_Route_Percentage rev 0.4 | TBD |
+| TR-222 | Master | Trucking Company | MTC-01..03 | Vendor Name | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_NAME | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-223 | Master | Trucking Company | MTC-01..03 | Vendor Code | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_CODE | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-224 | Master | Trucking Company | MTC-01..03 | SAP Vendor Code | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.SAP_COMPANY_CODE | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-225 | Master | Trucking Company | MTC-01..03 | Service Type | master.js | master-trucking.js | TBD | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-226 | Master | Trucking Company | MTC-01..03 | NPWP | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.NPWP | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-227 | Master | Trucking Company | MTC-01..03 | Contact Name | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.CONTACT_NAME | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-228 | Master | Trucking Company | MTC-01..03 | E-Mail | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.EMAIL | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-229 | Master | Trucking Company | MTC-01..03 | Phone | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.PHONE | Screen_Master_Trucking_Company rev 0.5 | Verified |
+| TR-230 | Master | Trucking Company | MTC-01..03 | Mobile Phone | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.MOBILE_PHONE | Screen_Master_Trucking_Company rev 0.5 | Verified |
+| TR-231 | Master | Trucking Company | MTC-01..03 | Address | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_ADDRESS | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-232 | Master | Trucking Company | MTC-01..03 | Deletion | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.IS_DELETE | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-233 | Master | Trucking Company | MTC-01..03 | Created By / Created Date | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.CREATED_BY | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-234 | Master | Trucking Company | MTC-01..03 | Updated By / Updated Date | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.UPDATED_BY | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-235 | Master | Trucking Company | MTC-01..03 | (key) Company ID | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.COMPANY_ID | Screen_Master_Trucking_Company rev 0.5 | TBD |
+| TR-236 | Master | Trucking Company | MTC-01..03 | (system) App ID | master.js | master-trucking.js | ielp.MS_TRUCKING_COMPANY.APP_ID | Screen_Master_Trucking_Company rev 0.5 | TBD |
+| TR-237 | Master | Trucking Company | MTC-01..03 | (concurrency) Version | master.js | master-trucking.js | TBD | Screen_Master_Trucking_Company rev 0.5 | Revised |
+| TR-238 | Monthly | PO Approval | POA-01 | PO Number | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.PO_NUMBER | Screen_PO_Approval rev 0.4 | Revised |
+| TR-239 | Monthly | PO Approval | POA-01 | Production Month | monthly.js | monthly-workflow.js | ielp.PO_HEADER.PO_PERIODE | Screen_PO_Approval rev 0.4 | Revised |
+| TR-240 | Monthly | PO Approval | POA-01 | PR Number | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PO_Approval rev 0.4 | Revised |
+| TR-241 | Monthly | PO Approval | POA-01 | PO Status | monthly.js | monthly-workflow.js | ielp.PO_HEADER.APPROVAL_STS | Screen_PO_Approval rev 0.4 | TBD |
+| TR-242 | Monthly | PO Approval | POA-01 | Auto Approve At | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL_EST.APPROVAL_LIMIT | Screen_PO_Approval rev 0.4 | TBD |
+| TR-243 | Monthly | PO Approval | POA-01 | Approved By | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL.APPROVAL_BY | Screen_PO_Approval rev 0.4 | Revised |
+| TR-244 | Monthly | PO Approval | POA-01 | PO date | monthly.js | monthly-workflow.js | ielp.PO_HEADER.CREATED_DATE | Screen_PO_Approval rev 0.4 | Revised |
+| TR-245 | Monthly | PO Approval | POA-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.COMPANY_ID | Screen_PO_Approval rev 0.4 | Revised |
+| TR-246 | Monthly | PO Approval | POA-01 | Order Sharing | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PO_Approval rev 0.4 | Revised |
+| TR-247 | Monthly | PO Approval | POA-01 | Route lines | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PO_Approval rev 0.4 | Revised |
+| TR-248 | Monthly | PO Approval | POA-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PO_Approval rev 0.4 | TBD |
+| TR-249 | Monthly | PO Inquiry | POI-01 | PO Number | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.PO_NUMBER | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-250 | Monthly | PO Inquiry | POI-01 | Production Month | monthly.js | monthly-workflow.js | ielp.PO_HEADER.PO_PERIODE | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-251 | Monthly | PO Inquiry | POI-01 | PR Number | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-252 | Monthly | PO Inquiry | POI-01 | PO Status | monthly.js | monthly-workflow.js | ielp.PO_HEADER.APPROVAL_STS | Screen_PO_Inquiry rev 0.4 | TBD |
+| TR-253 | Monthly | PO Inquiry | POI-01 | Auto Approve At | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL_EST.APPROVAL_LIMIT | Screen_PO_Inquiry rev 0.4 | TBD |
+| TR-254 | Monthly | PO Inquiry | POI-01 | Approved By | monthly.js | monthly-workflow.js | ielp.PO_APPROVAL.APPROVAL_BY | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-255 | Monthly | PO Inquiry | POI-01 | PO date | monthly.js | monthly-workflow.js | ielp.PO_HEADER.CREATED_DATE | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-256 | Monthly | PO Inquiry | POI-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.PO_DETAIL.COMPANY_ID | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-257 | Monthly | PO Inquiry | POI-01 | Order Sharing | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-258 | Monthly | PO Inquiry | POI-01 | Route lines | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PO_Inquiry rev 0.4 | Revised |
+| TR-259 | Monthly | PO Inquiry | POI-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PO_Inquiry rev 0.4 | TBD |
+| TR-260 | Monthly | PR Approval | PRA-01..02 | Production Month / PR seq | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Approval rev 0.7 | Revised |
+| TR-261 | Monthly | PR Approval | PRA-01..02 | PR Number (per trucking company) | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Approval rev 0.7 | Revised |
+| TR-262 | Monthly | PR Approval | PRA-01..02 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.COMPANY_ID | Screen_PR_Approval rev 0.7 | Revised |
+| TR-263 | Monthly | PR Approval | PRA-01..02 | Order Sharing % | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PR_Approval rev 0.7 | Revised |
+| TR-264 | Monthly | PR Approval | PRA-01..02 | Order Sharing Qty | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_TRIP | Screen_PR_Approval rev 0.7 | Revised |
+| TR-265 | Monthly | PR Approval | PRA-01..02 | Order Sharing Total Price | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_PRICE | Screen_PR_Approval rev 0.7 | Revised |
+| TR-266 | Monthly | PR Approval | PRA-01..02 | Approval status per level | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_STS | Screen_PR_Approval rev 0.7 | TBD |
+| TR-267 | Monthly | PR Approval | PRA-01..02 | Route | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PR_Approval rev 0.7 | Revised |
+| TR-268 | Monthly | PR Approval | PRA-01..02 | Route Percentage | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_PERCENTAGE_VALUE | Screen_PR_Approval rev 0.7 | Revised |
+| TR-269 | Monthly | PR Approval | PRA-01..02 | Qty 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_QTY_20 | Screen_PR_Approval rev 0.7 | Revised |
+| TR-270 | Monthly | PR Approval | PRA-01..02 | Price 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.PRICE_20 | Screen_PR_Approval rev 0.7 | Revised |
+| TR-271 | Monthly | PR Approval | PRA-01..02 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PR_Approval rev 0.7 | TBD |
+| TR-272 | Monthly | PR Approval | PRA-01..02 | Current PIC / PR date | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.CREATED_BY | Screen_PR_Approval rev 0.7 | Revised |
+| TR-273 | Monthly | PR Approval | PRA-01..02 | Approve / Reject | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_BY | Screen_PR_Approval rev 0.7 | Revised |
+| TR-274 | Monthly | PR Approval | PRA-01..02 | PR status | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.APPROVAL_STS | Screen_PR_Approval rev 0.7 | TBD |
+| TR-275 | Monthly | PR Creation | PRC-01..02 | PR Creation Type | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_HEADER.BUSINESS_TYPE | Screen_PR_Creation rev 0.8 | TBD |
+| TR-276 | Monthly | PR Creation | PRC-01..02 | Operational Month | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-277 | Monthly | PR Creation | PRC-01..02 | Trucking Company | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_TRUCKING_COMPANY.COMPANY_CODE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-278 | Monthly | PR Creation | PRC-01..02 | Mileage / Fixed cost price | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-279 | Monthly | PR Creation | PRC-01..02 | Working Days | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.TB_M_WORKING_CALENDAR.WORKING_FLAG | Screen_PR_Creation rev 0.8 | Revised |
+| TR-280 | Monthly | PR Creation | PRC-01..02 | Route | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_DETAIL.ROUTE_CODE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-281 | Monthly | PR Creation | PRC-01..02 | Route Percentage | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-282 | Monthly | PR Creation | PRC-01..02 | Distance (Km) | pr-creation.js | pr-creation-rules.js, pr-sources.js | TBD | Screen_PR_Creation rev 0.8 | Revised |
+| TR-283 | Monthly | PR Creation | PRC-01..02 | Qty Delivery (Trip/Day) | pr-creation.js | pr-creation-rules.js, pr-sources.js | TBD | Screen_PR_Creation rev 0.8 | Revised |
+| TR-284 | Monthly | PR Creation | PRC-01..02 | Fixed Cost Driver (IDR/Month) | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_PR_Creation rev 0.8 | Revised |
+| TR-285 | Monthly | PR Creation | PRC-01..02 | PR per company | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Creation rev 0.8 | Revised |
+| TR-286 | Monthly | PR Creation | PRC-01..02 | PR route lines | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.TOTAL_PRICE_ALL | Screen_PR_Creation rev 0.8 | Revised |
+| TR-287 | Monthly | PR Creation | PRC-01..02 | PR approval levels | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_CLASS | Screen_PR_Creation rev 0.8 | Revised |
+| TR-288 | Monthly | PR Creation | PRC-01..02 | Fixed cost (by resource) lines | pr-creation.js | pr-creation-rules.js, pr-sources.js | ielp.TB_R_PR_DAILY.TOTAL_PRICE | Screen_PR_Creation rev 0.8 | TBD |
+| TR-289 | Monthly | PR Inquiry | PRI-01 | Production Month / PR seq | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-290 | Monthly | PR Inquiry | PRI-01 | PR Number (per trucking company) | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.PR_NO_DET | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-291 | Monthly | PR Inquiry | PRI-01 | Trucking Code / Name | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.COMPANY_ID | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-292 | Monthly | PR Inquiry | PRI-01 | Order Sharing % | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_ORDER_SHARING | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-293 | Monthly | PR Inquiry | PRI-01 | Order Sharing Qty | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_TRIP | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-294 | Monthly | PR Inquiry | PRI-01 | Order Sharing Total Price | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.TOTAL_PRICE | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-295 | Monthly | PR Inquiry | PRI-01 | Approval status per level | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_APPROVAL.APPROVAL_STS | Screen_PR_Inquiry rev 0.7 | TBD |
+| TR-296 | Monthly | PR Inquiry | PRI-01 | Route | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_HEADER_ID | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-297 | Monthly | PR Inquiry | PRI-01 | Route Percentage | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_PERCENTAGE_VALUE | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-298 | Monthly | PR Inquiry | PRI-01 | Qty 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.ROUTE_QTY_20 | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-299 | Monthly | PR Inquiry | PRI-01 | Price 20 / 40 | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE.PRICE_20 | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-300 | Monthly | PR Inquiry | PRI-01 | Approval History | monthly.js | monthly-workflow.js | TBD | Screen_PR_Inquiry rev 0.7 | TBD |
+| TR-301 | Monthly | PR Inquiry | PRI-01 | Current PIC / PR date | monthly.js | monthly-workflow.js | ielp.CRITERIA_SCORE_DETAIL_FINAL.CREATED_BY | Screen_PR_Inquiry rev 0.7 | Revised |
+| TR-302 | Daily | Planning Truck Assignment | TA-01..05 | Order list | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.ORDER_NO | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-303 | Daily | Planning Truck Assignment | TA-01..05 | Delivery Date | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.ORDER_DATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-304 | Daily | Planning Truck Assignment | TA-01..05 | Trucking Company | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.COMPANY_ID | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-305 | Daily | Planning Truck Assignment | TA-01..05 | Origin / Destination | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.FROM_LOC | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-306 | Daily | Planning Truck Assignment | TA-01..05 | Truck Type | truck-assign.js | workflow.js | ielp.ORDER_CYCLE.TRUCK_TYPE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-307 | Daily | Planning Truck Assignment | TA-01..05 | Truck picker | truck-assign.js | workflow.js | ielp.MS_TRUCK_REGISTRATION.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-308 | Daily | Planning Truck Assignment | TA-01..05 | Assigned plate | truck-assign.js | workflow.js | ielp.DTP_2_DETAIL.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-309 | Daily | Planning Truck Assignment | TA-01..05 | Assigned driver | truck-assign.js | workflow.js | ielp.DTP_2_DETAIL.DRIVER_ID | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-310 | Daily | Planning Truck Assignment | TA-01..05 | Audit trail | truck-assign.js | workflow.js | ielp.ORDER_TRUCK_H.LICENSE_PLATE | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-311 | Daily | Planning Truck Assignment | TA-01..05 | LP status (accept / reject) | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-312 | Daily | Planning Truck Assignment | TA-01..05 | Reject Reason | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | Revised |
+| TR-313 | Daily | Planning Truck Assignment | TA-01..05 | Seal No | truck-assign.js | workflow.js | TBD | Screen_Planning_Truck_Assignment rev 0.5 | TBD |
+| TR-314 | SA | SA Approval | SA-01..03 | Order Number / Date | sa.js | sa-rules.js | ielp.ORDER_CYCLE.ORDER_NO | Screen_SA_Approval rev 0.7 | Revised |
+| TR-315 | SA | SA Approval | SA-01..03 | DTP Type | sa.js | sa-rules.js | ielp.DTP_HEADER.DTP_TYPE | Screen_SA_Approval rev 0.7 | TBD |
+| TR-316 | SA | SA Approval | SA-01..03 | Truck Company | sa.js | sa-rules.js | ielp.MS_TRUCKING_COMPANY.COMPANY_NAME | Screen_SA_Approval rev 0.7 | Revised |
+| TR-317 | SA | SA Approval | SA-01..03 | PO Number | sa.js | sa-rules.js | ielp.SA_DETAIL.PO_NUMBER | Screen_SA_Approval rev 0.7 | Revised |
+| TR-318 | SA | SA Approval | SA-01..03 | PO Validity / Currency | sa.js | sa-rules.js | TBD | Screen_SA_Approval rev 0.7 | TBD |
+| TR-319 | SA | SA Approval | SA-01..03 | CTR Size | sa.js | sa-rules.js | ielp.SA_DETAIL.CTR_SIZE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-320 | SA | SA Approval | SA-01..03 | Total KM | sa.js | sa-rules.js | ielp.TB_M_MILEAGE.MILEAGE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-321 | SA | SA Approval | SA-01..03 | Rate / KM | sa.js | sa-rules.js | ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE | Screen_SA_Approval rev 0.7 | TBD |
+| TR-322 | SA | SA Approval | SA-01..03 | Price (cost) | sa.js | sa-rules.js | ielp.SA_DETAIL.TOTAL_PRICE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-323 | SA | SA Approval | SA-01..03 | Order Route | sa.js | sa-rules.js | ielp.SA_DETAIL.ORDER_ROUTE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-324 | SA | SA Approval | SA-01..03 | Cycle route | sa.js | sa-rules.js | ielp.ORDER_CYCLE.FROM_LOC | Screen_SA_Approval rev 0.7 | Revised |
+| TR-325 | SA | SA Approval | SA-01..03 | SA number | sa.js | sa-rules.js | ielp.SA_DETAIL.SA_CODE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-326 | SA | SA Approval | SA-01..03 | SA header | sa.js | sa-rules.js | ielp.SA_HEADER.SA_HEADER_ID | Screen_SA_Approval rev 0.7 | Revised |
+| TR-327 | SA | SA Approval | SA-01..03 | Approved by / date | sa.js | sa-rules.js | ielp.SA_DETAIL.APPROVED_BY | Screen_SA_Approval rev 0.7 | Revised |
+| TR-328 | SA | SA Approval | SA-01..03 | Order flag | sa.js | sa-rules.js | ielp.ORDER_CYCLE.SA_CODE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-329 | SA | SA Approval | SA-01..03 | DTP flag | sa.js | sa-rules.js | ielp.DTP_2_DETAIL.IS_SA | Screen_SA_Approval rev 0.7 | Revised |
+| TR-330 | SA | SA Approval | SA-01..03 | Production Month (monthly) | sa.js | sa-rules.js | ielp.CRITERIA_SCORE_HEADER.CRITERIA_PERIODE | Screen_SA_Approval rev 0.7 | Revised |
+| TR-331 | SA | SA Approval | SA-01..03 | PO status (monthly) | sa.js | sa-rules.js | ielp.PO_HEADER.APPROVAL_STS | Screen_SA_Approval rev 0.7 | TBD |
+| TR-332 | SA | SA Approval | SA-01..03 | SA type | sa.js | sa-rules.js | ielp.SA_HEADER.SA_TYPE | Screen_SA_Approval rev 0.7 | TBD |
+| TR-333 | SA | SA Monitoring | SA-04..07 | SA No | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.SA_CODE | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-334 | SA | SA Monitoring | SA-04..07 | SA Type | sa-monitoring.js | sa-pas-rules.js | ielp.SA_HEADER.SA_TYPE | Screen_SA_Monitoring rev 0.6 | TBD |
+| TR-335 | SA | SA Monitoring | SA-04..07 | SA Det No | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.SA_DETAIL_ID | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-336 | SA | SA Monitoring | SA-04..07 | Delivery No / Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.DTP_DET_ID | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-337 | SA | SA Monitoring | SA-04..07 | Truck Company | sa-monitoring.js | sa-pas-rules.js | ielp.SA_HEADER.COMPANY_ID | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-338 | SA | SA Monitoring | SA-04..07 | PAS PR / PO No / PR Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.PAS_PR_NUMBER | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-339 | SA | SA Monitoring | SA-04..07 | Interface Status | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.PAS_STATUS | Screen_SA_Monitoring rev 0.6 | TBD |
+| TR-340 | SA | SA Monitoring | SA-04..07 | Route Code | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.ROUTE_HEADER_ID | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-341 | SA | SA Monitoring | SA-04..07 | Ctr Size | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.CTR_SIZE | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-342 | SA | SA Monitoring | SA-04..07 | Total KM / Rate / Currency | sa-monitoring.js | sa-pas-rules.js | TBD | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-343 | SA | SA Monitoring | SA-04..07 | Price | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.TOTAL_PRICE | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-344 | SA | SA Monitoring | SA-04..07 | WBS % | sa-monitoring.js | sa-pas-rules.js | ielp.SA_WBS_PERCENTAGE.WBS_PERCENTAGE | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-345 | SA | SA Monitoring | SA-04..07 | Approval Date | sa-monitoring.js | sa-pas-rules.js | ielp.SA_DETAIL.APPROVED_DATE | Screen_SA_Monitoring rev 0.6 | Revised |
+| TR-346 | SA | SA Monitoring | SA-04..07 | Integration log | sa-monitoring.js | sa-pas-rules.js | ielp.LOG_ITGPAS.STS_CODE | Screen_SA_Monitoring rev 0.6 | TBD |
+| TR-347 | Common | Menu / role | COM-01..02 | Menu tree / role access | index.html, master.html, monthly.html, app.js:510 | workflow.js canView, *-rules canCreate | see UISS | Screen_TCPBR_Menu_Authorization rev 0.1 (new) | Missing -> created |
+| TR-348 | SA | SA Monitoring (interface) | SA-06, INT-04 | SA send / PAS feedback | sa-monitoring.js:189-217 | sa-pas-rules.js send / applyFeedback | see UISS | Batch_SA_PAS_Interface rev 0.1 (new) | Missing -> created |
+| TR-349 | Daily | Planning Order (IPMS) | DTP-05, INT-05 | Load / Refresh from IPMS | dtp.js:60 pullIpms, :703 loadIpms | dtp-rules.js makeRecord | see UISS | Batch_IPMS_DTP_Interface rev 0.1 (new) | Missing -> created |
 
-Status count: Missing 4, Missing (created) 3, Revised 251, TBD 76, Verified 12.
+Status count: Missing 4, Missing (created) 3, Revised 254, TBD 76, Verified 12.

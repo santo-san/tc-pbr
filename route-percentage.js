@@ -7,11 +7,12 @@ const fmtKm = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 
 // ---------- Seed data (first rows as on the reference screen) ----------
 const ROUTES = [];
 const rpSeedAt = new Date(2026, 8, 1, 8, 0);
-[[['D1', 'S1', 'X1'], 7], [['D1', 'S1', 'D3'], 6], [['DPCMR', 'CYKRW'], 15], [['PRTGP', 'WHCKR'], 12], [['PRTGP', 'CYKRW'], 10], [['DPCMR', 'CYSTR'], 9],
- [['PRTGP', 'CYSTR'], 8], [['CYSTR', 'PRTGP'], 8], [['SNT', 'KRW'], 10], [['SNT', 'CKR'], 5], [['CKR', 'KRW'], 5]]
-  .forEach(([stops, percentage], i) => {
+// [stops, percentage, Qty Delivery per day (null = not set, PR Creation uses 1)]
+[[['D1', 'S1', 'X1'], 7, 2], [['D1', 'S1', 'D3'], 6, null], [['DPCMR', 'CYKRW'], 15, 3], [['PRTGP', 'WHCKR'], 12, 2], [['PRTGP', 'CYKRW'], 10, null], [['DPCMR', 'CYSTR'], 9, 4],
+ [['PRTGP', 'CYSTR'], 8, 3], [['CYSTR', 'PRTGP'], 8, 3], [['SNT', 'KRW'], 10, 2], [['SNT', 'CKR'], 5, null], [['CKR', 'KRW'], 5, 1]]
+  .forEach(([stops, percentage, qty], i) => {
     const d = RP.distance(stops, LOCATIONS, MILEAGES, distM);
-    ROUTES.push({ stops, code: RP.code(stops), description: RP.describe(stops, LOCATIONS), distance: d.km, estimated: d.estimated, percentage,
+    ROUTES.push({ stops, code: RP.code(stops), description: RP.describe(stops, LOCATIONS), distance: d.km, estimated: d.estimated, percentage, qty,
       status: RP.STATUS.ACTIVE, createdBy: 'admin', createdAt: new Date(rpSeedAt - i * 60000), changedBy: 'admin', changedAt: new Date(rpSeedAt - i * 60000), version: 1 });
   });
 
@@ -49,14 +50,17 @@ function rErrors(errors) {
   $('rAlert').innerHTML = errors._ ? `<div class="form-alert-m" style="margin:0 0 10px">${esc(errors._)}</div>` : '';
   $('rStopsMsg').textContent = errors.stops || '';
   $('rStops').classList.toggle('err', !!errors.stops);
-  const f = document.querySelector('.rp-row2 [data-f="percentage"]');
-  f.classList.toggle('err', !!errors.percentage); f.querySelector('.msg')?.remove();
-  if (errors.percentage) f.insertAdjacentHTML('beforeend', `<div class="msg">${esc(errors.percentage)}</div>`);
+  ['percentage', 'qty'].forEach(k => {
+    const f = document.querySelector(`.rp-row2 [data-f="${k}"]`);
+    f.classList.toggle('err', !!errors[k]); f.querySelector('.msg')?.remove();
+    if (errors[k]) f.insertAdjacentHTML('beforeend', `<div class="msg">${esc(errors[k])}</div>`);
+  });
 }
 function rSetForm(route) {
   rEditing = route ? { route, version: route.version } : null;
   rStops = route ? [...route.stops] : [];
   $('rPct').value = route ? route.percentage : '';
+  $('rQty').value = route?.qty ?? '';
   rPick.set(''); $('rTitle').textContent = route ? `Route Entry - Edit ${route.code}` : 'Route Entry';
   rErrors({}); rDrawEntry(); rRender();
 }
@@ -64,7 +68,7 @@ function rBusy(b) { rSaving = b; $('rSave').disabled = b; $('rClear').disabled =
 $('rClear').addEventListener('click', () => { rSetForm(null); toast('Form dikosongkan'); });
 $('rSave').addEventListener('click', () => {
   if (rSaving) return;   // prevent double submission
-  const form = { stops: rStops, percentage: $('rPct').value };
+  const form = { stops: rStops, percentage: $('rPct').value, qty: $('rQty').value };
   rBusy(true);
   setTimeout(() => {
     const res = RP.save(form, ROUTES, LOCATIONS, MILEAGES, distM, rEditing, USER, new Date());
@@ -76,7 +80,7 @@ $('rSave').addEventListener('click', () => {
 
 // ---------- List Active Route Percentage ----------
 // [key, label]
-const RCOLS = [['code', 'Route Code'], ['description', 'Description'], ['distance', 'Distance (Km)'], ['percentage', 'Percentage (%)'], ['createdBy', 'Created By'], ['changedAt', 'Changed Dt']];
+const RCOLS = [['code', 'Route Code'], ['description', 'Description'], ['distance', 'Distance (Km)'], ['percentage', 'Percentage (%)'], ['qty', 'Qty Delivery (Trip/Day)'], ['createdBy', 'Created By'], ['changedAt', 'Changed Dt']];
 const rState = { q: '', page: 1, size: 10, sort: '', hidden: new Set(['createdBy', 'changedAt']) };
 $('rViewMenu').innerHTML = RCOLS.map(([k, l]) => `<label><input type="checkbox" data-k="${k}" ${rState.hidden.has(k) ? '' : 'checked'}> ${l}</label>`).join('');
 $('rViewMenu').addEventListener('change', e => { const k = e.target.dataset.k; e.target.checked ? rState.hidden.delete(k) : rState.hidden.add(k); rRender(); });
@@ -100,6 +104,7 @@ function rRender() {
       <td><div class="opsi"><button data-opsi>Opsi &#9662;</button><div class="opsi-menu">
         <button data-redit="${i}">&#9998; Edit</button><button class="danger" data-roff="${i}">&#10006; Deactivate</button></div></div></td>
       ${cols.map(([k]) => k === 'percentage' ? `<td><input class="pct" data-pct="${i}" value="${r.percentage}" inputmode="decimal" aria-label="Percentage ${esc(r.code)}"></td>`
+        : k === 'qty' ? `<td><input class="pct qty" data-qty="${i}" value="${r.qty ?? ''}" placeholder="${RP.DEFAULT_QTY} (default)" inputmode="numeric" aria-label="Qty Delivery ${esc(r.code)}"></td>`
         : k === 'distance' ? `<td>${rVal(r, k)}${r.estimated ? ' <span class="rp-est" title="Includes a straight-line estimate for legs not in Master Mileage">est.</span>' : ''}</td>`
         : `<td>${esc(rVal(r, k))}</td>`).join('')}</tr>`;
   }).join('') : `<tr><td colspan="${cols.length + 1}" class="empty" style="text-align:center">${ROUTES.some(r => r.status === RP.STATUS.ACTIVE) ? 'No route found for the selected criteria.' : 'No active route found.'}</td></tr>`;
@@ -126,8 +131,17 @@ function rSavePct(inp) {
   if (rEditing?.route === r) $('rPct').value = r.percentage;
   rFlash = r; rRender(); toast(res.message);
 }
+// Qty Delivery changed directly in the list (CR 14-Dec-26): empty = not set (PR Creation uses 1)
+function rSaveQty(inp) {
+  const r = ROUTES[+inp.dataset.qty];
+  if (String(r.qty ?? '') === inp.value.trim()) return;
+  const res = RP.setQty(ROUTES, r, inp.value, USER, new Date());
+  if (!res.ok) { inp.classList.add('err'); toast(res.error); inp.value = r.qty ?? ''; setTimeout(() => inp.classList.remove('err'), 2500); return; }
+  if (rEditing?.route === r) { rEditing.version = r.version; $('rQty').value = r.qty ?? ''; }
+  rFlash = r; rRender(); toast(res.message);
+}
 $('rTbody').addEventListener('keydown', e => { if (e.target.matches('input.pct') && e.key === 'Enter') e.target.blur(); });
-$('rTbody').addEventListener('focusout', e => { if (e.target.matches('input.pct')) rSavePct(e.target); });
+$('rTbody').addEventListener('focusout', e => { if (e.target.matches('input.qty')) rSaveQty(e.target); else if (e.target.matches('input.pct')) rSavePct(e.target); });
 
 // Options: Edit / Deactivate
 $('rTbody').addEventListener('click', e => {

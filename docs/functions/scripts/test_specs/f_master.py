@@ -180,16 +180,22 @@ def price(u):
              ['Filters Periode, Trucking Company, Component, Status; list read only with Periode, Trucking Company, Component, Price, Effective Start / End, Status, audit; paging.', M(1)])]},
          {'title': 'Search Operation', 'items': [
           C('filter', 'Filter by period / partner / component / status', 'UISS: Item 3-8, 5.2, Msg no.2', ['Periode = 2026-11, Trucking Company = DNX, Component = KM, [Search].', 'Periode = 2030-01, [Search].', '[Cancel].'],
-            [f'Only DNX KM price of 202611 (from {P}.VALID_DT_FROM / VALID_DT_TO, PRICE_COMPONENT = KM - DCR-12).', M(2), 'Filters cleared, full list.']),
+            [f'Only DNX KM price of 202611 (from {P}.VALID_DT_FROM / VALID_DT_TO, PRICE_COMPONENT = KM - DCR-10).', M(2), 'Filters cleared, full list.']),
+          C('drv', '[CR 14-Dec-26] Component Fix Cost Driver', 'UISS: Item 5, Item 15, Item 16, 5.1 c, 5.2 c, 5.7 b', ['Open the Component filter.', 'Component = Fix Cost Driver (Monthly Price), [Search].', 'Periode = 2026-08, Trucking Company = PNJ, Component blank, [Search].'],
+            ['Options: Fix Cost Truck (Monthly Price), Fix Cost Driver (Monthly Price), Mileage (Price per KM).', "Only DRV rows: green badge 'Fix Cost Driver' with sub text 'Monthly Price', price per month (e.g. DNX 202612 = 6,650,000); PRICE_COMPONENT = DRV (DCR-10).",
+             "Three rows in the order Mileage, Fix Cost Truck (blue badge, formerly 'Fix Cost'), Fix Cost Driver."]),
           C('quick', 'Quick search and partner lookup', 'UISS: Item 9, Msg no.3, Msg no.4', ['Keyword "zzz".', 'Type "xyz" in Trucking Company.'], [M(3), M(4)]),
           C('status', 'Status column per validity', 'UISS: Item 20, 5.3', ['Check a current, a future and an expired price.'], ['Status Active / Future / Expired by today vs validity dates.'])]},
          {'title': 'Download Operation', 'items': [C('export', 'Export and empty export', 'UISS: Item 11, Msg no.5, Msg no.6, Log 1', ['Export .xls with rows.', 'Filter to no data, Export .xls.'], [M(5), u.L(1), M(6)])]},
          {'title': 'Price lookup (used by PR Creation)', 'items': [
           C('lookup', 'Lookup errors for production month', 'UISS: 5.4, Msg no.7, Msg no.8, Msg no.9, Log 3', ['Create PR for SRL 202611 (no KM price).', 'Partner with only expired price.', 'Partner with two valid prices for the same component.'],
-            [M(7), M(8), M(9), u.L(3)])]}]
+            [M(7), M(8), M(9), u.L(3)]),
+          C('drvlookup', '[CR 14-Dec-26] Fix Cost Driver missing: information only', 'UISS: 5.8 b-5, Msg no.7', ['Remove the DRV price of DNX 202612 (test DB); Create PR 2026-12 in PR Creation.'],
+            ['PR Creation: Fixed Cost Driver of DNX shows "-" with tooltip ' + M(7, {'Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM': 'Fix Cost Driver (Monthly Price)', 'Partner': 'DNX', 'YYYYMM': '202612'}) + '; Status empty and Submit PR still possible.'])]}]
     ab = [C('readerr', 'Price data cannot be read', 'UISS: Log 2', ['Stop the DB; open the screen.'], [u.L(2)])]
-    td = {'precondition': ['Prices synchronised from eCatalogue for DNX, PNJ, PBM, JMP, SRL (SRL without KM price from 202610).', 'DCR-12 (PRICE_COMPONENT) applied.'],
-          'sql_verify': [{'id': 'TD-10', 'tc': '{tc:filter}', 'title': 'Prices', 'sql': f"SELECT COMPANY_CODE, PRICE_COMPONENT, ROUTE_PRICE_VALUE, VALID_DT_FROM, VALID_DT_TO FROM {P} WHERE COMPANY_CODE = 'DNX' ORDER BY VALID_DT_FROM;"}]}
+    td = {'precondition': ['Prices synchronised from eCatalogue for DNX, PNJ, PBM, JMP, SRL (SRL without KM price from 202610), components FIX, DRV (CR 14-Dec-26) and KM.', 'DCR-10 (PRICE_COMPONENT FIX / DRV / KM) applied.'],
+          'sql_verify': [{'id': 'TD-10', 'tc': '{tc:filter}', 'title': 'Prices', 'sql': f"SELECT COMPANY_CODE, PRICE_COMPONENT, ROUTE_PRICE_VALUE, VALID_DT_FROM, VALID_DT_TO FROM {P} WHERE COMPANY_CODE = 'DNX' ORDER BY VALID_DT_FROM;"},
+                         {'id': 'TD-11', 'tc': '{tc:drv}', 'title': '[CR] Fix Cost Driver', 'sql': f"SELECT COMPANY_CODE, ROUTE_PRICE_VALUE, VALID_DT_FROM FROM {P} WHERE PRICE_COMPONENT = 'DRV' ORDER BY VALID_DT_FROM DESC, COMPANY_CODE;"}]}
     return {'header': u.header(), 'groups': g, 'abnormal': ab, 'test_data': td}
 
 
@@ -234,19 +240,30 @@ def kpi(u):
 
 def route_pct(u):
     M = u.M
-    g = [{'title': 'Initial', 'items': [C('open', 'Open screen', 'UISS: Item 1-28, 5.1, Msg no.15', [ADMIN, 'Open Master > Route Percentage.', 'Deactivate all routes (test DB), reopen.'], ['Route Entry with Location Pick and stops table; list of active routes with total percentage.', M(15)])]},
-         {'title': 'Search Operation', 'items': [C('search', 'Search and no result', 'UISS: Item 16, Msg no.16', ['Search "KRW".', 'Search "ZZZ".'], ['Matching routes.', M(16)])]},
+    g = [{'title': 'Initial', 'items': [C('open', 'Open screen', 'UISS: Item 1-30, 5.1, Msg no.15', [ADMIN, 'Open Master > Route Percentage.', 'Deactivate all routes (test DB), reopen.'], ['Route Entry with Location Pick, stops table, Percentage and Qty Delivery (Trip/Day, placeholder "1 (default when empty)"); list of active routes with Percentage and Qty Delivery columns and total percentage.', M(15)])]},
+         {'title': 'Search Operation', 'items': [C('search', 'Search and no result', 'UISS: Item 17, Msg no.16', ['Search "KRW".', 'Search "ZZZ".'], ['Matching routes.', M(16)])]},
          {'title': 'Add Operation', 'items': [
-          C('add', 'Create route with stops', 'UISS: Item 3-15, 5.2-5.4, Msg no.11, Log 1, Log 4', ['Pick D1, S1, K1E; Percentage = 12.5; [Save].'],
+          C('add', 'Create route with stops', 'UISS: Item 3-16, 5.2-5.4, Msg no.11, Log 1, Log 4', ['Pick D1, S1, K1E; Percentage = 12.5; Qty Delivery empty; [Save].'],
             ['Route Code / Description built from the stops; distance = sum of legs (mileage or straight-line estimate, log no.4).', M(11, {'Code': 'D1-S1-K1E'}),
-             'DB: ielp.MS_ROUTE_HEADER (ROUTE_PERCENTAGE_VALUE 12.5, DISTANCE_KM - DCR-21), ielp.MS_ROUTE_DETAIL (ROUTE_CODE, ROUTE_DESCR), MS_ROUTE_STOP rows (DCR-20).']),
+             'DB: ielp.MS_ROUTE_HEADER (ROUTE_PERCENTAGE_VALUE 12.5, DISTANCE_KM - DCR-15, QTY_DELIVERY NULL - DCR-45), ielp.MS_ROUTE_DETAIL (ROUTE_CODE, ROUTE_DESCR), MS_ROUTE_STOP rows (DCR-14).']),
           C('val', 'Stop and percentage validation', 'UISS: Item 5-8, Item 12, Msg no.1, Msg no.2, Msg no.3, Msg no.4, Msg no.5, Msg no.6, Msg no.7, Msg no.8, Msg no.9',
             ['Pick inactive X9; pick the last stop again; 11 stops; save with 1 stop; reorder to repeat a stop; existing route code; blank / 0 / 100.5 percentage; total > 100%.'],
             [M(1, {'Code': 'X9'}), M(2, {'Code': 'K1E'}), M(3), M(4), M(5, {'Code': 'S1'}), M(6, {'Code': 'D1-S1'}), M(7), M(8), M(9, {'t': '101'})])]},
-         {'title': 'Update Operation', 'items': [C('upd', 'Edit route / percentage in list', 'UISS: Item 18, 5.5, Msg no.12, Log 2', ['Opsi > Edit, move a stop, [Save].', 'Change percentage in the list.'], [M(12, {'Code': 'D1-S1-K1E'}), 'MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE updated.'])]},
+         {'title': 'Update Operation', 'items': [C('upd', 'Edit route / percentage in list', 'UISS: Item 23, 5.5, Msg no.12, Log 2', ['Opsi > Edit, move a stop, [Save].', 'Change percentage in the list.'], [M(12, {'Code': 'D1-S1-K1E'}), 'MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE updated.'])]},
          {'title': 'Deactivate Operation', 'items': [C('deact', 'Deactivate route', 'UISS: Msg no.13, Msg no.14, Log 3', ['Opsi > Deactivate, confirm.'], [M(13), M(14, {'Code': 'D1-S1-K1E'}), 'IS_DELETE set; percentage released.'])]}]
+    g.append({'title': '[CR 14-Dec-26] Qty Delivery', 'items': [
+     C('qty', 'Qty Delivery in Route Entry (add / edit)', 'UISS: Item 13, 5.4 step 4b, 5.10, Msg no.11, Msg no.12, Data Map blk 1, Data Map blk 3, Log 2',
+       ['Add route D1, S1, K1E with Percentage = 5 and Qty Delivery = 3; [Save].', 'Opsi > Edit the route; Qty Delivery shown 3; clear it; [Save].'],
+       [M(11, {'Code': 'D1_S1_K1E'}) + '; DB (SQL TD-11): QTY_DELIVERY = 3 (DCR-45).', M(12, {'Code': 'D1_S1_K1E'}) + "; QTY_DELIVERY = NULL; list shows the placeholder '1 (default)'; " + u.L(2)]),
+     C('qtyval', 'Qty Delivery validation', 'UISS: Item 13, 5.10 b, Msg no.17, Msg no.7', ['Qty Delivery = 0, [Save].', 'Qty Delivery = 1000 / 1.5 / abc, [Save].', 'Percentage blank and Qty Delivery = 0, [Save].', 'Qty Delivery = 1 and 999, [Save].'],
+       [M(17) + ' under the field; nothing saved.', M(17) + ' for each value.', M(7) + ' and ' + M(17) + ' shown together.', 'Both accepted (boundaries).']),
+     C('qtylist', 'Qty Delivery changed in the list', 'UISS: Item 24, 5.10 b, Msg no.12, Msg no.17, Data Map blk 7', ['Type 4 in Qty Delivery of D1_S1_X1, press Enter.', 'Type 0, leave the box.', 'Clear the value, leave the box.'],
+       [M(12, {'Code': 'D1_S1_X1'}) + '; QTY_DELIVERY = 4, VERSION + 1, UPDATED_BY / UPDATED_DATE.', M(17) + '; red box, old value 4 restored.', M(12, {'Code': 'D1_S1_X1'}) + "; QTY_DELIVERY = NULL, placeholder '1 (default)'."]),
+     C('qtypr', 'Qty Delivery used by PR Creation (default 1)', 'UISS: 5.7 b, 5.10 c', ['Set Qty Delivery of DPCMR_CYKRW = 3, leave D1_S1_D3 empty; open PR Creation 2026-12, [Create PR], Detail of DNX.'],
+       ["Detail: DPCMR_CYKRW Qty Delivery 3, Planned Cost 57 x 3 x 2,700 = 461,700; D1_S1_D3 '1 (default)', 18 x 1 x 2,700 = 48,600."], tbd='OP-07')]})
     ab = [C('version', 'Concurrency check', 'UISS: Msg no.10', ['A and B edit the same route.'], [M(10)]), C('dberr', 'DB error', 'UISS: Log 5', ['Stop DB; save.'], [u.L(5)])]
-    td = {'precondition': ['Active locations D1, S1, K1E; X9 inactive; mileage D1->S1 known, S1->K1E unknown (estimate).', 'DCR-20 / DCR-21 applied.']}
+    td = {'precondition': ['Active locations D1, S1, K1E; X9 inactive; mileage D1->S1 known, S1->K1E unknown (estimate).', 'DCR-14 / DCR-15 / DCR-45 (QTY_DELIVERY) applied.'],
+          'sql_verify': [{'id': 'TD-11', 'tc': '{tc:qty}, {tc:qtylist}', 'title': '[CR] Qty Delivery', 'sql': "SELECT h.ROUTE_HEADER_ID, d.ROUTE_CODE, h.ROUTE_PERCENTAGE_VALUE, h.QTY_DELIVERY, h.UPDATED_BY, h.UPDATED_DATE FROM ielp.MS_ROUTE_HEADER h JOIN ielp.MS_ROUTE_DETAIL d ON d.ROUTE_HEADER_ID = h.ROUTE_HEADER_ID WHERE d.ROUTE_CODE IN ('D1_S1_K1E', 'D1_S1_X1');  -- DCR-45"}]}
     return {'header': u.header(), 'groups': g, 'abnormal': ab, 'test_data': td}
 
 

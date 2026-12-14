@@ -6,7 +6,7 @@ Code: route-percentage.js, master-route-percentage.js
 
 | UISS | Type | Revision | Source | Screenshots |
 |---|---|---|---|---|
-| [UISS_Screen_Master_Route_Percentage](uiss/UISS_Screen_Master_Route_Percentage.xlsx) | screen | 0.3 (14-Nov-26) | [uiss/src/UISS_Screen_Master_Route_Percentage.json](uiss/src/UISS_Screen_Master_Route_Percentage.json) | 13 |
+| [UISS_Screen_Master_Route_Percentage](uiss/UISS_Screen_Master_Route_Percentage.xlsx) | screen | 0.4 (14-Dec-26) | [uiss/src/UISS_Screen_Master_Route_Percentage.json](uiss/src/UISS_Screen_Master_Route_Percentage.json) | 15 |
 
 Rules / specification (`uiss/`):
 

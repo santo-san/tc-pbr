@@ -124,7 +124,7 @@
   #prcTable td.num { text-align: right; white-space: nowrap; }
   #prcTable td.nw { white-space: nowrap; }
   .cmp { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 9.5px; font-weight: 600; }
-  .cmp.FIX { background: #e0ecff; color: #1e4f9a; } .cmp.KM { background: #fef3c7; color: #92400e; }
+  .cmp.FIX { background: #e0ecff; color: #1e4f9a; } .cmp.DRV { background: #dcfce7; color: #166534; } .cmp.KM { background: #fef3c7; color: #92400e; }
   .cmp-sub { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
   .pst { display: inline-block; padding: 2px 9px; border-radius: 10px; font-size: 9px; font-weight: 600; }
   .pst.Active { background: #dcfce7; color: #15803d; } .pst.Expired { background: #f3f4f6; color: #6b7280; } .pst.Future { background: #e0f2fe; color: #0369a1; }
@@ -241,7 +241,7 @@
   .rp-stops .none { color: var(--muted); text-align: center; padding: 14px; }
   .rp-row2 { display: flex; gap: 24px; border-top: 1px solid var(--line); padding-top: 14px; }
   .rp-row2 .f { width: 220px; }
-  .rp-row2 input#rPct { width: 100%; height: 30px; border: 1px solid #d5d9e0; border-radius: 6px; padding: 0 10px; font-family: inherit; font-size: 10.5px; }
+  .rp-row2 input#rQty, .rp-row2 input#rPct { width: 100%; height: 30px; border: 1px solid #d5d9e0; border-radius: 6px; padding: 0 10px; font-family: inherit; font-size: 10.5px; }
   .rp-entry .msg { color: var(--red); font-size: 9.5px; margin-top: 3px; }
   .rp-entry .err input, .rp-stops.err { border-color: var(--red); }
   .rp-actions { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
@@ -253,6 +253,7 @@
   #rpTable th:first-child, #rpTable td:first-child { text-align: center; width: 90px; }
   #rpTable th.sort { cursor: pointer; user-select: none; }
   #rpTable td input.pct { width: 100%; max-width: 260px; height: 28px; border: 1px solid #d5d9e0; border-radius: 4px; padding: 0 8px; font-family: inherit; font-size: 10px; }
+  #rpTable td input.pct.qty { max-width: 110px; }
   #rpTable td input.pct.err { border-color: var(--red); background: #fef2f2; }
   #rpTable tr.editing td { background: #eff6ff; }
   #rpTable tr.flash td { animation: priFlash 1.2s; }
@@ -551,7 +552,7 @@
         <div class="prc-filter">
           <div><label for="pPeriod">Periode</label><input type="text" id="pPeriod" placeholder="Select Month" onfocus="this.type='month'" onblur="if(!this.value)this.type='text'"></div>
           <div><label>Trucking Company</label><div class="combo" id="pPartner"></div></div>
-          <div><label for="pComp">Component</label><select id="pComp"><option value="">Select Component</option><option value="FIX">Fix Cost (Monthly Price)</option><option value="KM">Mileage (Price per KM)</option></select></div>
+          <div><label for="pComp">Component</label><select id="pComp"><option value="">Select Component</option><option value="FIX">Fix Cost Truck (Monthly Price)</option><option value="DRV">Fix Cost Driver (Monthly Price)</option><option value="KM">Mileage (Price per KM)</option></select></div>
           <div><label for="pStatus">Status</label><select id="pStatus"><option value="">All Status</option><option>Active</option><option>Expired</option><option>Future</option></select></div>
         </div>
         <div class="prc-btns">
@@ -654,6 +655,7 @@
         <div class="msg" id="rStopsMsg" style="margin:-8px 0 10px"></div>
         <div class="rp-row2">
           <div class="f" data-f="percentage"><label for="rPct">Percentage <span class="req">*</span></label><input id="rPct" inputmode="decimal"></div>
+          <div class="f" data-f="qty"><label for="rQty">Qty Delivery (Trip/Day)</label><input id="rQty" inputmode="numeric" placeholder="1 (default when empty)"></div>
           <div class="f"><label>Distance (Km)</label><input class="ro" id="rDist" readonly placeholder="Calculated by the system"></div>
         </div>
         <div class="rp-actions">

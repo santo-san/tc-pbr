@@ -7,7 +7,7 @@
   "function_name": "TBD PR Inquiry",
   "created_date": "28-Oct-26",
   "created_by": "Susanto",
-  "updated_date": "26-Nov-26",
+  "updated_date": "14-Dec-26",
   "updated_by": "Susanto"
  },
  "revisions": [
@@ -52,6 +52,13 @@
    "date": "26-Nov-26",
    "reviewed_by": "",
    "description": "PR Creation user review: Total Cost of a route-based PR = Planned Cost (Σ = Delivery Cost IDR/Day); detail text updated."
+  },
+  {
+   "revision": "0.7",
+   "author": "Susanto",
+   "date": "14-Dec-26",
+   "reviewed_by": "",
+   "description": "[CR 14-Dec-26] PR Creation detail: route columns Distance, Qty Delivery (not set = 1), Mileage Cost, Planned Cost = Distance × Qty Delivery × Mileage Cost; Total QTY = Σ Qty Delivery × working days; screenshot retaken."
   }
  ],
  "general": {
@@ -360,7 +367,7 @@
    "image": "img/UISS_Screen_PR_Inquiry/pri_04_supplier_scope.png"
   },
   {
-   "caption": "Detail of a PR from PR Creation: bundle info line and route columns (HTML mock-up, revision 26-Nov-26)",
+   "caption": "Detail of a PR from PR Creation: bundle info line, Qty Delivery and Planned Cost columns (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_PR_Inquiry/pri_05_bundle_detail.png"
   }
  ],
@@ -948,7 +955,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Route, Route Percentage, Number of Orders / Day, Distance (Km), Planned Cost (IDR) = Distance × Mileage Cost, Total Cost (IDR/Day) = Planned Cost (PR Creation revision: Total Cost = Σ Planned Cost)."
+   "description": "[CR 14-Dec-26] Route, Distance (Km), Qty Delivery (Trip/Day) - not set in Master Route Percentage = 1 (default), Mileage Cost (IDR/Km), Planned Cost (IDR/Day) = Distance × Qty Delivery × Mileage Cost. Route Percentage and Number of Orders are no longer shown. CSV download: same columns."
   },
   {
    "name": "Route-based PR from PR Creation (bundle): footer",
@@ -963,7 +970,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "'Delivery Cost: IDR x / day × n working days', Total QTY, 'Total PR Cost (Monthly Delivery Cost)'. Info line: PR type, PR Sequence, 'Bundle MM/YYYY-n: {trucking companies} (approved / rejected together)', working days, next process."
+   "description": "'Delivery Cost: IDR x / day × n working days', Total QTY = Σ Qty Delivery × working days, 'Total PR Cost (Monthly Delivery Cost)'. Info line: PR type, PR Sequence, 'Bundle MM/YYYY-n: {trucking companies} (approved / rejected together)', working days, next process."
   }
  ],
  "data_map": {
@@ -1105,7 +1112,7 @@
   {
    "type": "item",
    "marker": "b2.",
-   "text": "Route-based PR from PR Creation (bundle, revision 26-Nov-26): Number of Orders per day, Planned Cost = Distance × Mileage Cost, Total Cost (IDR/Day) = Planned Cost (Σ = Delivery Cost); footer Delivery Cost × Working Days = Total PR Cost. The info line names the trucking companies of the bundle.",
+   "text": "Route-based PR from PR Creation (bundle) [CR 14-Dec-26]: per route Distance, Qty Delivery (trips per day, not set = 1), Mileage Cost and Planned Cost = Distance × Qty Delivery × Mileage Cost (Σ = Delivery Cost); footer Delivery Cost × Working Days = Total PR Cost, Total QTY = Σ Qty Delivery × Working Days. The info line names the trucking companies of the bundle.",
    "level": 2
   },
   {

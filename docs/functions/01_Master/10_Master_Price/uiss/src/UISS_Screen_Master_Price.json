@@ -7,7 +7,7 @@
   "function_name": "TBD Master Price (Pricing Data)",
   "created_date": "30-Oct-26",
   "created_by": "Susanto",
-  "updated_date": "14-Nov-26",
+  "updated_date": "14-Dec-26",
   "updated_by": "Susanto"
  },
  "revisions": [
@@ -31,11 +31,18 @@
    "date": "14-Nov-26",
    "reviewed_by": "",
    "description": "[DB-R2] Conflicts resolved by decision 14-Nov-26: existing application logic kept; required DB changes listed as DB change requests (DCR-10)"
+  },
+  {
+   "revision": "0.4",
+   "author": "Susanto",
+   "date": "14-Dec-26",
+   "reviewed_by": "",
+   "description": "[CR 14-Dec-26] New price component Fix Cost Driver (DRV, Monthly Price) like the truck fix cost; 'Fix Cost' renamed 'Fix Cost Truck'. Objective, Item Desc Component (filter / grid), sort order, Operation 5.x, PR Monthly usage (information only), DCR-10 extended to FIX / DRV / KM, screenshots. Messages no. 7-9 also name the Fix Cost Driver."
   }
  ],
  "general": {
   "objective": [
-   "To monitor the price data from eCatalogue per Logistic Partner (Trucking Company): Fix Cost (Monthly Price) and Mileage (Price per KM).",
+   "To monitor the price data from eCatalogue per Logistic Partner (Trucking Company): Fix Cost Truck and Fix Cost Driver (Monthly Price) and Mileage (Price per KM).",
    "To show the validity of each price (Active, Expired, Future / Not Yet Active) from its effective period.",
    "To provide the price reference used when PR Monthly is generated. The screen is read only; prices are maintained in eCatalogue."
   ],
@@ -564,7 +571,7 @@
    "image": "img/UISS_Screen_Master_Price/ref3.png"
   },
   {
-   "caption": "2. Initial Mode - all price data (HTML mock-up)",
+   "caption": "2. Initial Mode - all price data: Mileage, Fix Cost Truck, Fix Cost Driver (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_Master_Price/a01_initial.png"
   },
   {
@@ -572,7 +579,7 @@
    "image": "img/UISS_Screen_Master_Price/a02_partner_combo.png"
   },
   {
-   "caption": "4. Result Mode - Periode 202608 + PNJ (HTML mock-up)",
+   "caption": "4. Result Mode - Periode 202608 + PNJ: three components (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_Master_Price/a03_search_result.png"
   },
   {
@@ -590,6 +597,10 @@
   {
    "caption": "8. Table View column selection (HTML mock-up)",
    "image": "img/UISS_Screen_Master_Price/a07_table_view.png"
+  },
+  {
+   "caption": "9. Result Mode - Component Fix Cost Driver (HTML mock-up, CR 14-Dec-26)",
+   "image": "img/UISS_Screen_Master_Price/a08_fix_cost_driver.png"
   }
  ],
  "items": [
@@ -672,7 +683,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Options: 'Fix Cost (Monthly Price)' = FIX, 'Mileage (Price per KM)' = KM. Blank = all.\nDB: Existing logic kept (DCR) - No component column; maybe ROUTE_PRICE_MAT_CODE / ROUTE_PRICE_MAT_FEATURE."
+   "description": "Options: 'Fix Cost Truck (Monthly Price)' = FIX, 'Fix Cost Driver (Monthly Price)' = DRV (CR 14-Dec-26), 'Mileage (Price per KM)' = KM. Blank = all.\nDB: Existing logic kept (DCR-10) - component column PRICE_COMPONENT (FIX / DRV / KM) on ielp.MS_ROUTE_PRICE."
   },
   {
    "name": "Status",
@@ -780,7 +791,7 @@
    "required": "",
    "format": "YYYYMM",
    "validation": "",
-   "description": "Production month of the price. Default sort: Periode descending, Mileage before Fix Cost, Trucking Company ascending.\nDB: ielp.MS_ROUTE_PRICE.VALID_DT_FROM datetime NULL [TBD]"
+   "description": "Production month of the price. Default sort: Periode descending, Mileage, Fix Cost Truck, Fix Cost Driver, Trucking Company ascending.\nDB: ielp.MS_ROUTE_PRICE.VALID_DT_FROM datetime NULL [TBD]"
   },
   {
    "name": "Trucking Company",
@@ -825,7 +836,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "FIX -> 'Fix Cost' badge with sub text 'Monthly Price'; KM -> 'Mileage' badge with sub text 'Price per KM'.\nDB: Existing logic kept (DCR) - No component column; maybe ROUTE_PRICE_MAT_CODE / ROUTE_PRICE_MAT_FEATURE."
+   "description": "FIX -> 'Fix Cost Truck' badge (blue), DRV -> 'Fix Cost Driver' badge (green, CR 14-Dec-26), both with sub text 'Monthly Price'; KM -> 'Mileage' badge with sub text 'Price per KM'.\nDB: Existing logic kept (DCR-10) - component column PRICE_COMPONENT (FIX / DRV / KM) on ielp.MS_ROUTE_PRICE."
   },
   {
    "name": "Price",
@@ -840,7 +851,7 @@
    "required": "",
    "format": "ZZZ,ZZZ,ZZZ,ZZ9",
    "validation": "",
-   "description": "IDR, number only (no unit shown). Fix Cost = per month; Mileage = per KM.\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised] float (UISS Number 15)."
+   "description": "IDR, number only (no unit shown). Fix Cost Truck / Fix Cost Driver = per month; Mileage = per KM.\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised] float (UISS Number 15)."
   },
   {
    "name": "Effective Start",
@@ -1058,7 +1069,7 @@
  ],
  "data_map": {
   "blocks": [],
-  "note": "Not applicable - this screen does not insert/update data. Price data is written by the eCatalogue interface (UISS-Batch, TBD)."
+  "note": "Not applicable - this screen does not insert/update data. Price data is written by the eCatalogue interface (UISS-Batch, TBD). Fix Cost Driver (DRV) comes from the same interface (material TBD, CR 14-Dec-26)."
  },
  "operation": [
   {
@@ -1081,7 +1092,7 @@
   {
    "type": "item",
    "marker": "c.",
-   "text": "Pricing Data List shows all price data, sorted by Periode descending, Mileage before Fix Cost, then Trucking Company; 10 rows per page. No data: message no. 1.",
+   "text": "Pricing Data List shows all price data, sorted by Periode descending, then Mileage, Fix Cost Truck, Fix Cost Driver, then Trucking Company; 10 rows per page. No data: message no. 1.",
    "level": 2
   },
   {
@@ -1110,7 +1121,7 @@
   {
    "type": "item",
    "marker": "c.",
-   "text": "Component: Fix Cost (Monthly Price) = FIX, Mileage (Price per KM) = KM.",
+   "text": "Component: Fix Cost Truck (Monthly Price) = FIX, Fix Cost Driver (Monthly Price) = DRV [CR 14-Dec-26], Mileage (Price per KM) = KM.",
    "level": 2
   },
   {
@@ -1251,7 +1262,7 @@
   {
    "type": "item",
    "marker": "b.",
-   "text": "Meaning by component: Fix Cost = IDR per month (SPK GAD: vehicle + driver rental for one month); Mileage = IDR per KM (vehicle maintenance cost x actual KM).",
+   "text": "Meaning by component: Fix Cost Truck = IDR per month (SPK GAD: truck / vehicle rental for one month); Fix Cost Driver = IDR per month (SPK GAD: driver for one month) [CR 14-Dec-26]; Mileage = IDR per KM (vehicle maintenance cost x actual KM).",
    "level": 2
   },
   {
@@ -1271,7 +1282,8 @@
     "No price: message no. 7; PR not generated for that partner / component.",
     "Only expired price: message no. 8; expired prices are never used for a new PR Monthly.",
     "More than one valid price: message no. 9 (data error).",
-    "Exactly one valid price: used in PR Monthly. Mileage cost = Price per KM x actual KM (Master Mileage)."
+    "Exactly one valid price: used in PR Monthly. Mileage cost = Price per KM x actual KM (Master Mileage).",
+    "[CR 14-Dec-26] Fix Cost Truck and Fix Cost Driver are shown in PR Creation as information only (not part of the PR amount); a missing Fix Cost Driver does not block PR Creation."
    ],
    "marker": "1.",
    "level": 3
@@ -1380,12 +1392,12 @@
      "TBD"
     ],
     [
-     "Component (FIX / KM)",
+     "Component (FIX / DRV / KM)",
      "TBD",
      "-",
      "-",
      "R/W",
-     "-",
+     "DCR-10: PRICE_COMPONENT",
      "Revised (DCR)"
     ],
     [
@@ -1482,7 +1494,7 @@
    "marker": "-",
    "level": 0,
    "items": [
-    "G-MPR-01 Price component: Existing logic kept: price components FIX (per month) and KM (per km) per partner and period (master-price.js). DCR-10: ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / KM).",
+    "G-MPR-01 Price component: Existing logic kept: price components FIX (truck, per month), DRV (driver, per month, CR 14-Dec-26) and KM (per km) per partner and period (master-price.js). DCR-10: ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / DRV / KM).",
     "G-MPR-02 Period: Existing logic kept: period YYYYMM derived from the validity dates (master-price.js periodStart / periodEnd). No DB change: mapping as stated."
    ]
   },
@@ -1499,7 +1511,8 @@
    "items": [
     "Which table the screen reads (MS_ROUTE_PRICE vs ITG_ECAT)",
     "ROUTE_PRICE_SIZE meaning",
-    "Currency (ROUTE_PRICE_CURRENCY) display"
+    "Currency (ROUTE_PRICE_CURRENCY) display",
+    "[CR 14-Dec-26] eCatalogue material / feature that identifies the Fix Cost Driver price (ROUTE_PRICE_MAT_CODE / ROUTE_PRICE_MAT_FEATURE?)."
    ]
   }
  ],
@@ -1566,15 +1579,15 @@
    "cause": "No price for the partner / component covering the production month (MP-05)",
    "type": "Error",
    "msg_id": "TBD",
-   "message": "No {Monthly Price | Price per KM} found in Master Price for {Partner} period {YYYYMM}.",
-   "action": "Ask GAD to register the price in eCatalogue; PR not generated for this partner / component"
+   "message": "No {Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} found in Master Price for {Partner} period {YYYYMM}.",
+   "action": "Ask GAD to register the price in eCatalogue; PR not generated for this partner / component. Fix Cost Driver (CR 14-Dec-26): information only, PR Creation still calculates"
   },
   {
    "event": "Generate PR Monthly",
    "cause": "Only an expired price covers the production month (MP-04)",
    "type": "Error",
    "msg_id": "TBD",
-   "message": "{Monthly Price | Price per KM} for {Partner} period {YYYYMM} is expired and cannot be used for a new PR Monthly.",
+   "message": "{Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} for {Partner} period {YYYYMM} is expired and cannot be used for a new PR Monthly.",
    "action": "Update the price in eCatalogue"
   },
   {
@@ -1582,7 +1595,7 @@
    "cause": "More than one valid price for the same partner / component / vehicle type and period (MP-06)",
    "type": "Error",
    "msg_id": "TBD",
-   "message": "More than one valid {Monthly Price | Price per KM} for {Partner} period {YYYYMM}. Please check eCatalogue data.",
+   "message": "More than one valid {Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} for {Partner} period {YYYYMM}. Please check eCatalogue data.",
    "action": "Correct the duplicate in eCatalogue"
   }
  ],

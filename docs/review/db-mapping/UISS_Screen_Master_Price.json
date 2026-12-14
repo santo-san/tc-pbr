@@ -191,13 +191,13 @@
   {
    "id": "G-MPR-01",
    "topic": "Price component",
-   "uiss": "FIX / KM components",
+   "uiss": "FIX / DRV / KM components (Fix Cost Truck, Fix Cost Driver CR 14-Dec-26, Mileage)",
    "code": "-",
    "db": "No component column in MS_ROUTE_PRICE",
    "data": "No sample data",
    "recommendation": "Confirm component identification (material code?)",
-   "decision": "Existing logic kept: price components FIX (per month) and KM (per km) per partner and period (master-price.js).",
-   "dcr": "ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / KM)",
+   "decision": "Existing logic kept: price components FIX (truck, per month), DRV (driver, per month, CR 14-Dec-26) and KM (per km) per partner and period (master-price.js).",
+   "dcr": "ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / DRV / KM)",
    "dcr_id": "DCR-10"
   },
   {

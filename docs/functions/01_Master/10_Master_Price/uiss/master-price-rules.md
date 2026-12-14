@@ -8,8 +8,9 @@ Mock-up: `master.html#price` (Master > Price, title "Pricing Data", following th
 
 | Component (screen) | Meaning | Basis | Unit |
 |---|---|---|---|
-| **Fix Cost** | Monthly Price | SPK GAD: rental of vehicle + driver for one month, per Logistic Partner | IDR / month |
-| **Mileage** | Price per KM | Vehicle maintenance cost, paid by actual KM traveled (Price per KM × actual KM) | IDR / KM |
+| **Fix Cost Truck** (FIX) | Monthly Price | SPK GAD: rental of the truck (vehicle) for one month, per Logistic Partner | IDR / month |
+| **Fix Cost Driver** (DRV, CR 14-Dec-26) | Monthly Price | SPK GAD: driver for one month, per Logistic Partner (like the truck fix cost) | IDR / month |
+| **Mileage** (KM) | Price per KM | Vehicle maintenance cost, paid by actual KM traveled (Price per KM × actual KM) | IDR / KM |
 
 ## 2. Screen
 
@@ -30,6 +31,7 @@ Mock-up: `master.html#price` (Master > Price, title "Pricing Data", following th
 | MP-05 | No price for the period: PR Monthly is not generated for that partner/component and the user is informed ("No ... found in Master Price for {partner} period {YYYYMM}.") |
 | MP-06 | More than one valid price for the same partner / component / vehicle type and period is a data error ("More than one valid ..."); overlaps are counted in the data check |
 | MP-08 | Periode filter shows prices whose effective period overlaps the selected month |
+| MP-10 | CR 14-Dec-26: component **Fix Cost Driver** (DRV) is listed, filtered and exported like the other components (sort: Mileage, Fix Cost Truck, Fix Cost Driver). PR Creation shows Fix Cost Truck and Fix Cost Driver for information only; a missing Fix Cost Driver does not block PR Creation. Messages: "No / ... Fix Cost Driver (Monthly Price) ..." |
 | MP-09 | Search is free text over the visible values and the partner name; Export .xls exports all filtered rows (Price as number) |
 
 ## 4. Open questions
@@ -48,7 +50,7 @@ The UISS of this function were revised against `docs/db/ELIPS_Schema.sql` ([DB-R
 ([../../review/12-db-change-requests.md](../../../../review/12-db-change-requests.md)). No sample data was available: value lists / status codes stay TBD.
 
 - **UISS_Screen_Master_Price** - tables: `ielp.ITG_ECAT`, `ielp.MS_ROUTE_PRICE`
-  - G-MPR-01 Price component: Existing logic kept: price components FIX (per month) and KM (per km) per partner and period (master-price.js). **DCR-10**: ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / KM)
+  - G-MPR-01 Price component: Existing logic kept: price components FIX (truck, per month), DRV (driver, per month, CR 14-Dec-26) and KM (per km) per partner and period (master-price.js). **DCR-10**: ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / DRV / KM)
   - G-MPR-02 Period: Existing logic kept: period YYYYMM derived from the validity dates (master-price.js periodStart / periodEnd). (no DB change)
 
 Full lists: [../../review/07-gap-analysis.md](../../../../review/07-gap-analysis.md), [../../review/12-db-change-requests.md](../../../../review/12-db-change-requests.md), [../../review/10-tbd-list.md](../../../../review/10-tbd-list.md).

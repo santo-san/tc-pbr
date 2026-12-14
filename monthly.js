@@ -464,13 +464,14 @@ function renderPcRoutes(d, q) {
   const rows = d.routes.filter(r => !q || (r.code + ' ' + r.description).toLowerCase().includes(q)).sort((a, b) => a.code < b.code ? -rs.sortDir : rs.sortDir);
   const pages = Math.max(1, Math.ceil(rows.length / rs.size)); rs.page = Math.min(rs.page, pages);
   const start = (rs.page - 1) * rs.size, view = rows.slice(start, start + rs.size);
-  // PR Creation revision 26-Nov-26: orders per day, Planned Cost = Distance x Mileage Cost, Total Cost = Planned Cost (PR Creation review: Total Cost = sum of Planned Cost)
+  // PR Creation CR 14-Dec-26: Qty Delivery (Trip/Day) of Master Route Percentage (not set = 1), Planned Cost = Distance x Qty Delivery x Mileage Cost,
+  // Delivery Cost = sum of Planned Cost; Total PR Cost = Delivery Cost x Working Days; Total QTY = sum of Qty Delivery x Working Days
   $('routeTable').innerHTML = `<thead><tr><th class="sortable" id="rSort" style="min-width:280px">Route <span class="arrow">${rs.sortDir === 1 ? '▲' : '▼'}</span></th>
-      <th>Route<br>Percentage</th><th>Number of<br>Orders / Day</th><th>Distance<br>(Km)</th><th>Planned Cost<br>(IDR)</th><th>Total Cost<br>(IDR/Day)</th></tr></thead>
-    <tbody>${view.map(r => `<tr><td class="rcell"><b>${r.code}</b><span>${esc(r.description)}</span></td><td>${r.percentage}%</td><td class="tq">${Number(r.orders).toFixed(2)}</td>
-      <td>${num(r.distance)}</td><td class="num">${num(r.planned ?? r.distance * r.priceKm)}</td><td class="num tp">${num(r.cost)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No Data Found</td></tr>'}</tbody>
-    <tfoot><tr><td style="text-align:right">Delivery Cost : IDR ${num(d.perDay ?? 0)} / day × ${d.workingDays} working days</td><td></td>
-      <td><span class="pill">${num(d.qty)}</span></td><td colspan="2" style="text-align:right">Total PR Cost (Monthly Delivery Cost) :</td><td><span class="pill">${num(d.price)}</span></td></tr></tfoot>`;
+      <th>Distance<br>(Km)</th><th>Qty Delivery<br>(Trip/Day)</th><th>Mileage Cost<br>(IDR/Km)</th><th>Planned Cost<br>(IDR/Day)</th></tr></thead>
+    <tbody>${view.map(r => `<tr><td class="rcell"><b>${r.code}</b><span>${esc(r.description)}</span></td><td>${num(r.distance)}</td>
+      <td class="tq">${r.qty ?? '-'}${r.qtySet === false ? ' (default)' : ''}</td><td class="num">${num(r.priceKm)}</td><td class="num tp">${num(r.cost)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No Data Found</td></tr>'}</tbody>
+    <tfoot><tr><td style="text-align:right">Delivery Cost : IDR ${num(d.perDay ?? 0)} / day × ${d.workingDays} working days</td>
+      <td style="text-align:right">Total QTY :</td><td><span class="pill">${num(d.qty)}</span></td><td style="text-align:right">Total PR Cost (Monthly Delivery Cost) :</td><td><span class="pill">${num(d.price)}</span></td></tr></tfoot>`;
   $('rInfo').textContent = rows.length ? `Showing ${start + 1} to ${start + view.length} of ${rows.length} records` : 'Showing 0 to 0 of 0 records';
   $('rPager').innerHTML = pagerHtml(rs.page, pages);
 }
@@ -490,10 +491,10 @@ function download(no) {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const head = [d.poNo ? 'PO Number' : 'PR Number', 'Production Month', 'Trucking Code', 'Trucking Name', 'Route', 'Route Description', 'Qty 20', 'Qty 40', 'Qty Total', 'Price 20', 'Price 40', 'Price Total'];
   if (d.type) {
-    const pcHead = [d.poNo ? 'PO Number' : 'PR Number', 'Production Month', 'PR Sequence', 'PR Type', 'Trucking Code', 'Trucking Name', 'Component / Route', 'Description', 'Route Percentage', 'Number of Orders (per day)', 'Distance (Km)', 'Mileage Cost (IDR/Km)', 'Total Cost (IDR/Day)'];
-    const body = d.type === PrCreation.TYPE.FIX ? [[no, d.prodMonth, d.rev, PrCreation.TYPE_LABEL[d.type], d.supplierCode, d.supplierName, 'FIX', 'Monthly Cost (E-Catalogue)', '', '', '', d.mileageRate, d.fixedCost]]
-      : d.routes.map(r => [no, d.prodMonth, d.rev, PrCreation.TYPE_LABEL[d.type], d.supplierCode, d.supplierName, r.code, r.description, r.percentage, r.orders, r.distance, r.priceKm, r.cost]);
-    const out = [pcHead, ...body, ['TOTAL', '', '', '', '', '', '', `Working Days ${d.workingDays ?? '-'}`, '', d.qty, '', d.perDay != null ? `Delivery Cost/Day ${d.perDay}` : '', d.price]].map(r => r.map(q).join(','));
+    const pcHead = [d.poNo ? 'PO Number' : 'PR Number', 'Production Month', 'PR Sequence', 'PR Type', 'Trucking Code', 'Trucking Name', 'Component / Route', 'Description', 'Distance (Km)', 'Qty Delivery (Trip/Day)', 'Mileage Cost (IDR/Km)', 'Planned Cost (IDR/Day)'];
+    const body = d.type === PrCreation.TYPE.FIX ? [[no, d.prodMonth, d.rev, PrCreation.TYPE_LABEL[d.type], d.supplierCode, d.supplierName, 'FIX', 'Monthly Cost (E-Catalogue)', '', '', d.mileageRate, d.fixedCost]]
+      : d.routes.map(r => [no, d.prodMonth, d.rev, PrCreation.TYPE_LABEL[d.type], d.supplierCode, d.supplierName, r.code, r.description, r.distance, r.qty, r.priceKm, r.cost]);
+    const out = [pcHead, ...body, ['TOTAL', '', '', '', '', '', '', `Working Days ${d.workingDays ?? '-'}`, '', d.qty, d.perDay != null ? `Delivery Cost/Day ${d.perDay}` : '', d.price]].map(r => r.map(q).join(','));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['﻿' + out.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
     a.download = `${no}.csv`; a.click(); URL.revokeObjectURL(a.href);

@@ -2,7 +2,9 @@
 // Prices come from eCatalogue (read only on the screen). Pure logic so it can be tested with Node.
 (function (root) {
   const COMPONENT = {
-    FIX: { code: 'FIX', label: 'Fix Cost', meaning: 'Monthly Price', unit: 'month', basis: 'SPK GAD: vehicle + driver rental for one month' },
+    FIX: { code: 'FIX', label: 'Fix Cost Truck', meaning: 'Monthly Price', unit: 'month', basis: 'SPK GAD: truck (vehicle) rental for one month' },
+    // CR 14-Dec-26: fix cost of the driver, published like the truck fix cost (monthly price per trucking company)
+    DRV: { code: 'DRV', label: 'Fix Cost Driver', meaning: 'Monthly Price', unit: 'month', basis: 'SPK GAD: driver for one month' },
     KM: { code: 'KM', label: 'Mileage', meaning: 'Price per KM', unit: 'KM', basis: 'Vehicle maintenance cost x actual KM traveled' },
   };
   const STATUS = { ACTIVE: 'Active', EXPIRED: 'Expired', FUTURE: 'Future' };
@@ -29,9 +31,11 @@
     const cands = list.filter(r => r.partner === partner && r.component === component && (!vehicleType || r.vehicleType === vehicleType)
       && r.effStart <= from && r.effEnd >= to);
     const usable = cands.filter(r => status(r, today) !== STATUS.EXPIRED);
-    if (!cands.length) return { ok: false, error: `No ${COMPONENT[component].meaning} found in Master Price for ${partner} period ${period}.` };
-    if (!usable.length) return { ok: false, error: `${COMPONENT[component].meaning} for ${partner} period ${period} is expired and cannot be used for a new PR Monthly.` };
-    if (usable.length > 1) return { ok: false, error: `More than one valid ${COMPONENT[component].meaning} for ${partner} period ${period}. Please check eCatalogue data.` };
+    // FIX / KM keep the existing message text; DRV (CR 14-Dec-26) names the component so it is not mixed up with the truck fix cost
+    const what = component === 'DRV' ? `${COMPONENT.DRV.label} (${COMPONENT.DRV.meaning})` : COMPONENT[component].meaning;
+    if (!cands.length) return { ok: false, error: `No ${what} found in Master Price for ${partner} period ${period}.` };
+    if (!usable.length) return { ok: false, error: `${what} for ${partner} period ${period} is expired and cannot be used for a new PR Monthly.` };
+    if (usable.length > 1) return { ok: false, error: `More than one valid ${what} for ${partner} period ${period}. Please check eCatalogue data.` };
     return { ok: true, record: usable[0], price: usable[0].price };
   }
 
@@ -46,12 +50,12 @@
 
   // Summary of active data: counts per status and partners without an active price per component
   function summary(list, partners, today) {
-    const s = { [STATUS.ACTIVE]: 0, [STATUS.EXPIRED]: 0, [STATUS.FUTURE]: 0, activeFix: 0, activeKm: 0, missing: { FIX: [], KM: [] } };
+    const s = { [STATUS.ACTIVE]: 0, [STATUS.EXPIRED]: 0, [STATUS.FUTURE]: 0, activeFix: 0, activeDrv: 0, activeKm: 0, missing: { FIX: [], DRV: [], KM: [] } };
     list.forEach(r => {
       const st = status(r, today); s[st]++;
-      if (st === STATUS.ACTIVE) s[r.component === 'FIX' ? 'activeFix' : 'activeKm']++;
+      if (st === STATUS.ACTIVE) s[{ FIX: 'activeFix', DRV: 'activeDrv', KM: 'activeKm' }[r.component]]++;
     });
-    partners.forEach(p => ['FIX', 'KM'].forEach(c => {
+    partners.forEach(p => ['FIX', 'DRV', 'KM'].forEach(c => {
       if (!list.some(r => r.partner === p && r.component === c && status(r, today) === STATUS.ACTIVE)) s.missing[c].push(p);
     }));
     s.overlaps = overlaps(list).length;

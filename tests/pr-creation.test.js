@@ -40,23 +40,36 @@ test('creation period: Month N-1 allowed, Month N per System Master (background)
   assert.strictEqual(PC.periodCheck('2027-01', today, true).error, PC.MSG.tooFar('2027-01', '2026-12'));
 });
 
-test('list = all trucking companies paid By Resources; Mileage / Fixed Cost from eCatalogue', () => {
+test('list = all trucking companies paid By Resources; Mileage / Fixed Cost Truck / Fixed Cost Driver from eCatalogue', () => {
   assert.deepStrictEqual(src.partners(), ['AGR', 'DNX', 'GIB', 'JMP', 'PBM']);
   const r = PC.calculate('DNX', '2026-12', src);
   assert.strictEqual(r.fixed, 28500000); assert.strictEqual(r.mileage, 2700);
+  assert.strictEqual(r.driver, 6650000); assert.strictEqual(r.driverNote, '');   // CR 14-Dec-26: Fix Cost Driver, information only
+  const noDrv = PC.calculate('DNX', '2026-12', { ...src, price: (p, c, per) => c === 'DRV' ? { ok: false, error: 'x' } : src.price(p, c, per) });
+  assert.strictEqual(noDrv.driver, null); assert.strictEqual(PC.abnormality(noDrv), null);   // missing driver price does not block
 });
 
-test('detail: Planned Cost = Distance x Mileage Cost; Total Cost = sum of Planned Cost (orders per day only for the quantity)', () => {
-  const r = PC.calculate('DNX', '2026-12', src), totalPct = src.routes().reduce((s, x) => s + x.percentage, 0);
+test('detail (CR 14-Dec-26): Planned Cost = Distance x Qty Delivery x Mileage Cost; Qty not set = 1; Total Cost = sum of Planned Cost', () => {
+  const r = PC.calculate('DNX', '2026-12', src);
   assert.strictEqual(r.lines.length, src.routes().length);
   r.lines.forEach(l => {
-    assert.strictEqual(l.orders, Math.round(4 * l.percentage / totalPct * 100) / 100);
-    assert.strictEqual(l.planned, l.distance * 2700);
+    const route = src.routes().find(x => x.code === l.code);
+    assert.strictEqual(l.qty, route.qty ?? 1); assert.strictEqual(l.qtySet, route.qty != null);
+    assert.strictEqual(l.planned, l.distance * l.qty * 2700);
     assert.strictEqual(l.cost, l.planned);
   });
-  const dp = r.lines.find(l => l.code === 'DPCMR_CYKRW');   // 15 % of 95 %, 57 Km
-  assert.deepStrictEqual([dp.orders, dp.planned, dp.cost], [0.63, 153900, 153900]);
-  assert.strictEqual(r.perDay, r.lines.reduce((s, l) => s + l.planned, 0)); assert.strictEqual(r.perDay, 393 * 2700);
+  const dp = r.lines.find(l => l.code === 'DPCMR_CYKRW');   // 57 Km x 3 trips
+  assert.deepStrictEqual([dp.qty, dp.planned, dp.cost], [3, 461700, 461700]);
+  const df = r.lines.find(l => l.code === 'D1_S1_D3');      // Qty Delivery not set -> default 1
+  assert.deepStrictEqual([df.qty, df.qtySet, df.planned], [1, false, 18 * 2700]);
+  assert.strictEqual(r.perDay, r.lines.reduce((s, l) => s + l.planned, 0)); assert.strictEqual(r.perDay, 742 * 2700);
+});
+
+test('all Qty Delivery empty: every route counts once (default 1)', () => {
+  const none = { ...src, routes: () => src.routes().map(x => ({ ...x, qty: null })) };
+  const r = PC.calculate('DNX', '2026-12', none);
+  assert(r.lines.every(l => l.qty === 1 && !l.qtySet));
+  assert.strictEqual(r.perDay, src.routes().reduce((s, x) => s + x.distance, 0) * 2700);
 });
 
 test('List Summary: Delivery Cost/Day = sum of Total Cost; Monthly Delivery Cost = Delivery Cost x Working Days', () => {
@@ -108,6 +121,7 @@ test('Submit PR as VPLD Staff: one bundle, same sequence and bundle id, full app
   assert(res.ok); assert.strictEqual(res.done.length, 5); assert.strictEqual(res.message, PC.MSG.submitted('2026-12', 1, 5, res.done.map(p => p.prNo).join(', ')));
   assert(res.done.every(p => p.rev === 1 && p.bundle === '2026-12#1' && p.bundleSize === 5 && p.prodMonth === '12/2026-1'));
   assert(res.done.every(p => WF.prStatus(p) === 'Waiting SH' && p.price === p.perDay * 22));
+  assert(res.done.every(p => p.qty === 22 * 23 && p.routes.every(l => l.qty >= 1)));   // TOTAL_TRIP = sum of Qty Delivery (23) x Working Days
   assert.strictEqual(new Set(res.done.map(p => p.prNo)).size, 5);
 });
 

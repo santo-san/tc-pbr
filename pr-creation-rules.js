@@ -8,6 +8,7 @@
   const TYPE = { FIX: 'FIX', ROUTE: 'ROUTE' };   // FIX kept only to display PRs created before the revision
   const TYPE_LABEL = { FIX: 'Monthly PR - Fixed Cost', ROUTE: 'Route-Based PR for LP Operations' };
   const routeComponent = code => `ROUTE:${code}`;
+  const DEFAULT_QTY = 1;   // = MasterRoutePercentage.DEFAULT_QTY: Qty Delivery of a route that is not set (CR 14-Dec-26)
 
   const MSG = {
     monthReq: 'Operational Month is required.',
@@ -36,7 +37,6 @@
     return ymOf(d);
   }
   const period = ym => ym.replace('-', '');   // eCatalogue period YYYYMM
-  const round2 = v => Math.round(v * 100) / 100;
 
   // ---------- Header validation, authorization and creation period ----------
   // PC-01: Operational Month is the only parameter
@@ -72,24 +72,25 @@
   const initialPr = (prs, partner, ym) => prsOf(prs, partner, ym).sort((a, b) => a.rev - b.rev)[0] || null;
 
   // ---------- Calculation (one List Summary row per trucking company) ----------
-  // Detail per active route of Master Route Percentage:
-  //   Number of Orders (per day) = Order Sharing (daily QTY) x Route % / total active Route %
-  //   Planned Cost              = Distance (Km) x Mileage Cost (IDR/Km)
-  //   Total Cost                = sum of Planned Cost (user review 26-Nov-26, OP-14: the pop-up shows Route, Distance, Planned Cost only)
-  // Delivery Cost (IDR/Day) = Total Cost; Monthly Delivery Cost = Delivery Cost x Working Days.
-  // Orders per day are kept for the PR quantity (TOTAL_TRIP) only; they are not part of the cost.
-  function routeLines({ dailyOrders, routes, priceKm }) {
-    const totalPct = routes.reduce((s, r) => s + r.percentage, 0);
+  // Detail per active route of Master Route Percentage (CR 14-Dec-26):
+  //   Qty Delivery (Trip/Day) = Qty Delivery of the route in Master Route Percentage; not set = DEFAULT_QTY (1)
+  //   Planned Cost            = Distance (Km) x Qty Delivery x Mileage Cost (IDR/Km)
+  //   Total Cost              = sum of Planned Cost (IDR/Day)
+  // Header: Delivery Cost (IDR/Day) = Total Cost; Monthly Delivery Cost (PR monthly mileage cost) = Delivery Cost x Working Days.
+  // PR quantity (TOTAL_TRIP) = sum of Qty Delivery x Working Days. Route percentage is kept on the line for reference only.
+  function routeLines({ routes, priceKm }) {
     return routes.map(r => {
-      const orders = totalPct ? round2(dailyOrders * r.percentage / totalPct) : 0, planned = r.distance * priceKm;
-      return { code: r.code, description: r.description, percentage: r.percentage, distance: r.distance, orders, priceKm, planned, cost: Math.round(planned) };
+      const qtySet = r.qty != null, qty = qtySet ? r.qty : DEFAULT_QTY, planned = r.distance * qty * priceKm;
+      return { code: r.code, description: r.description, percentage: r.percentage, distance: r.distance, qty, qtySet, priceKm, planned, cost: Math.round(planned) };
     });
   }
   function calculate(partner, ym, src) {
     const per = period(ym), row = { partner, ym, errors: {} };
     row.workingDays = src.workingDays(ym);
     const fix = src.price(partner, 'FIX', per), km = src.price(partner, 'KM', per);
-    row.fixed = fix.ok ? fix.price : null; row.fixedNote = fix.ok ? '' : fix.error;   // information only (OP-6)
+    row.fixed = fix.ok ? fix.price : null; row.fixedNote = fix.ok ? '' : fix.error;   // Fix Cost Truck: information only (OP-6)
+    const drv = src.price(partner, 'DRV', per);   // Fix Cost Driver (CR 14-Dec-26): information only, like the truck fix cost
+    row.driver = drv.ok ? drv.price : null; row.driverNote = drv.ok ? '' : drv.error;
     row.mileage = km.ok ? km.price : null;
     if (!km.ok) row.errors.km = km.error;
     else if (!(km.price > 0)) row.errors.km = MSG.zeroPrice(partner, per);   // price 0 (user review 2, 26-Nov-26)
@@ -100,7 +101,7 @@
     if (row.dailyOrders == null) row.errors.sharing = MSG.noSharing(partner);
     else if (!(row.dailyOrders > 0)) row.errors.orders = MSG.noOrders(partner);
     if (routes.length && row.dailyOrders > 0 && km.ok && km.price > 0) {
-      row.lines = routeLines({ dailyOrders: row.dailyOrders, routes, priceKm: km.price });
+      row.lines = routeLines({ routes, priceKm: km.price });
       row.perDay = row.lines.reduce((s, l) => s + l.cost, 0);
     } else Object.assign(row, { lines: [], perDay: null });
     row.monthlyTotal = row.perDay != null && row.workingDays != null ? row.perDay * row.workingDays : null;
@@ -121,12 +122,12 @@
     const ab = abnormality(row);
     if (ab) return { ...base, ok: false, abnormal: true, error: ab };
     const used = usedComponents(prs, p, row.ym, prStatus);
-    const planned = row.lines.filter(l => l.orders > 0), fresh = planned.filter(l => !used.has(routeComponent(l.code)));
+    const planned = row.lines.filter(l => l.qty > 0), fresh = planned.filter(l => !used.has(routeComponent(l.code)));
     if (!fresh.length) return { ...base, ok: false, included: true, error: MSG.dupRoutes(p, [...new Set(planned.map(l => used.get(routeComponent(l.code))))].join(', ')) };
     const perDay = fresh.reduce((s, l) => s + l.cost, 0), amount = perDay * row.workingDays;
     if (!(amount > 0)) return { ...base, ok: false, abnormal: true, error: MSG.badAmount(p) };
     return { ...base, ok: true, components: fresh.map(l => routeComponent(l.code)), lines: fresh, perDay, amount,
-      qty: Math.round(fresh.reduce((s, l) => s + l.orders, 0) * row.workingDays), skipped: planned.length - fresh.length };
+      qty: fresh.reduce((s, l) => s + l.qty, 0) * row.workingDays, skipped: planned.length - fresh.length };
   }
   // PC-07 / PC-12: the whole operational month in one bundle; Submit only when no trucking company is abnormal
   function planBundle(rows, prs, prStatus) {
@@ -156,7 +157,7 @@
       type: TYPE.ROUTE, components: prep.components, parentPrNo: prep.parent && prep.parent !== prNo ? prep.parent : null, bundle, bundleSize,
       percentage: shareTotal && row.dailyOrders ? Math.round(row.dailyOrders / shareTotal * 1000) / 10 : 0,
       routes: prep.lines, qty: prep.qty, perDay: prep.perDay, price: prep.amount, workingDays: row.workingDays, dailyOrders: row.dailyOrders,
-      fixedCost: row.fixed, mileageRate: row.mileage, nextProcess: 'Daily order assignment, then SA',
+      fixedCost: row.fixed, driverCost: row.driver, mileageRate: row.mileage, nextProcess: 'Daily order assignment, then SA',
       prDate: at, createdBy: actor.userId, approval, history: [],
     };
     const note = [skipped.length ? `${skipped.join(', ')} Skip: PR submitted by ${actor.level}` : '', `Bundle ${row.ym} sequence ${prep.seq} (${bundleSize} PR)`].filter(Boolean).join(' · ');
@@ -176,7 +177,7 @@
     return { ok: true, done, bundle, seq: plan.seq, total: plan.total, message: MSG.submitted(plan.ym, plan.seq, done.length, done.map(p => p.prNo).join(', ')) };
   }
 
-  const api = { TYPE, TYPE_LABEL, MSG, routeComponent, ymOf, ymAdd, period, validateHeader, canCreate, periodCheck, nextSequence, bundleId,
+  const api = { TYPE, TYPE_LABEL, MSG, DEFAULT_QTY, routeComponent, ymOf, ymAdd, period, validateHeader, canCreate, periodCheck, nextSequence, bundleId,
     usedComponents, initialPr, routeLines, calculate, abnormality, priceStatus, dataErrors, prepare, planBundle, initialApproval, buildPR, submitBundle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PrCreation = api;

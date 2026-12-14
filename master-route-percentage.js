@@ -2,7 +2,7 @@
 // that decides which routes (and how much) go into PR creation. Pure logic so it can be tested with Node.
 (function (root) {
   const STATUS = { ACTIVE: 'Active', INACTIVE: 'Inactive' };
-  const MAX_STOPS = 10, MAX_TOTAL = 100;
+  const MAX_STOPS = 10, MAX_TOTAL = 100, MAX_QTY = 999, DEFAULT_QTY = 1;
   const MSG = {
     locInactive: c => `Location ${c} is not an active location in Master Location.`,
     sameAsLast: c => `Location ${c} is already the last stop of the route.`,
@@ -11,6 +11,7 @@
     adjacent: c => `Location ${c} cannot follow itself. Please change the order.`,
     pctReq: 'Percentage is required.',
     pctRange: 'Percentage must be a number greater than 0 and at most 100, with max 2 decimals.',
+    qtyRange: `Qty Delivery must be a whole number from 1 to ${MAX_QTY}, or empty (PR Creation then uses ${DEFAULT_QTY}).`,
     total: (t) => `Total percentage of active routes would be ${t}%. The maximum is ${MAX_TOTAL}%.`,
     dup: c => `Route ${c} already exists. Please edit the existing route.`,
     conc: 'Error in Update because of concurrency check.',
@@ -63,6 +64,16 @@
     return { value: +v };
   }
 
+  // ---------- Qty Delivery (trips per day of the route, CR 14-Dec-26) ----------
+  // Optional: empty = not set; PR Creation then uses DEFAULT_QTY (1)
+  function checkQty(value) {
+    const v = String(value ?? '').trim();
+    if (!v) return { value: null };
+    if (!/^\d+$/.test(v) || +v < 1 || +v > MAX_QTY) return { error: MSG.qtyRange };
+    return { value: +v };
+  }
+  const qtyOf = route => route.qty ?? DEFAULT_QTY;
+
   function validate(form, routes, locations, self) {
     const e = {}, stops = form.stops || [];
     if (stops.length < 2) e.stops = MSG.minStops;
@@ -75,6 +86,8 @@
     }
     const p = checkPct(form.percentage, routes, self);
     if (p.error) e.percentage = p.error;
+    const q = checkQty(form.qty);
+    if (q.error) e.qty = q.error;
     return e;
   }
 
@@ -84,7 +97,7 @@
     const errors = validate(form, routes, locations, self);
     if (Object.keys(errors).length) return { ok: false, errors };
     const stops = [...form.stops], d = distance(stops, locations, mileages, distanceMeters);
-    const data = { stops, code: code(stops), description: describe(stops, locations), distance: d.km, estimated: d.estimated, percentage: checkPct(form.percentage, routes, self).value };
+    const data = { stops, code: code(stops), description: describe(stops, locations), distance: d.km, estimated: d.estimated, percentage: checkPct(form.percentage, routes, self).value, qty: checkQty(form.qty).value };
     if (self) {
       Object.assign(self, data, { changedBy: user, changedAt: now, version: self.version + 1 });
       return { ok: true, route: self, message: MSG.updated(self.code) };
@@ -99,6 +112,13 @@
     const p = checkPct(value, routes, route);
     if (p.error) return { ok: false, error: p.error };
     Object.assign(route, { percentage: p.value, changedBy: user, changedAt: now, version: route.version + 1 });
+    return { ok: true, message: MSG.updated(route.code) };
+  }
+  // Inline change of the Qty Delivery in the list
+  function setQty(routes, route, value, user, now) {
+    const q = checkQty(value);
+    if (q.error) return { ok: false, error: q.error };
+    Object.assign(route, { qty: q.value, changedBy: user, changedAt: now, version: route.version + 1 });
     return { ok: true, message: MSG.updated(route.code) };
   }
   function deactivate(routes, route, user, now) {
@@ -119,7 +139,7 @@
     return Object.fromEntries(parts.filter(p => p.q > 0).map(p => [p.r.code, p.q]));
   }
 
-  const api = { STATUS, MAX_STOPS, MAX_TOTAL, MSG, code, describe, distance, addStop, moveStop, label, totalActive, checkPct, validate, save, setPercentage, deactivate, split };
+  const api = { STATUS, MAX_STOPS, MAX_TOTAL, MAX_QTY, DEFAULT_QTY, MSG, checkQty, qtyOf, setQty, code, describe, distance, addStop, moveStop, label, totalActive, checkPct, validate, save, setPercentage, deactivate, split };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MasterRoutePercentage = api;
 })(this);

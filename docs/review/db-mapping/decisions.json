@@ -70,8 +70,8 @@
   "dcr_id": "DCR-09"
  },
  "G-MPR-01": {
-  "decision": "Existing logic kept: price components FIX (per month) and KM (per km) per partner and period (master-price.js).",
-  "dcr": "ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / KM)",
+  "decision": "Existing logic kept: price components FIX (truck, per month), DRV (driver, per month, CR 14-Dec-26) and KM (per km) per partner and period (master-price.js).",
+  "dcr": "ADD ielp.MS_ROUTE_PRICE.PRICE_COMPONENT varchar(3) (FIX / DRV / KM)",
   "dcr_id": "DCR-10"
  },
  "G-MPR-02": {
@@ -298,6 +298,12 @@
   "decision": "Existing logic kept (CR 16-Nov-26, Edit & Approve): new order status 'Waiting TM Approval'; VPLD TM edits the delivery data (existing columns of DTP_2_DETAIL / ORDER_CYCLE, history in LOG_ACTIVITY_ORDER PARAM_REQ / PARAM_RES) and approves it (workflow.js tmEdit / tmApprove); finish scan uses the existing ORDER_CYCLE.FINISH_ORDER_DATE / FINISH_ORDER_BY / FINISH_BY_LP.",
   "dcr": "ADD ielp.DTP_2_DETAIL.TM_EDIT_BY varchar(500), TM_EDIT_DATE datetime, TM_APPROVE_BY varchar(500), TM_APPROVE_DATE datetime; INSERT ielp.MS_STATUS row 'Waiting TM Approval' (STATUS_CODE TBD)",
   "dcr_id": "DCR-44",
+  "after_auto": true
+ },
+ "G-MRP-04": {
+  "decision": "Existing logic kept (CR 14-Dec-26): Qty Delivery (trips per day) per route, optional; PR Creation uses 1 when not set (master-route-percentage.js checkQty / qtyOf, pr-creation-rules.js routeLines).",
+  "dcr": "ADD ielp.MS_ROUTE_HEADER.QTY_DELIVERY int NULL",
+  "dcr_id": "DCR-45",
   "after_auto": true
  }
 }

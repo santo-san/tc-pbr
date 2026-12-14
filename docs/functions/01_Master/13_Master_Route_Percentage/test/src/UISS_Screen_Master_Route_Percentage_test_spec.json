@@ -5,7 +5,7 @@
   "function_id": "TBD",
   "function_name": "Master Route Percentage",
   "uiss_name": "UISS-Screen Master Route Percentage",
-  "uiss_rev": "0.3",
+  "uiss_rev": "0.4",
   "sa_name": "Susanto",
   "tester": "",
   "programmer": ""
@@ -17,14 +17,14 @@
     {
      "key": "open",
      "case": "Open screen",
-     "ref": "UISS: Item 1-28, 5.1, Msg no.15",
+     "ref": "UISS: Item 1-30, 5.1, Msg no.15",
      "procedure": [
       "Login as IELP Admin (Master screens: every role, decision G-COM-01).",
       "Open Master > Route Percentage.",
       "Deactivate all routes (test DB), reopen."
      ],
      "expected": [
-      "Route Entry with Location Pick and stops table; list of active routes with total percentage.",
+      "Route Entry with Location Pick, stops table, Percentage and Qty Delivery (Trip/Day, placeholder \"1 (default when empty)\"); list of active routes with Percentage and Qty Delivery columns and total percentage.",
       "Msg no.15 (Info): 'No active route found.'"
      ]
     }
@@ -36,7 +36,7 @@
     {
      "key": "search",
      "case": "Search and no result",
-     "ref": "UISS: Item 16, Msg no.16",
+     "ref": "UISS: Item 17, Msg no.16",
      "procedure": [
       "Search \"KRW\".",
       "Search \"ZZZ\"."
@@ -54,14 +54,14 @@
     {
      "key": "add",
      "case": "Create route with stops",
-     "ref": "UISS: Item 3-15, 5.2-5.4, Msg no.11, Log 1, Log 4",
+     "ref": "UISS: Item 3-16, 5.2-5.4, Msg no.11, Log 1, Log 4",
      "procedure": [
-      "Pick D1, S1, K1E; Percentage = 12.5; [Save]."
+      "Pick D1, S1, K1E; Percentage = 12.5; Qty Delivery empty; [Save]."
      ],
      "expected": [
       "Route Code / Description built from the stops; distance = sum of legs (mileage or straight-line estimate, log no.4).",
       "Msg no.11 (Info): 'Route D1-S1-K1E has been successfully created.'",
-      "DB: ielp.MS_ROUTE_HEADER (ROUTE_PERCENTAGE_VALUE 12.5, DISTANCE_KM - DCR-21), ielp.MS_ROUTE_DETAIL (ROUTE_CODE, ROUTE_DESCR), MS_ROUTE_STOP rows (DCR-20)."
+      "DB: ielp.MS_ROUTE_HEADER (ROUTE_PERCENTAGE_VALUE 12.5, DISTANCE_KM - DCR-15, QTY_DELIVERY NULL - DCR-45), ielp.MS_ROUTE_DETAIL (ROUTE_CODE, ROUTE_DESCR), MS_ROUTE_STOP rows (DCR-14)."
      ]
     },
     {
@@ -91,7 +91,7 @@
     {
      "key": "upd",
      "case": "Edit route / percentage in list",
-     "ref": "UISS: Item 18, 5.5, Msg no.12, Log 2",
+     "ref": "UISS: Item 23, 5.5, Msg no.12, Log 2",
      "procedure": [
       "Opsi > Edit, move a stop, [Save].",
       "Change percentage in the list."
@@ -118,6 +118,68 @@
       "Msg no.14 (Info): 'Route D1-S1-K1E has been deactivated and is no longer used in PR creation.'",
       "IS_DELETE set; percentage released."
      ]
+    }
+   ]
+  },
+  {
+   "title": "[CR 14-Dec-26] Qty Delivery",
+   "items": [
+    {
+     "key": "qty",
+     "case": "Qty Delivery in Route Entry (add / edit)",
+     "ref": "UISS: Item 13, 5.4 step 4b, 5.10, Msg no.11, Msg no.12, Data Map blk 1, Data Map blk 3, Log 2",
+     "procedure": [
+      "Add route D1, S1, K1E with Percentage = 5 and Qty Delivery = 3; [Save].",
+      "Opsi > Edit the route; Qty Delivery shown 3; clear it; [Save]."
+     ],
+     "expected": [
+      "Msg no.11 (Info): 'Route D1_S1_K1E has been successfully created.'; DB (SQL TD-11): QTY_DELIVERY = 3 (DCR-45).",
+      "Msg no.12 (Info): 'Route D1_S1_K1E has been successfully updated.'; QTY_DELIVERY = NULL; list shows the placeholder '1 (default)'; Log no.2 (Info): 'Route {Code} updated by {User}: percentage {old} -> {new}, Qty Delivery {old} -> {new}, stops {old} -> {new}.'"
+     ]
+    },
+    {
+     "key": "qtyval",
+     "case": "Qty Delivery validation",
+     "ref": "UISS: Item 13, 5.10 b, Msg no.17, Msg no.7",
+     "procedure": [
+      "Qty Delivery = 0, [Save].",
+      "Qty Delivery = 1000 / 1.5 / abc, [Save].",
+      "Percentage blank and Qty Delivery = 0, [Save].",
+      "Qty Delivery = 1 and 999, [Save]."
+     ],
+     "expected": [
+      "Msg no.17 (Error): 'Qty Delivery must be a whole number from 1 to 999, or empty (PR Creation then uses 1).' under the field; nothing saved.",
+      "Msg no.17 (Error): 'Qty Delivery must be a whole number from 1 to 999, or empty (PR Creation then uses 1).' for each value.",
+      "Msg no.7 (Error): 'Percentage is required.' and Msg no.17 (Error): 'Qty Delivery must be a whole number from 1 to 999, or empty (PR Creation then uses 1).' shown together.",
+      "Both accepted (boundaries)."
+     ]
+    },
+    {
+     "key": "qtylist",
+     "case": "Qty Delivery changed in the list",
+     "ref": "UISS: Item 24, 5.10 b, Msg no.12, Msg no.17, Data Map blk 7",
+     "procedure": [
+      "Type 4 in Qty Delivery of D1_S1_X1, press Enter.",
+      "Type 0, leave the box.",
+      "Clear the value, leave the box."
+     ],
+     "expected": [
+      "Msg no.12 (Info): 'Route D1_S1_X1 has been successfully updated.'; QTY_DELIVERY = 4, VERSION + 1, UPDATED_BY / UPDATED_DATE.",
+      "Msg no.17 (Error): 'Qty Delivery must be a whole number from 1 to 999, or empty (PR Creation then uses 1).'; red box, old value 4 restored.",
+      "Msg no.12 (Info): 'Route D1_S1_X1 has been successfully updated.'; QTY_DELIVERY = NULL, placeholder '1 (default)'."
+     ]
+    },
+    {
+     "key": "qtypr",
+     "case": "Qty Delivery used by PR Creation (default 1)",
+     "ref": "UISS: 5.7 b, 5.10 c",
+     "procedure": [
+      "Set Qty Delivery of DPCMR_CYKRW = 3, leave D1_S1_D3 empty; open PR Creation 2026-12, [Create PR], Detail of DNX."
+     ],
+     "expected": [
+      "Detail: DPCMR_CYKRW Qty Delivery 3, Planned Cost 57 x 3 x 2,700 = 461,700; D1_S1_D3 '1 (default)', 18 x 1 x 2,700 = 48,600."
+     ],
+     "tbd": "OP-07"
     }
    ]
   }
@@ -149,7 +211,15 @@
  "test_data": {
   "precondition": [
    "Active locations D1, S1, K1E; X9 inactive; mileage D1->S1 known, S1->K1E unknown (estimate).",
-   "DCR-20 / DCR-21 applied."
+   "DCR-14 / DCR-15 / DCR-45 (QTY_DELIVERY) applied."
+  ],
+  "sql_verify": [
+   {
+    "id": "TD-11",
+    "tc": "{tc:qty}, {tc:qtylist}",
+    "title": "[CR] Qty Delivery",
+    "sql": "SELECT h.ROUTE_HEADER_ID, d.ROUTE_CODE, h.ROUTE_PERCENTAGE_VALUE, h.QTY_DELIVERY, h.UPDATED_BY, h.UPDATED_DATE FROM ielp.MS_ROUTE_HEADER h JOIN ielp.MS_ROUTE_DETAIL d ON d.ROUTE_HEADER_ID = h.ROUTE_HEADER_ID WHERE d.ROUTE_CODE IN ('D1_S1_K1E', 'D1_S1_X1');  -- DCR-45"
+   }
   ]
  }
 }

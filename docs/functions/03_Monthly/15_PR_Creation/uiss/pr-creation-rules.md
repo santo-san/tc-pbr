@@ -8,11 +8,15 @@ the bundle is approved or rejected together in PR Approval and each approved PR 
 **Generate Route Plan → Create PR** (calculate), **Create PR → Submit PR** (send to approval); bundle approval (no partial approval);
 new List Summary columns / formulas; read-only detail pop-up. The Fixed Cost PR is no longer created here (OP-11).
 
+**CR 14-Dec-26 (user):** the detail comes from Master Route Percentage multiplied by the route's **Qty Delivery** (trips per day; a route
+without Qty Delivery counts as **1**); the header multiplies by the working days = PR monthly mileage cost. List column *Fixed Cost* renamed
+**Fixed Cost Truck**, new column **Fixed Cost Driver** (Pricing Data component DRV, information only).
+
 - **Mock-up:** `monthly.html#pr-creation`
 - **Rules:** [`pr-creation-rules.js`](../../../../../pr-creation-rules.js) · bundle approval: [`monthly-workflow.js`](../../../../../monthly-workflow.js) (`approveBundle`, `rejectBundle`)
 - **Data sources:** [`pr-sources.js`](../../../../../pr-sources.js)
 - **Unit tests:** [`tests/pr-creation.test.js`](../../../../../tests/pr-creation.test.js)
-- **UISS:** [`UISS_Screen_PR_Creation.xlsx`](UISS_Screen_PR_Creation.xlsx) (rev 0.7)
+- **UISS:** [`UISS_Screen_PR_Creation.xlsx`](UISS_Screen_PR_Creation.xlsx) (rev 0.8)
 
 ---
 
@@ -22,8 +26,8 @@ new List Summary columns / formulas; read-only detail pop-up. The Fixed Cost PR 
 |---|---|
 | PR record, number, sequence | PR structure of `monthly.js`: PR number `{LP}{YY}{MM}{running no.}`, `rev` = PR Sequence, Production Month `MM/YYYY-seq`; `bundle` = `{YYYY-MM}#{seq}` |
 | Approval hierarchy | `monthly-workflow.js`: levels `LEVELS` (SH, DpH, DH), Skip rule, PO creation after the last approval; applied to every PR of the bundle |
-| Mileage Cost / Fixed Cost | Master Price (E-Catalogue): `MasterPrice.priceForPR` (Price per KM; Monthly Price for information) |
-| Routes | Master Route Percentage: active routes, percentage and distance |
+| Mileage Cost / Fixed Cost Truck / Fixed Cost Driver | Master Price (E-Catalogue): `MasterPrice.priceForPR` (Price per KM; Monthly Price FIX / DRV for information) |
+| Routes | Master Route Percentage: active routes, distance and **Qty Delivery** (not set = 1, CR 14-Dec-26) |
 | Daily orders per LP | Master KPI: **Order Sharing = orders per day** (KP-09); defines the trucking companies of the list |
 | Working days | TMMIN Calendar: working days per operational month |
 | Creation period, creators | System Master parameter (read in the background) and authorization configuration (`pr-sources.js`) |
@@ -38,9 +42,9 @@ new List Summary columns / formulas; read-only detail pop-up. The Fixed Cost PR 
 | Header | Title "PR Creation - List Summary"; buttons **Create PR** (calculate), **Submit PR** (send the bundle to approval), **Export** (List Summary / Route Plan Detail .xls) |
 | Parameters | **Operational Month*** only; **PR Sequence** (read only, one number for the bundle). Cancel resets |
 | Alert | Only the view-only notice and the creation period error (no info chips, no abnormality alert) |
-| List Summary | No., Trucking Company (all By Resources), Mileage Cost (IDR/Km), Fixed Cost (IDR/Month, information), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost (IDR), Status, Detail. Total row: Fixed Cost, Delivery Cost, Monthly Delivery Cost. No check box, no PR Amount |
+| List Summary | No., Trucking Company (all By Resources), Mileage Cost (IDR/Km), Fixed Cost Truck and Fixed Cost Driver (IDR/Month, information), Working Days, Delivery Cost (IDR/Day), Monthly Delivery Cost (IDR), Status, Detail. Total row: Fixed Cost Truck / Driver, Delivery Cost, Monthly Delivery Cost. No check box, no PR Amount |
 | Footer | "Showing x to y of z records", **Total PR Cost (bundle, n trucking companies)**, pager. Search on trucking company; Column show / hide |
-| Detail pop-up | Read only, no header information: Route, Distance, Planned Cost, **Total Cost (IDR/Day)** row. Route Percentage and Number of Orders are not shown (still used in the calculation). Closed with × only |
+| Detail pop-up | Read only, no header information: Route, Distance, **Qty Delivery (Trip/Day)** (not set: `1 (default)`), Planned Cost, **Total Cost (IDR/Day)** row with Σ Qty Delivery. Route Percentage and Number of Orders are not shown. Closed with × only |
 | Status | Empty. Filled (red) only when the **Price per KM** of the detail is not found or is **0** |
 
 Confirmation dialog before Submit PR (one line per trucking company, total, approval path, Current PIC). When Submit PR is not possible, a dialog lists the problems: price problems, other data errors (TMMIN Calendar, Route Percentage, Order Sharing, amount) and the trucking companies already in an active PR. Loading indicators while calculating and submitting. Toast on success.
@@ -51,21 +55,23 @@ Confirmation dialog before Submit PR (one line per trucking company, total, appr
 
 ### 3.1 Fixed Cost
 
-No longer created by this screen (OP-11). The Monthly Price is shown in the List Summary for information only (OP-16).
+No longer created by this screen (OP-11). The Monthly Price of the truck (FIX) and of the driver (DRV, CR 14-Dec-26) is shown in the List Summary for information only (OP-16, OP-18); a missing driver price is not an abnormality.
 
 ### 3.2 Route-Based PR (per trucking company)
 
 ```
-Number of Orders (route, per day) = Order Sharing (Master KPI) × Route % ÷ Σ active Route %   (2 decimals)
-Planned Cost (route)              = Distance (Km) × Mileage Cost (IDR/Km, E-Catalogue)
-Total Cost (pop-up row)           = Σ Planned Cost of the routes                             (OP-14, decided by user review)
-Delivery Cost (IDR/Day)           = Total Cost
-Monthly Delivery Cost (IDR)       = Delivery Cost (IDR/Day) × Working Days (TMMIN Calendar)  = PR amount
+Qty Delivery (route, trips per day) = Qty Delivery of the route in Master Route Percentage; not set = 1   (CR 14-Dec-26)
+Planned Cost (route)                = Distance (Km) × Qty Delivery × Mileage Cost (IDR/Km, E-Catalogue)
+Total Cost (pop-up row)             = Σ Planned Cost of the routes
+Delivery Cost (IDR/Day)             = Total Cost
+Monthly Delivery Cost (IDR)         = Delivery Cost (IDR/Day) × Working Days (TMMIN Calendar)  = PR monthly mileage cost = PR amount
+PR quantity (TOTAL_TRIP)            = Σ Qty Delivery of the new routes × Working Days
 ```
 
-Example (DNX, December 2026): route DPCMR_CYKRW Planned Cost 57 Km × IDR 2,700 = IDR 153,900; Total Cost = Σ Planned Cost of the
-11 routes (393 Km × IDR 2,700) = IDR 1,061,100 = Delivery Cost / day; Monthly Delivery Cost IDR 1,061,100 × 22 = IDR 23,344,200.
-Number of Orders (Order Sharing × Route % ÷ Σ Route %) is used only for the PR quantity (TOTAL_TRIP), not for the cost.
+Example (DNX, December 2026): route DPCMR_CYKRW 57 Km × 3 × IDR 2,700 = IDR 461,700; route D1_S1_D3 (Qty Delivery not set) 18 Km × 1 ×
+IDR 2,700 = IDR 48,600; Total Cost = Σ Distance × Qty of the 11 routes (742 Km) × IDR 2,700 = IDR 2,003,400 = Delivery Cost / day;
+Monthly Delivery Cost IDR 2,003,400 × 22 = IDR 44,074,800; quantity 23 trips × 22 = 506. Route percentage and Order Sharing are not part of the cost
+(Order Sharing still defines the trucking companies of the list).
 
 ---
 
@@ -111,8 +117,8 @@ Number of Orders (Order Sharing × Route % ÷ Σ Route %) is used only for the P
 
 ## 6. Tests
 
-`node tests/pr-creation.test.js` runs 15 tests (all passing): mandatory Operational Month; authorization; creation period; list of
-trucking companies and E-Catalogue prices; detail formulas (orders per day, Planned Cost, Total Cost); Delivery Cost / Monthly Delivery
+`node tests/pr-creation.test.js` runs 17 tests (all passing): mandatory Operational Month; authorization; creation period; list of
+trucking companies and E-Catalogue prices (incl. Fix Cost Driver); detail formulas (Qty Delivery with default 1, Planned Cost, Total Cost; all Qty empty); Delivery Cost / Monthly Delivery
 Cost; abnormalities; bundle plan with one sequence; Submit PR blocked by an abnormality (nothing created); Submit PR by VPLD Staff and
 by VPLD Section Head (SH Skip); bundle approve / reject (no partial approval, PO per trucking company); sequence after a rejected bundle
 and additional bundle with only new routes; sequence taken in the meantime; PR without bundle still approved alone.
@@ -129,7 +135,9 @@ Revision 26-Nov-26 (default assumption in brackets; UISS Operation Desc 5.10):
 13. **OP-13 Submit with an abnormal trucking company:** block the whole bundle? *(yes, blocked until corrected)*
 14. **OP-14 Total Cost per route:** *decided (user review 26-Nov-26)*: Total Cost = Σ Planned Cost; Number of Orders not shown and not part of the cost.
 15. **OP-15 Reject / Return of a bundle:** where do the trucking companies go back, and does the next submit use a new sequence? *(reject at any level rejects the whole bundle back to PR Creation; new sequence; a PO rejected by GA still returns only its own PR)*
-16. **OP-16 Fixed Cost column:** still shown? *(yes, information only)*
+16. **OP-16 Fixed Cost column:** still shown? *(yes, information only; renamed Fixed Cost Truck)*
+17. **OP-17 Qty Delivery per trucking company (CR 14-Dec-26):** Qty Delivery is per route, so every trucking company gets the same trips and quantity per route. Split it over the trucking companies (e.g. by Order Sharing) or keep it per trucking company? *(same Qty Delivery for every trucking company, as requested; not set = 1)*
+18. **OP-18 Fixed Cost Driver (CR 14-Dec-26):** information only like the Fixed Cost Truck, or part of a future Fixed Cost PR? *(information only, not stored in the PR)*
 
 Earlier questions (still open unless noted):
 
@@ -154,5 +162,7 @@ The UISS of this function were revised against `docs/db/ELIPS_Schema.sql` ([DB-R
   - G-MO-01 PR document: Existing logic kept: one PR per trucking company (PR_NO_DET) under the period PR (CRITERIA_SCORE_HEADER). (no DB change)
   - G-MO-02 Approval levels: Existing logic kept: approval levels SH / DpH / DH; stored as APPROVAL_CLASS values with APPROVAL_STS. **DCR-34**: Register APPROVAL_CLASS / APPROVAL_STS values - data, no column change
   - G-PRC-01 (revision 26-Nov-26): route-based PR only; the Fixed Cost PR is no longer created by this screen (OP-11). One bundle = one `CRITERIA_SCORE_HEADER` row (CRITERIA_PERIODE + PR_SEQ), one `CRITERIA_SCORE_DETAIL_FINAL` row (PR_NO_DET) per trucking company. (no DB change)
+
+  - G-MRP-04 Qty Delivery (CR 14-Dec-26): read from the route; **DCR-45**: ADD ielp.MS_ROUTE_HEADER.QTY_DELIVERY int NULL (NULL = 1)
 
 Full lists: [../../review/07-gap-analysis.md](../../../../review/07-gap-analysis.md), [../../review/12-db-change-requests.md](../../../../review/12-db-change-requests.md), [../../review/10-tbd-list.md](../../../../review/10-tbd-list.md).

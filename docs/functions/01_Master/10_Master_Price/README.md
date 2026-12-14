@@ -6,7 +6,7 @@ Code: price.js, master-price.js
 
 | UISS | Type | Revision | Source | Screenshots |
 |---|---|---|---|---|
-| [UISS_Screen_Master_Price](uiss/UISS_Screen_Master_Price.xlsx) | screen | 0.3 (14-Nov-26) | [uiss/src/UISS_Screen_Master_Price.json](uiss/src/UISS_Screen_Master_Price.json) | 8 |
+| [UISS_Screen_Master_Price](uiss/UISS_Screen_Master_Price.xlsx) | screen | 0.4 (14-Dec-26) | [uiss/src/UISS_Screen_Master_Price.json](uiss/src/UISS_Screen_Master_Price.json) | 9 |
 
 Rules / specification (`uiss/`):
 

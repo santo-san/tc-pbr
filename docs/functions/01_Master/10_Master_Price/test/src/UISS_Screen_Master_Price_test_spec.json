@@ -5,7 +5,7 @@
   "function_id": "TBD",
   "function_name": "Master Price (Pricing Data)",
   "uiss_name": "UISS-Screen Master Price",
-  "uiss_rev": "0.3",
+  "uiss_rev": "0.4",
   "sa_name": "Susanto",
   "tester": "",
   "programmer": ""
@@ -43,9 +43,24 @@
       "[Cancel]."
      ],
      "expected": [
-      "Only DNX KM price of 202611 (from ielp.MS_ROUTE_PRICE.VALID_DT_FROM / VALID_DT_TO, PRICE_COMPONENT = KM - DCR-12).",
+      "Only DNX KM price of 202611 (from ielp.MS_ROUTE_PRICE.VALID_DT_FROM / VALID_DT_TO, PRICE_COMPONENT = KM - DCR-10).",
       "Msg no.2 (Info): 'No price data found for the selected criteria.'",
       "Filters cleared, full list."
+     ]
+    },
+    {
+     "key": "drv",
+     "case": "[CR 14-Dec-26] Component Fix Cost Driver",
+     "ref": "UISS: Item 5, Item 15, Item 16, 5.1 c, 5.2 c, 5.7 b",
+     "procedure": [
+      "Open the Component filter.",
+      "Component = Fix Cost Driver (Monthly Price), [Search].",
+      "Periode = 2026-08, Trucking Company = PNJ, Component blank, [Search]."
+     ],
+     "expected": [
+      "Options: Fix Cost Truck (Monthly Price), Fix Cost Driver (Monthly Price), Mileage (Price per KM).",
+      "Only DRV rows: green badge 'Fix Cost Driver' with sub text 'Monthly Price', price per month (e.g. DNX 202612 = 6,650,000); PRICE_COMPONENT = DRV (DCR-10).",
+      "Three rows in the order Mileage, Fix Cost Truck (blue badge, formerly 'Fix Cost'), Fix Cost Driver."
      ]
     },
     {
@@ -106,10 +121,21 @@
       "Partner with two valid prices for the same component."
      ],
      "expected": [
-      "Msg no.7 (Error): 'No {Monthly Price | Price per KM} found in Master Price for {Partner} period {YYYYMM}.'",
-      "Msg no.8 (Error): '{Monthly Price | Price per KM} for {Partner} period {YYYYMM} is expired and cannot be used for a new PR Monthly.'",
-      "Msg no.9 (Error): 'More than one valid {Monthly Price | Price per KM} for {Partner} period {YYYYMM}. Please check eCatalogue data.'",
+      "Msg no.7 (Error): 'No {Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} found in Master Price for {Partner} period {YYYYMM}.'",
+      "Msg no.8 (Error): '{Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} for {Partner} period {YYYYMM} is expired and cannot be used for a new PR Monthly.'",
+      "Msg no.9 (Error): 'More than one valid {Monthly Price | Fix Cost Driver (Monthly Price) | Price per KM} for {Partner} period {YYYYMM}. Please check eCatalogue data.'",
       "Log no.3 (Warning): 'Price lookup failed for {Partner} {Component} period {YYYYMM}: {Reason}.'"
+     ]
+    },
+    {
+     "key": "drvlookup",
+     "case": "[CR 14-Dec-26] Fix Cost Driver missing: information only",
+     "ref": "UISS: 5.8 b-5, Msg no.7",
+     "procedure": [
+      "Remove the DRV price of DNX 202612 (test DB); Create PR 2026-12 in PR Creation."
+     ],
+     "expected": [
+      "PR Creation: Fixed Cost Driver of DNX shows \"-\" with tooltip Msg no.7 (Error): 'No Fix Cost Driver (Monthly Price) found in Master Price for DNX period 202612.'; Status empty and Submit PR still possible."
      ]
     }
    ]
@@ -130,8 +156,8 @@
  ],
  "test_data": {
   "precondition": [
-   "Prices synchronised from eCatalogue for DNX, PNJ, PBM, JMP, SRL (SRL without KM price from 202610).",
-   "DCR-12 (PRICE_COMPONENT) applied."
+   "Prices synchronised from eCatalogue for DNX, PNJ, PBM, JMP, SRL (SRL without KM price from 202610), components FIX, DRV (CR 14-Dec-26) and KM.",
+   "DCR-10 (PRICE_COMPONENT FIX / DRV / KM) applied."
   ],
   "sql_verify": [
    {
@@ -139,6 +165,12 @@
     "tc": "{tc:filter}",
     "title": "Prices",
     "sql": "SELECT COMPANY_CODE, PRICE_COMPONENT, ROUTE_PRICE_VALUE, VALID_DT_FROM, VALID_DT_TO FROM ielp.MS_ROUTE_PRICE WHERE COMPANY_CODE = 'DNX' ORDER BY VALID_DT_FROM;"
+   },
+   {
+    "id": "TD-11",
+    "tc": "{tc:drv}",
+    "title": "[CR] Fix Cost Driver",
+    "sql": "SELECT COMPANY_CODE, ROUTE_PRICE_VALUE, VALID_DT_FROM FROM ielp.MS_ROUTE_PRICE WHERE PRICE_COMPONENT = 'DRV' ORDER BY VALID_DT_FROM DESC, COMPANY_CODE;"
    }
   ]
  }

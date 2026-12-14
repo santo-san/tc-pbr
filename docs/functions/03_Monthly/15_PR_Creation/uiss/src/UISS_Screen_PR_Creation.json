@@ -7,7 +7,7 @@
   "function_name": "TBD PR Creation",
   "created_date": "01-Nov-26",
   "created_by": "Susanto",
-  "updated_date": "26-Nov-26",
+  "updated_date": "14-Dec-26",
   "updated_by": "Susanto"
  },
  "revisions": [
@@ -59,6 +59,13 @@
    "date": "26-Nov-26",
    "reviewed_by": "",
    "description": "User review: Status empty, filled only when the Price per KM of the detail is not found or is 0 (message no. 10, price 0 added); info chips and abnormality alert removed (Item 'Info chips' deleted - items renumbered from 7); Submit PR enabled for authorized users and shows the problem list dialog (messages no. 6-9, 11, 12, 15, 16); Operation Desc 5.4 / 5.6, OP-12, screenshots retaken. Total Cost of the pop-up = Σ Planned Cost (OP-14 decided by user review); Delivery Cost (IDR/Day) = Total Cost; example values updated."
+  },
+  {
+   "revision": "0.8",
+   "author": "Susanto",
+   "date": "14-Dec-26",
+   "reviewed_by": "",
+   "description": "[CR 14-Dec-26] Detail from Master Route Percentage × Qty Delivery (not set = 1): Planned Cost = Distance × Qty Delivery × Mileage Cost, new detail column Qty Delivery; Monthly Delivery Cost = Delivery Cost × Working Days (PR monthly mileage cost); TOTAL_TRIP = Σ Qty Delivery × Working Days. List column 'Fixed Cost' renamed 'Fixed Cost Truck', new column 'Fixed Cost Driver' (information only). Item Desc, 5.2 / 5.3 / 5.7, Data Map, OP-14, OP-17, OP-18, screenshots."
   }
  ],
  "general": {
@@ -668,11 +675,11 @@
    "image": "img/UISS_Screen_PR_Creation/c01_ip_view_only.png"
   },
   {
-   "caption": "4. VPLD Staff after Create PR: all trucking companies, PR Sequence of the bundle, Total PR Cost (bundle) (HTML mock-up)",
+   "caption": "4. VPLD Staff after Create PR: all trucking companies, Fixed Cost Truck / Driver (information), PR Sequence, Total PR Cost (bundle) (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_PR_Creation/c02_staff_list.png"
   },
   {
-   "caption": "5. PR Detail pop-up - read only: Route, Distance, Planned Cost, Total Cost (IDR/Day) row, close with x (HTML mock-up)",
+   "caption": "5. PR Detail pop-up - read only: Route, Distance, Qty Delivery ('(default)' = not set), Planned Cost, Total Cost (IDR/Day) row (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_PR_Creation/c03_detail.png"
   },
   {
@@ -700,7 +707,7 @@
    "image": "img/UISS_Screen_PR_Creation/c08_mandatory.png"
   },
   {
-   "caption": "11. Submitted PR in PR Inquiry - detail with bundle (HTML mock-up)",
+   "caption": "11. Submitted PR in PR Inquiry - detail with Qty Delivery and bundle (HTML mock-up, CR 14-Dec-26)",
    "image": "img/UISS_Screen_PR_Creation/c11_inquiry_detail.png"
   }
  ],
@@ -766,7 +773,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Options 'List Summary (.xls)' and 'Route Plan Detail (.xls)'."
+   "description": "Options 'List Summary (.xls)' (incl. Fixed Cost Truck / Driver) and 'Route Plan Detail (.xls)' (Route, Description, Distance, Qty Delivery, Mileage Cost, Planned Cost) [CR 14-Dec-26]."
   },
   {
    "group": "<Parameter Section>"
@@ -911,7 +918,7 @@
    "description": "Price per KM of the trucking company and period (E-Catalogue); '-' if not available; not found or 0 fills the Status (msg 10).\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised - existing logic kept, see DCR] Component FIX / KM not identifiable."
   },
   {
-   "name": "Fixed Cost (IDR/Month)",
+   "name": "Fixed Cost Truck (IDR/Month)",
    "source": "ielp.MS_ROUTE_PRICE",
    "field": "ROUTE_PRICE_VALUE",
    "type": "Float",
@@ -923,7 +930,22 @@
    "required": "",
    "format": "ZZZ,ZZZ,ZZ9",
    "validation": "",
-   "description": "Monthly Price of the trucking company and period: information only, not part of the Monthly Delivery Cost (OP-16).\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised - existing logic kept, see DCR] Component FIX / KM not identifiable."
+   "description": "Fix Cost Truck (Monthly Price, component FIX) of the trucking company and period: information only, not part of the Monthly Delivery Cost (OP-16); '-' when not found (tooltip = reason).\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised - existing logic kept, see DCR-10] PRICE_COMPONENT = FIX."
+  },
+  {
+   "name": "Fixed Cost Driver (IDR/Month)",
+   "source": "ielp.MS_ROUTE_PRICE",
+   "field": "ROUTE_PRICE_VALUE",
+   "type": "Float",
+   "len": "-",
+   "io": "O",
+   "control": "Grid",
+   "justified": "Right",
+   "initial": "",
+   "required": "",
+   "format": "ZZZ,ZZZ,ZZ9",
+   "validation": "",
+   "description": "[CR 14-Dec-26] Fix Cost Driver (Monthly Price, component DRV, Master Price / Pricing Data) of the trucking company and period: information only like the Fixed Cost Truck, not part of the Monthly Delivery Cost and not an abnormality; '-' when not found (tooltip = reason).\nDB: ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE float NULL [Revised - existing logic kept, see DCR-10] PRICE_COMPONENT = DRV."
   },
   {
    "name": "Working Days (Days)",
@@ -953,7 +975,7 @@
    "required": "N",
    "format": "999,999,999",
    "validation": "",
-   "description": "Σ Total Cost of the detail pop-up of the trucking company (5.3)."
+   "description": "Σ Planned Cost of the detail pop-up of the trucking company = Total Cost (IDR/Day) (5.3)."
   },
   {
    "name": "Monthly Delivery Cost (IDR)",
@@ -968,7 +990,7 @@
    "required": "N",
    "format": "999,999,999",
    "validation": "",
-   "description": "Delivery Cost (IDR/Day) × Working Days (5.3); PR amount of the trucking company. Replaces \"Fixed Cost + Σ Planned Cost\". The PR Amount column was removed."
+   "description": "Delivery Cost (IDR/Day) × Working Days (5.3) = PR monthly mileage cost = PR amount of the trucking company. Fixed Cost Truck / Driver are not added. The PR Amount column was removed."
   },
   {
    "name": "Status",
@@ -1013,7 +1035,7 @@
    "required": "N",
    "format": "",
    "validation": "",
-   "description": "Σ Fixed Cost, Σ Delivery Cost (IDR/Day), Σ Monthly Delivery Cost."
+   "description": "Σ Fixed Cost Truck, Σ Fixed Cost Driver, Σ Delivery Cost (IDR/Day), Σ Monthly Delivery Cost."
   },
   {
    "name": "Paging info / pager",
@@ -1094,6 +1116,21 @@
    "description": "DB: Existing logic kept (DCR) - No route distance column (MS_ROUTE_PERCENTAGE_HIST.DISTANCE int?)."
   },
   {
+   "name": "Qty Delivery (Trip/Day)",
+   "source": "ielp.MS_ROUTE_HEADER",
+   "field": "QTY_DELIVERY (new - DCR-45)",
+   "type": "Int",
+   "len": "3",
+   "io": "O",
+   "control": "Label",
+   "justified": "Center",
+   "initial": "",
+   "required": "N",
+   "format": "ZZ9",
+   "validation": "",
+   "description": "[CR 14-Dec-26] Qty Delivery of the route in Master Route Percentage. Not set: 1 with the grey mark '(default)' (tooltip: 'Qty Delivery not set in Master Route Percentage: default 1').\nDB: new column ielp.MS_ROUTE_HEADER.QTY_DELIVERY int NULL - DCR-45."
+  },
+  {
    "name": "Planned Cost (IDR)",
    "source": "Calculation",
    "field": "--",
@@ -1106,7 +1143,7 @@
    "required": "N",
    "format": "999,999,999",
    "validation": "",
-   "description": "Distance (Km) × Mileage Cost (IDR/Km). Replaces \"Orders × Distance × Mileage Cost\"."
+   "description": "[CR 14-Dec-26] Distance (Km) × Qty Delivery (Trip/Day) × Mileage Cost (IDR/Km). Replaces \"Distance × Mileage Cost\"."
   },
   {
    "name": "Total Cost (row)",
@@ -1121,7 +1158,7 @@
    "required": "N",
    "format": "999,999,999",
    "validation": "",
-   "description": "'Total Cost (IDR/Day)' = Delivery Cost (IDR/Day) of the List Summary = Σ Planned Cost of the routes (user review 26-Nov-26, OP-14). Orders per day are not part of the cost.\nDB: ielp.CRITERIA_SCORE_DETAIL_ROUTE.TOTAL_PRICE_ALL float NULL (per route) - TBD - Not confirmed from existing schema/data/code"
+   "description": "'Total Cost (IDR/Day)' = Σ Planned Cost of the routes = Delivery Cost (IDR/Day) of the List Summary; the Qty Delivery column shows Σ Qty Delivery (trips per day) [CR 14-Dec-26]."
   }
  ],
  "data_map": {
@@ -1194,7 +1231,7 @@
      },
      {
       "dest_field": "TOTAL_TRIP",
-      "description": "Σ Number of Orders of the new routes × Working Days (rounded)"
+      "description": "Σ Qty Delivery of the new routes × Working Days [CR 14-Dec-26]"
      },
      {
       "source_field": "Monthly Delivery Cost",
@@ -1239,13 +1276,13 @@
       "description": "Route %"
      },
      {
-      "source_field": "Number of Orders",
+      "source_field": "Qty Delivery",
       "dest_field": "TOTAL_ORDER_SHARING",
-      "description": "Orders per day of the route - TBD (column meaning not confirmed)"
+      "description": "Qty Delivery (trips per day) of the route, not set = 1 - TBD (column meaning not confirmed) [CR 14-Dec-26]"
      },
      {
       "dest_field": "ROUTE_QTY",
-      "description": "Number of Orders × Working Days (rounded) - TBD"
+      "description": "Qty Delivery × Working Days - TBD [CR 14-Dec-26]"
      },
      {
       "source_field": "Distance / Planned Cost",
@@ -1255,7 +1292,7 @@
      {
       "source_field": "Total Cost",
       "dest_field": "TOTAL_PRICE_ALL",
-      "description": "Planned Cost of the route (IDR/Day; Total Cost = Σ Planned Cost) - TBD"
+      "description": "Planned Cost of the route = Distance × Qty Delivery × Mileage Cost (IDR/Day; Total Cost = Σ Planned Cost) - TBD [CR 14-Dec-26]"
      }
     ]
    },
@@ -1377,9 +1414,14 @@
      "priceForPR: covers the month, not expired, unique; IDR / Km"
     ],
     [
-     "Fixed Cost",
+     "Fixed Cost Truck",
      "E-Catalogue (Master Price) FIX",
      "Same lookup; information only (OP-16)"
+    ],
+    [
+     "Fixed Cost Driver",
+     "E-Catalogue (Master Price) DRV",
+     "Same lookup; information only, not found = '-' (no abnormality) [CR 14-Dec-26]"
     ],
     [
      "Working Days",
@@ -1389,12 +1431,12 @@
     [
      "Order Sharing",
      "Master KPI (By Resources)",
-     "Orders per day per trucking company; defines the list (OP-11)"
+     "Defines the list of trucking companies paid By Resources (OP-11) and the sharing %; not part of the cost"
     ],
     [
      "Routes",
      "Master Route Percentage",
-     "Active routes, % > 0, distance Km"
+     "Active routes, % > 0, distance Km, Qty Delivery (not set = 1)"
     ]
    ]
   },
@@ -1408,12 +1450,13 @@
    "marker": "1.",
    "level": 3,
    "items": [
-    "Number of Orders (route, per day) = Order Sharing × Route % ÷ Σ active Route % (2 decimals) - used only for the PR quantity (TOTAL_TRIP), not for the cost, not shown. Total below 100%: split proportionally (TBD, OP-07).",
-    "Planned Cost (route) = Distance (Km) × Mileage Cost (IDR/Km).",
-    "Total Cost = Σ Planned Cost of the routes (user review 26-Nov-26, OP-14 closed: Planned Cost only); shown as the Total Cost row of the pop-up. Orders per day are used only for the PR quantity.",
-    "Delivery Cost (IDR/Day) = Σ Total Cost of the routes.",
-    "Monthly Delivery Cost (IDR) = Delivery Cost (IDR/Day) × Working Days = PR amount of the trucking company (Fixed Cost not added, OP-16).",
-    "Example DNX, December 2026: route DPCMR_CYKRW Planned Cost 57 Km × 2,700 = 153,900; Total Cost = Σ Planned Cost of the 11 routes (393 Km × 2,700) = 1,061,100 = Delivery Cost / day; Monthly Delivery Cost 1,061,100 × 22 = 23,344,200."
+    "Qty Delivery (route, trips per day) = Qty Delivery of the route in Master Route Percentage; route without Qty Delivery = 1 (default) [CR 14-Dec-26].",
+    "Planned Cost (route) = Distance (Km) × Qty Delivery × Mileage Cost (IDR/Km) [CR 14-Dec-26].",
+    "Total Cost = Σ Planned Cost of the routes; shown as the Total Cost row of the pop-up (with Σ Qty Delivery).",
+    "Delivery Cost (IDR/Day) = Total Cost.",
+    "Monthly Delivery Cost (IDR) = Delivery Cost (IDR/Day) × Working Days = PR monthly mileage cost = PR amount of the trucking company (Fixed Cost Truck / Driver not added, OP-16).",
+    "PR quantity (TOTAL_TRIP) = Σ Qty Delivery of the new routes × Working Days. The route percentage and the Order Sharing are not part of the cost.",
+    "Example DNX, December 2026: DPCMR_CYKRW 57 Km × 3 × 2,700 = 461,700; D1_S1_D3 (Qty Delivery not set) 18 Km × 1 × 2,700 = 48,600; Total Cost = Σ Distance × Qty of the 11 routes (742 Km) × 2,700 = 2,003,400 = Delivery Cost / day; Monthly Delivery Cost 2,003,400 × 22 = 44,074,800; Total QTY 23 × 22 = 506."
    ]
   },
   {
@@ -1519,7 +1562,7 @@
   {
    "type": "item",
    "marker": "a.",
-   "text": "No header information. Table: Route, Distance (Km), Planned Cost (IDR), then the Total Cost (IDR/Day) row (= Delivery Cost of the List Summary). Route Percentage and Number of Orders are not shown (user review 26-Nov-26); Total Cost = Σ Planned Cost (5.3). Data from Master Route Percentage. Sticky header / footer; scrolls.",
+   "text": "No header information. Table: Route, Distance (Km), Qty Delivery (Trip/Day), Planned Cost (IDR), then the Total Cost (IDR/Day) row (= Delivery Cost of the List Summary, with Σ Qty Delivery). Qty Delivery not set in Master Route Percentage: '1 (default)' [CR 14-Dec-26]. Route Percentage and Number of Orders are not shown; Total Cost = Σ Planned Cost (5.3). Data from Master Route Percentage. Sticky header / footer; scrolls.",
    "level": 2
   },
   {
@@ -1598,7 +1641,7 @@
     [
      "OP-14",
      "Total Cost per route: Planned Cost x Number of Orders, or Planned Cost only?",
-     "Decided by user review 26-Nov-26: Total Cost = Σ Planned Cost (Distance × Mileage Cost); Number of Orders not shown and not part of the cost."
+     "Decided by user review 26-Nov-26 and [CR 14-Dec-26]: Total Cost = Σ Planned Cost = Σ Distance × Qty Delivery × Mileage Cost; Number of Orders not shown and not part of the cost."
     ],
     [
      "OP-15",
@@ -1609,6 +1652,16 @@
      "OP-16",
      "Is the Fixed Cost still shown in the List Summary, now that the Monthly Delivery Cost does not add it?",
      "Shown as information only (column can be hidden with Column)."
+    ],
+    [
+     "OP-17",
+     "[CR 14-Dec-26] Qty Delivery is per route (Master Route Percentage), so every trucking company gets the same trips and quantity per route. Should the Qty Delivery be split over the trucking companies (e.g. by Order Sharing) or kept per trucking company?",
+     "Same Qty Delivery for every trucking company (as requested); route without Qty Delivery = 1."
+    ],
+    [
+     "OP-18",
+     "[CR 14-Dec-26] Fixed Cost Driver: information only like the Fixed Cost Truck, or part of a (future) Fixed Cost PR?",
+     "Information only; not stored in the PR."
     ]
    ]
   },
@@ -1678,12 +1731,12 @@
      "Revised"
     ],
     [
-     "Mileage / Fixed cost price",
+     "Mileage / Fixed Cost Truck / Fixed Cost Driver price",
      "ielp.MS_ROUTE_PRICE.ROUTE_PRICE_VALUE",
      "float",
      "N",
      "R",
-     "-",
+     "PRICE_COMPONENT KM / FIX / DRV (DCR-10)",
      "Revised (DCR)"
     ],
     [
@@ -1720,6 +1773,15 @@
      "-",
      "R/W",
      "-",
+     "Revised (DCR)"
+    ],
+    [
+     "Qty Delivery (Trip/Day)",
+     "TBD (new MS_ROUTE_HEADER.QTY_DELIVERY)",
+     "int",
+     "N",
+     "R",
+     "NULL = 1 (default)",
      "Revised (DCR)"
     ],
     [
@@ -1792,7 +1854,8 @@
     "G-MO-01 PR document: Existing logic kept: one PR per trucking company (PR_NO_DET) under the period PR (CRITERIA_SCORE_HEADER). No DB change: mapping as stated.",
     "G-MO-02 Approval levels: Existing logic kept: approval levels SH / DpH / DH; stored as APPROVAL_CLASS values with APPROVAL_STS. DCR-34: Register APPROVAL_CLASS / APPROVAL_STS values - data, no column change.",
     "G-MO-01 (revision 26-Nov-26): one PR bundle per Submit PR = one ielp.CRITERIA_SCORE_HEADER row (CRITERIA_PERIODE + PR_SEQ), one CRITERIA_SCORE_DETAIL_FINAL row (PR_NO_DET) per trucking company. No DB change.",
-    "G-PRC-01 (revision 26-Nov-26): the Fixed Cost PR is no longer created by this screen (OP-11); route-based PR only."
+    "G-PRC-01 (revision 26-Nov-26): the Fixed Cost PR is no longer created by this screen (OP-11); route-based PR only.",
+    "G-MRP-04 Qty Delivery (CR 14-Dec-26): read from the route (DCR-45: ADD ielp.MS_ROUTE_HEADER.QTY_DELIVERY int NULL); NULL = 1."
    ]
   },
   {

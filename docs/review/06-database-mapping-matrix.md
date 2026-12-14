@@ -220,6 +220,7 @@ Evidence: **Schema** = column exists with this type; **Code** = rule module name
 | Master | Route Percentage | Location Pick / stop | R - | master-route-percentage.js | ielp.MS_LOCATION | LOCATION_ALIAS | varchar(100) | Y | Schema; Code | Revised |
 | Master | Route Percentage | Location Name | R - | master-route-percentage.js | ielp.MS_LOCATION | LOCATION_NAME | varchar(5000) | Y | Schema; Code | Revised |
 | Master | Route Percentage | Distance (Km) | R/W - | master-route-percentage.js | ielp.MS_ROUTE_PERCENTAGE_HIST | DISTANCE | int | N | Schema; Code; int in the history table; no distance on MS_ROUTE_HEADER. Decision: existing logic kept (DCR). | Revised |
+| Master | Route Percentage | Qty Delivery (Trip/Day) | R/W NULL = 1 in PR Creation | master-route-percentage.js | TBD | TBD | - | - | Schema (no table / column found); Code; CR 14-Dec-26: no qty column on MS_ROUTE_HEADER. Decision: existing logic kept (DCR-45 QTY_DELIVERY). | Revised |
 | Master | Route Percentage | Status (Deactivate) | R/W Deactivate -> IS_DELETE (values TBD) | master-route-percentage.js | ielp.MS_ROUTE_HEADER | IS_DELETE | varchar(1) | Y | Schema; Code | Revised |
 | Master | Route Percentage | Created By | W - | master-route-percentage.js | ielp.MS_ROUTE_HEADER | CREATED_BY | varchar(500) | Y | Schema; Code | Revised |
 | Master | Route Percentage | Changed Dt | W - | master-route-percentage.js | ielp.MS_ROUTE_HEADER | UPDATED_DATE | datetime | N | Schema; Code | Revised |
@@ -286,6 +287,8 @@ Evidence: **Schema** = column exists with this type; **Code** = rule module name
 | Monthly | PR Creation | Route | R - | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_DETAIL | ROUTE_CODE | varchar(100) | Y | Schema; Code | Revised |
 | Monthly | PR Creation | Route Percentage | R - | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_HEADER | ROUTE_PERCENTAGE_VALUE | float | Y | Schema; Code | Revised |
 | Monthly | PR Creation | Distance (Km) | R/W - | pr-creation-rules.js, pr-sources.js | TBD | TBD | - | - | Schema (no table / column found); No route distance column (MS_ROUTE_PERCENTAGE_HIST.DISTANCE int?). Decision: existing logic kept (DCR). | Revised |
+| Monthly | PR Creation | Qty Delivery (Trip/Day) | R NULL = 1 in PR Creation | pr-creation-rules.js, pr-sources.js | TBD | TBD | - | - | Schema (no table / column found); Code; CR 14-Dec-26: no qty column on MS_ROUTE_HEADER. Decision: existing logic kept (DCR-45 QTY_DELIVERY). | Revised |
+| Monthly | PR Creation | Fixed Cost Driver (IDR/Month) | R PRICE_COMPONENT = DRV | pr-creation-rules.js, pr-sources.js | ielp.MS_ROUTE_PRICE | ROUTE_PRICE_VALUE | float | N | Schema; Code; CR 14-Dec-26: component DRV not identifiable. Decision: existing logic kept (DCR-10). | Revised |
 | Monthly | PR Creation | PR per company | W - | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_FINAL | PR_NO_DET | varchar(11) | N | Schema; Code; TOTAL_TRIP, TOTAL_ORDER_SHARING, TOTAL_PRICE. | Revised |
 | Monthly | PR Creation | PR route lines | W - | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_DETAIL_ROUTE | TOTAL_PRICE_ALL | float | N | Schema; Code | Revised |
 | Monthly | PR Creation | PR approval levels | W - | pr-creation-rules.js, pr-sources.js | ielp.CRITERIA_SCORE_APPROVAL | APPROVAL_CLASS | varchar(100) | N | Schema; Code | Revised |
@@ -349,4 +352,4 @@ Evidence: **Schema** = column exists with this type; **Code** = rule module name
 | SA | SA Monitoring | Approval Date | R - | sa-pas-rules.js | ielp.SA_DETAIL | APPROVED_DATE | datetime | N | Schema; Code | Revised |
 | SA | SA Monitoring | Integration log | R/W - | sa-pas-rules.js | ielp.LOG_ITGPAS | STS_CODE | varchar(10) | N | Schema; Code; LOG_ITGPAS: ACT, PARAM_REQ / RES, STS_CODE, STS_MESSAGE; SA_DETAIL.LOG_ITG_SEND_ID / LOG_ITG_CALLBACK_ID. | TBD |
 
-Rows: 343.
+Rows: 346.

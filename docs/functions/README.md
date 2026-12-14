@@ -14,10 +14,10 @@ ST test scripts of all functions (cases, coverage, rebuild): [TEST_SCRIPTS.md](T
 | [08_Master_Location](01_Master/08_Master_Location/README.md) | [UISS_Screen_Master_Location](01_Master/08_Master_Location/uiss/UISS_Screen_Master_Location.xlsx) | screen | 0.3 |
 | [09_Master_Mileage](01_Master/09_Master_Mileage/README.md) | [UISS_Screen_Master_Mileage](01_Master/09_Master_Mileage/uiss/UISS_Screen_Master_Mileage.xlsx) | screen | 0.7 |
 | [09_Master_Mileage](01_Master/09_Master_Mileage/README.md) | [UISS_Batch_Master_Mileage_Upload](01_Master/09_Master_Mileage/uiss/UISS_Batch_Master_Mileage_Upload.xlsx) | batch | 0.5 |
-| [10_Master_Price](01_Master/10_Master_Price/README.md) | [UISS_Screen_Master_Price](01_Master/10_Master_Price/uiss/UISS_Screen_Master_Price.xlsx) | screen | 0.3 |
+| [10_Master_Price](01_Master/10_Master_Price/README.md) | [UISS_Screen_Master_Price](01_Master/10_Master_Price/uiss/UISS_Screen_Master_Price.xlsx) | screen | 0.4 |
 | [11_Master_Priority](01_Master/11_Master_Priority/README.md) | [UISS_Screen_Master_Priority](01_Master/11_Master_Priority/uiss/UISS_Screen_Master_Priority.xlsx) | screen | 0.3 |
 | [12_Master_KPI](01_Master/12_Master_KPI/README.md) | [UISS_Screen_Master_KPI](01_Master/12_Master_KPI/uiss/UISS_Screen_Master_KPI.xlsx) | screen | 0.5 |
-| [13_Master_Route_Percentage](01_Master/13_Master_Route_Percentage/README.md) | [UISS_Screen_Master_Route_Percentage](01_Master/13_Master_Route_Percentage/uiss/UISS_Screen_Master_Route_Percentage.xlsx) | screen | 0.3 |
+| [13_Master_Route_Percentage](01_Master/13_Master_Route_Percentage/README.md) | [UISS_Screen_Master_Route_Percentage](01_Master/13_Master_Route_Percentage/uiss/UISS_Screen_Master_Route_Percentage.xlsx) | screen | 0.4 |
 | [14_Master_Renban](01_Master/14_Master_Renban/README.md) | [UISS_Screen_Master_Renban](01_Master/14_Master_Renban/uiss/UISS_Screen_Master_Renban.xlsx) | screen | 0.3 |
 
 ## [Daily (index.html: Daily Monitoring, Planning Order, Planning Truck Assignment; Surat Jalan)](02_Daily/README.md)
@@ -40,9 +40,9 @@ ST test scripts of all functions (cases, coverage, rebuild): [TEST_SCRIPTS.md](T
 
 | Function | UISS | Type | Rev |
 |---|---|---|---|
-| [15_PR_Creation](03_Monthly/15_PR_Creation/README.md) | [UISS_Screen_PR_Creation](03_Monthly/15_PR_Creation/uiss/UISS_Screen_PR_Creation.xlsx) | screen | 0.7 |
-| [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PR_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PR_Inquiry.xlsx) | screen | 0.6 |
-| [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PR_Approval](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PR_Approval.xlsx) | screen | 0.6 |
+| [15_PR_Creation](03_Monthly/15_PR_Creation/README.md) | [UISS_Screen_PR_Creation](03_Monthly/15_PR_Creation/uiss/UISS_Screen_PR_Creation.xlsx) | screen | 0.8 |
+| [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PR_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PR_Inquiry.xlsx) | screen | 0.7 |
+| [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PR_Approval](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PR_Approval.xlsx) | screen | 0.7 |
 | [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PO_Approval](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PO_Approval.xlsx) | screen | 0.4 |
 | [16_Monthly_PR_PO_Approval_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/README.md) | [UISS_Screen_PO_Inquiry](03_Monthly/16_Monthly_PR_PO_Approval_Inquiry/uiss/UISS_Screen_PO_Inquiry.xlsx) | screen | 0.4 |
 

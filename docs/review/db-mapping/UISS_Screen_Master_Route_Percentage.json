@@ -106,6 +106,19 @@
    "note": "int in the history table; no distance on MS_ROUTE_HEADER. Decision: existing logic kept (DCR)."
   },
   {
+   "ui": "Qty Delivery (Trip/Day)",
+   "items": [
+    "Qty Delivery (Trip/Day)"
+   ],
+   "table": null,
+   "column": null,
+   "rw": "R/W",
+   "mapping": "NULL = 1 in PR Creation",
+   "evidence": "Schema (no table / column found); Code",
+   "status": "Revised",
+   "note": "CR 14-Dec-26: no qty column on MS_ROUTE_HEADER. Decision: existing logic kept (DCR-45 QTY_DELIVERY)."
+  },
+  {
    "ui": "Status (Deactivate)",
    "items": [],
    "table": "ielp.MS_ROUTE_HEADER",
@@ -201,6 +214,18 @@
    "decision": "Existing logic kept: percentage 0 < % <= 100 with 2 decimals; stored in MS_ROUTE_HEADER.ROUTE_PERCENTAGE_VALUE (float).",
    "dcr": null,
    "dcr_id": null
+  },
+  {
+   "id": "G-MRP-04",
+   "topic": "Qty Delivery (CR 14-Dec-26)",
+   "uiss": "Qty Delivery (trip / day) per route, optional; PR Creation default 1",
+   "code": "master-route-percentage.js checkQty / setQty, pr-creation-rules.js routeLines",
+   "db": "No qty column on MS_ROUTE_HEADER; MS_ROUTE_PERCENTAGE_HIST.ROUTE_TOTAL_CYCLE varchar(4) is period history only",
+   "data": "No sample data",
+   "recommendation": "Add the column",
+   "decision": "Existing logic kept (CR 14-Dec-26): Qty Delivery (trips per day) per route, optional; PR Creation uses 1 when not set (master-route-percentage.js checkQty / qtyOf, pr-creation-rules.js routeLines).",
+   "dcr": "ADD ielp.MS_ROUTE_HEADER.QTY_DELIVERY int NULL",
+   "dcr_id": "DCR-45"
   }
  ],
  "tbd": [
